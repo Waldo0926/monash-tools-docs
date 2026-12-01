@@ -79,7 +79,7 @@ Tell the student:
 - In Claude Desktop, the **+** button in the chat box, then **Connectors**, should list **monash**. Restart Claude Desktop if it does not.
 - If they want it in Codex inside the ChatGPT desktop app, run `monash connect codex` for them (it shares `~/.codex/config.toml`, which is `%USERPROFILE%\.codex\config.toml` on Windows). Tell them to fully quit and reopen the app, start a new Codex chat and type /mcp to check monash is enabled.
 - If they want it in normal ChatGPT chat (web, desktop or phone), that needs remote mode with an HTTPS address and a paid plan with developer mode. Don't set that up silently; point them to https://docs.secureview.tech/study-kit/chatgpt/ and ask before going further. ChatGPT on the web needs remote mode, see https://docs.secureview.tech/study-kit/chatgpt/
-- If they use Codex, Cursor, VS Code, Windsurf or Gemini CLI instead, run `monash connect <client>` (see the next section) and tell them to restart that app.
+- If they use Codex, Cursor, VS Code, Windsurf, Gemini CLI or Hermes Agent instead, run `monash connect <client>` (see the next section) and tell them to restart that app.
 - They can now ask things like "What's due this week?", "Anything new on Ed?", "Which slide covers recursion?", "What changed in my units this week?" or "Read what I submitted for A1 and go through the marker's comments".
 - `monash login` signs in to Moodle again when the session expires; `monash update` updates.
 - Optional (Study Kit 1.5.0 or later): school mail and attendance. Mention them once. If the student wants them, see the next section.
@@ -120,7 +120,7 @@ It defaults to Monash's OnTrack site (`https://ontrack.infotech.monash.edu`; pas
 
 ## If the student uses another MCP client
 
-`monash setup` only configures Claude Desktop and Claude Code. After setup is done, run `monash connect <client>` with `codex`, `cursor`, `vscode`, `windsurf` or `gemini` (Study Kit 1.2.0 or later; run `monash update` first if the command is missing). It adds only the monash entry and backs up the file. If it prints an entry instead (the config file has comments), add that entry by hand without overwriting other servers. Details: https://docs.secureview.tech/study-kit/other-clients/
+`monash setup` only configures Claude Desktop and Claude Code. After setup is done, run `monash connect <client>` with `codex`, `cursor`, `vscode`, `windsurf`, `gemini` or `hermes` (Study Kit 1.2.0 or later, 1.19.0 for `hermes`; run `monash update` first if the command is missing). It adds only the monash entry and backs up the file. If it prints an entry instead (the config file has comments), add that entry by hand without overwriting other servers. Details: https://docs.secureview.tech/study-kit/other-clients/
 
 ## Troubleshooting
 

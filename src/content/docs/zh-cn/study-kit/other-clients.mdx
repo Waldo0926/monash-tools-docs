@@ -1,6 +1,6 @@
 ---
 title: 其他 AI 软件
-description: 一条命令把 Study Kit 接进 Codex（含 ChatGPT 桌面版）、Cursor、VS Code、Windsurf 或 Gemini CLI
+description: 一条命令把 Study Kit 接进 Codex（含 ChatGPT 桌面版）、Cursor、VS Code、Windsurf、Gemini CLI 或 Hermes Agent
 ---
 
 import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
@@ -15,7 +15,7 @@ import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
 monash connect cursor
 ```
 
-可以写 `codex`、`cursor`、`vscode`、`windsurf` 或 `gemini`
+可以写 `codex`、`cursor`、`vscode`、`windsurf`、`gemini` 或 `hermes`（`hermes` 要 1.19.0 以上）
 
 它只在这个软件的配置文件里加 `monash` 这一项，写程序的完整路径，其他内容原样保留，改之前先备份
 
@@ -51,7 +51,7 @@ monash connect cursor --remove # 移除
 
 `monash connect` 写的格式照各家 2026 年 10 月的官方文档
 
-本地 Codex、Cursor、VS Code、Windsurf、Gemini CLI 连接尚未完成端到端实测，有出入时以官方文档为准
+本地 Codex、Cursor、VS Code、Windsurf、Gemini CLI、Hermes 连接尚未完成端到端实测，有出入时以官方文档为准
 
 配置文件里有注释的话（VS Code 允许写注释），`monash connect` 不会动它，会把要加的那段打印出来让你自己贴
 
@@ -140,7 +140,26 @@ monash connect cursor --remove # 移除
     }
     ```
   </TabItem>
+  <TabItem label="Hermes Agent">
+    `~/.hermes/config.yaml`（设了 `HERMES_HOME` 就在那个文件夹里），改完在 Hermes 里输入 `/reload-mcp`：
+
+    ```yaml
+    mcp_servers:
+      monash:
+        command: "/full/path/monash"
+        args: ["mcp"]
+    ```
+  </TabItem>
 </Tabs>
+
+## 想用 Gemini
+
+Gemini 的电脑桌面版和网页版都不能运行本地工具，接不了 Study Kit，用 Cloudflare 隧道也不行
+
+想用 Gemini 的话有两个办法：
+
+- **Gemini CLI**：在终端（Windows 上是 PowerShell）里用，运行 `monash connect gemini`
+- **Hermes Agent**：可以选 Gemini 模型，填一个 Google AI Studio 的 API key，再运行 `monash connect hermes`。Hermes 还能挂到 Telegram、WhatsApp 这类聊天软件上，电脑开着的话在手机上也能问
 
 ## Agent skill
 
