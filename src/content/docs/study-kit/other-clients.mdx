@@ -1,6 +1,6 @@
 ---
 title: Other AI apps
-description: Connect Study Kit to Codex (including the ChatGPT desktop app), Cursor, VS Code, Windsurf or Gemini CLI with one command.
+description: Connect Study Kit to Codex (including the ChatGPT desktop app), Cursor, VS Code, Windsurf, Gemini CLI or Hermes Agent with one command.
 ---
 
 import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
@@ -13,7 +13,7 @@ import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
 monash connect cursor
 ```
 
-Use `codex`, `cursor`, `vscode`, `windsurf` or `gemini`. It adds only the `monash` entry to that app's config file, with the full path to the program, keeps everything else and saves a backup first. For Codex it uses `codex mcp add` when the `codex` command is installed. [Restart the app](/study-kit/troubleshooting/#fully-quit-and-reopen-your-ai-app) afterwards.
+Use `codex`, `cursor`, `vscode`, `windsurf`, `gemini` or `hermes` (`hermes` needs 1.19.0 or later). It adds only the `monash` entry to that app's config file, with the full path to the program, keeps everything else and saves a backup first. For Codex it uses `codex mcp add` when the `codex` command is installed. [Restart the app](/study-kit/troubleshooting/#fully-quit-and-reopen-your-ai-app) afterwards.
 
 ```bash
 monash connect                 # list apps and which are connected
@@ -31,7 +31,7 @@ On 30 October 2026 the **1.4.0** package from PyPI was checked in a clean enviro
 On 31 October 2026 the **1.5.0** release was installed from PyPI on macOS, Windows and Linux and passed the stdio handshake with 19 tools. School mail and attendance were checked on a real account from the command line; connecting them by asking the AI app has only been tested with made-up data so far.
 </Aside>
 
-`monash connect` writes the format from each vendor's docs as of October 2026. The local Codex, Cursor, VS Code, Windsurf and Gemini CLI connections have not yet been tested end to end; if the formats differ, the vendor's docs win.
+`monash connect` writes the format from each vendor's docs as of October 2026. The local Codex, Cursor, VS Code, Windsurf, Gemini CLI and Hermes connections have not yet been tested end to end; if the formats differ, the vendor's docs win.
 
 If your config file has comments (VS Code allows them), `monash connect` leaves it alone and prints the entry for you to paste. To do it by hand, follow the two steps below.
 
@@ -112,7 +112,26 @@ Replace `/full/path/monash` with your path. If the file already lists other serv
     }
     ```
   </TabItem>
+  <TabItem label="Hermes Agent">
+    `~/.hermes/config.yaml` (or the folder in `HERMES_HOME`), then type `/reload-mcp` in Hermes:
+
+    ```yaml
+    mcp_servers:
+      monash:
+        command: "/full/path/monash"
+        args: ["mcp"]
+    ```
+  </TabItem>
 </Tabs>
+
+## Using Gemini
+
+The Gemini desktop and web apps can't start local tools, so they can't connect to Study Kit, and a Cloudflare tunnel doesn't change that.
+
+To use Gemini, pick one of these:
+
+- **Gemini CLI**: runs in a terminal (PowerShell on Windows). Run `monash connect gemini`.
+- **Hermes Agent**: can run on Gemini models with a Google AI Studio API key. Run `monash connect hermes`. Hermes can also sit in Telegram or WhatsApp, so you can ask from your phone while your computer is on.
 
 ## Agent skill
 
