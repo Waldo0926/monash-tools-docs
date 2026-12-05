@@ -26,22 +26,21 @@ const [kit, hub, ed, att, bot] = p.tools;
 
 <Shell lang={lang} title={p.title} description={p.description} path="tools/">
   <section class="tp-head wrap">
-    <h1 data-rise><span>{p.h1a}</span> <span class="accent">{p.h1b}</span></h1>
-    <p data-rise>{p.lead}</p>
+    <h1>{p.h1a} {p.h1b}</h1>
+    <p>{p.lead}</p>
   </section>
 
   <div class="wrap tp-layout">
   <nav class="tp-side" aria-label={p.title} data-tp-side>
     <ol>
-      {p.tools.map((tool, n) => <li><a href={`#${tool.id}`} data-tp-link={tool.id}><span>0{n + 1}</span>{tool.name}</a></li>)}
+      {p.tools.map((tool) => <li><a href={`#${tool.id}`} data-tp-link={tool.id}>{tool.name}</a></li>)}
     </ol>
   </nav>
   <div class="tp-main">
   {p.tools.map((tool, n) => (
     <section class="tp" id={tool.id} data-tp={tool.id}>
-        <div data-rise>
-          <p class="tp-kicker"><span>0{n + 1}</span>{tool.name}</p>
-          <h2>{tool.h2}</h2>
+        <div>
+          <h2>{tool.name}: {tool.h2}</h2>
           <p class="tp-desc">{tool.desc}</p>
           <dl class="facts">
             {tool.spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
@@ -60,7 +59,7 @@ const [kit, hub, ed, att, bot] = p.tools;
           </div>
         </div>
 
-        <figure class="demo" data-tabs data-rise>
+        <figure class="demo" data-tabs>
           <div class="demo-tabs" role="tablist">
             {tool.tabs.map((label, i) => (
               <button type="button" role="tab" data-tab aria-selected={i === 0 ? 'true' : 'false'}>{label}</button>

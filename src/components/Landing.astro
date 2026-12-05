@@ -39,15 +39,12 @@ const storyPages = Array.from({ length: 40 }, (_, i) => ({
   <!-- Hero -->
   <section class="hero">
     <div class="hero-glow" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
+    <div class="wrap hero-stage">
       <div class="hero-copy">
-        <h1 data-rise>
-          {t.hero.h1a.split('\n').map((line) => <span>{line}</span>)}
-          <span class="accent">{t.hero.h1b}</span>
-        </h1>
-        <p class="lead" data-rise>{t.hero.lead}</p>
+        <h1>{t.hero.h1a} {t.hero.h1b}</h1>
+        <p class="lead">{t.hero.lead}</p>
 
-        <div class="install" data-tabs data-os data-rise>
+        <div class="install" data-tabs data-os>
           <div class="seg" role="tablist">
             {t.hero.tabs.map((label, i) => (
               <button type="button" role="tab" data-tab aria-selected={i === 0 ? 'true' : 'false'}>{label}</button>
@@ -67,24 +64,21 @@ const storyPages = Array.from({ length: 40 }, (_, i) => ({
           ))}
         </div>
 
-        <div class="hero-actions" data-rise>
+        <div class="hero-actions">
           <a class="btn btn-light" href={link('study-kit/install/')}>{t.hero.primary}<ArrowRight size={16} /></a>
-          <a class="btn btn-ghost" href={link('tools/')}>{t.hero.secondary}</a>
         </div>
-        <p class="hero-meta" data-rise>{t.hero.meta}</p>
       </div>
-
-      <div class="hero-art" aria-hidden="true">
-        <div class="wall-scene">
-          <div class="wall">
-            {heroPages.map((p, i) => (
-              <div class:list={['pg', `k-${p.kind}`, { hit: i === HERO_HIT }]} style={`--i:${i}`}>
-                {p.bars.map((w) => <i style={`width:${w.toFixed(0)}%`}></i>)}
-                {i === HERO_HIT && <b>p.14</b>}
-              </div>
-            ))}
-            <div class="sweep"></div>
-          </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="wall-scene">
+        <div class="wall">
+          {heroPages.map((p, i) => (
+            <div class:list={['pg', `k-${p.kind}`, { hit: i === HERO_HIT }]} style={`--i:${i}`}>
+              {p.bars.map((w) => <i style={`width:${w.toFixed(0)}%`}></i>)}
+              {i === HERO_HIT && <b>p.14</b>}
+            </div>
+          ))}
+          <div class="sweep"></div>
         </div>
       </div>
     </div>
@@ -128,7 +122,7 @@ const storyPages = Array.from({ length: 40 }, (_, i) => ({
               <div class:list={['source', { optional: s.optional }]} data-source={s.id}><strong>{s.name}</strong><span>{s.note}</span></div>
             ))}
           </div>
-          <div class="laptop-label">{t.story.laptop}<em>{t.story.sample}</em></div>
+          <div class="laptop-label">{t.story.laptop} · {t.story.sample}</div>
 
           <div class="query" data-query>
             <span class="q-icon"></span><span class="q-text" data-q-text data-full={t.story.query}></span><span class="caret"></span>
@@ -160,12 +154,11 @@ const storyPages = Array.from({ length: 40 }, (_, i) => ({
 
   <!-- Tools -->
   <section class="tools wrap" id="tools">
-    <h2 class="section-h" data-rise>{t.tools.h2}</h2>
-    <ul class="tool-list" data-rise-group>
-      {t.tools.rows.map((r, i) => (
+    <h2 class="section-h">{t.tools.h2}</h2>
+    <ul class="tool-list">
+      {t.tools.rows.map((r) => (
         <li>
           <a href={link(r.href)}>
-            <span class="t-n">0{i + 1}</span>
             <span class="t-name">{r.name}</span>
             <span class="t-line">{r.line}</span>
             <span class="t-meta"><em>{t.tools.installLabel}</em>{r.install}<em>{t.tools.runsLabel}</em>{r.runs}</span>
@@ -174,19 +167,16 @@ const storyPages = Array.from({ length: 40 }, (_, i) => ({
         </li>
       ))}
     </ul>
-    <ul class="rules" data-rise>
+    <ul class="rules">
       {t.tools.rules.map((r) => <li>{r}</li>)}
     </ul>
   </section>
 
-  <!-- Let your AI install it -->
+  <!-- Help -->
   <section class="agent wrap">
-    <h2 class="section-h center" data-rise>
-      <span>{t.agent.h2a}</span>
-      <span class="accent">{t.agent.h2b}</span>
-    </h2>
-    <p class="agent-p" data-rise>{t.agent.p}</p>
-    <div class="help-grid" data-rise>
+    <h2 class="section-h center">{t.agent.h2a} {t.agent.h2b}</h2>
+    <p class="agent-p">{t.agent.p}</p>
+    <div class="help-grid">
       {t.agent.cards.map(([title, body, href]) => (
         <a class="help-card" href={link(href)}>
           <strong>{title}</strong>
