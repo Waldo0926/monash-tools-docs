@@ -108,7 +108,7 @@ export const strings = {
   },
   zh: {
     htmlLang: 'zh-CN',
-    title: 'Monash学生工具',
+    title: 'Monash 学生工具',
     description: '给Monash同学的免费工具：查课程、规划学位、查看Moodle和Ed更新、找签到码',
     prefix: '/zh-cn',
     otherLang: { label: 'English', href: '/' },

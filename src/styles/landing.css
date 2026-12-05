@@ -502,6 +502,10 @@ button { font: inherit; color: inherit; }
   opacity: 0; z-index: 5;
   font-size: var(--text-sm);
 }
+:root[data-theme='light'] .answer {
+  background: #ffffff;
+  box-shadow: 0 18px 44px -18px rgba(15, 16, 20, 0.18), 0 0 0 1px var(--line-2);
+}
 .a-q { margin-left: auto; width: fit-content; max-width: 90%; background: #e8e6df; padding: 7px 12px; border-radius: 12px 12px 4px 12px; margin-bottom: 12px; }
 .a-tool { display: flex; align-items: center; gap: 8px; font: 500 var(--text-sm)/1 var(--mono); color: var(--paper-ink-2); margin-bottom: 10px; }
 .a-tool i { width: 7px; height: 7px; border-radius: 50%; background: #2f8a5f; }
@@ -666,6 +670,9 @@ button { font: inherit; color: inherit; }
 .demo-tabs button { border: 0; background: none; padding: 14px 0 12px; font-size: var(--text-sm); color: var(--paper-ink-2); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .demo-tabs button[aria-selected='true'] { color: var(--paper-ink); border-bottom-color: var(--paper-ink); font-weight: 600; }
 .demo-body { padding: 22px; min-height: 280px; font-size: var(--text-sm); }
+.demo-body--center { display: grid; place-items: center; }
+.demo-body[hidden], [data-panel][hidden] { display: none !important; }
+.demo-popup { border-radius: 12px; max-width: 100%; height: auto; box-shadow: 0 8px 30px -10px rgba(0, 0, 0, 0.25); }
 .demo-body.shot { padding: 0; min-height: 0; background: #f4f4f2; }
 .demo-body.shot img { display: block; width: 100%; height: auto; }
 .bubble .lnk { color: #576b95; word-break: break-all; }

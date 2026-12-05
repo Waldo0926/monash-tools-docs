@@ -174,7 +174,7 @@ const storyPages = Array.from({ length: 40 }, (_, i) => ({
 
   <!-- Help -->
   <section class="agent wrap">
-    <h2 class="section-h center">{t.agent.h2a} {t.agent.h2b}</h2>
+    <h2 class="section-h center">{lang === 'zh' ? `${t.agent.h2a}${t.agent.h2b}` : `${t.agent.h2a} ${t.agent.h2b}`}</h2>
     <p class="agent-p">{t.agent.p}</p>
     <div class="help-grid">
       {t.agent.cards.map(([title, body, href]) => (
