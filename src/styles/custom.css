@@ -1,21 +1,19 @@
-/* Docs pages: the home page's palette on plain white or near-black, serif page titles,
-   and the lit-page gradient as the only colour, used to mark where you are. */
+/* Docs pages: unified with the home page's Inter + Mono typography and dual dark/light palette. */
 :root {
   --pearl: linear-gradient(135deg, #ffd7c2 0%, #f2b8e4 30%, #c3b8ff 60%, #9fd8ff 100%);
   --sl-font: 'Inter Variable', 'Inter', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --sl-font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
-  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --sl-content-width: 45rem;
   --sl-sidebar-width: 17.5rem;
 
-  /* dark: the home page's near-black */
+  /* dark: matches landing page near-black */
   --sl-color-accent-low: #1d1a33;
   --sl-color-accent: #c3b8ff;
   --sl-color-accent-high: #e6e1ff;
   --sl-color-white: #f3f2ef;
   --sl-color-gray-1: #e2e1dc;
   --sl-color-gray-2: #b5b4bc;
-  --sl-color-gray-3: #85848d;
+  --sl-color-gray-3: #8c8b96;
   --sl-color-gray-4: #55545c;
   --sl-color-gray-5: #2f2e35;
   --sl-color-gray-6: #18181c;
@@ -33,35 +31,34 @@
   --sl-color-accent-low: #efedff;
   --sl-color-accent: #5847d6;
   --sl-color-accent-high: #2e2287;
-  --sl-color-white: #0f0f12;
+  --sl-color-white: #0f1014;
   --sl-color-gray-1: #24242a;
-  --sl-color-gray-2: #474750;
-  --sl-color-gray-3: #72727c;
-  --sl-color-gray-4: #a3a3ac;
-  --sl-color-gray-5: #d9d9e0;
-  --sl-color-gray-6: #f1f1f5;
-  --sl-color-gray-7: #f7f7fa;
-  --sl-color-black: #ffffff;
-  --sl-color-bg: #ffffff;
-  --sl-color-bg-nav: #ffffff;
-  --sl-color-bg-sidebar: #ffffff;
-  --sl-color-bg-inline-code: #f1f1f5;
-  --sl-color-hairline: #ececf1;
-  --sl-color-hairline-light: #e3e3ea;
-  --sl-color-hairline-shade: #ececf1;
-  --tool-ic-bg: #f1f1f5;
+  --sl-color-gray-2: #484954;
+  --sl-color-gray-3: #636470;
+  --sl-color-gray-4: #9a9ba6;
+  --sl-color-gray-5: #d9d9e2;
+  --sl-color-gray-6: #f1f1f7;
+  --sl-color-gray-7: #fafafe;
+  --sl-color-black: #fafafe;
+  --sl-color-bg: #fafafe;
+  --sl-color-bg-nav: #fafafe;
+  --sl-color-bg-sidebar: #fafafe;
+  --sl-color-bg-inline-code: #f1f1f7;
+  --sl-color-hairline: #e8e8f0;
+  --sl-color-hairline-light: #dfdfe9;
+  --sl-color-hairline-shade: #e8e8f0;
+  --tool-ic-bg: #f1f1f7;
 }
 
-/* Header: brand in ink. */
-.site-title { font-size: 1.02rem; font-weight: 650; letter-spacing: -0.015em; color: var(--sl-color-white); gap: 0.55rem; }
+/* Header: strong brand wordmark in ink. */
+.site-title { font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.02em; color: var(--sl-color-white); gap: 0.55rem; }
 .site-title img { height: 1.5rem; width: auto; }
 site-search button[data-open-modal] { border-radius: 999px; }
 
-/* Sidebar: switcher on top, then the pages; the current page gets a lit bar. */
+/* Sidebar: sentence-case >= 13px group headings and lit active indicator. */
 .sidebar-content { padding-top: 1.25rem; gap: 1.2rem; }
 .sidebar-content > sl-sidebar-state-persist > ul > li > details > summary .large,
-.sidebar-content .large { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sl-color-gray-3); }
-:lang(zh-CN) .sidebar-content .large { letter-spacing: 0.02em; text-transform: none; font-size: 0.8rem; }
+.sidebar-content .large { font-size: 0.875rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--sl-color-gray-3); }
 .sidebar-content ul ul { border-inline-start: 1px solid var(--sl-color-hairline-light); }
 .sidebar-content a { position: relative; padding-block: 0.32rem; color: var(--sl-color-gray-2); border-radius: 0; }
 .sidebar-content a:hover { color: var(--sl-color-white); }
@@ -71,11 +68,11 @@ site-search button[data-open-modal] { border-radius: 999px; }
   width: 2px; border-radius: 2px; background: var(--pearl);
 }
 
-/* Page title in the serif from the home page. Chinese keeps the sans. */
-h1#_top { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 4vw, 3.2rem); letter-spacing: -0.01em; line-height: 1.05; }
-:lang(zh-CN) h1#_top { font-family: var(--sl-font); font-weight: 650; font-size: 2.3rem; letter-spacing: -0.01em; }
+/* Page titles: unified geometric sans display scale. */
+h1#_top { font-family: var(--sl-font); font-weight: 650; font-size: clamp(2rem, 3.6vw, 2.75rem); letter-spacing: -0.035em; line-height: 1.08; }
+:lang(zh-CN) h1#_top { letter-spacing: -0.015em; line-height: 1.18; }
 .sl-markdown-content h2, .sl-markdown-content h3 { font-weight: 650; letter-spacing: -0.02em; }
-.sl-markdown-content h2 { margin-top: 2.6rem; padding-top: 0.2rem; }
+.sl-markdown-content h2 { margin-top: 2.5rem; padding-top: 0.2rem; }
 :lang(zh-CN) .sl-markdown-content h2, :lang(zh-CN) .sl-markdown-content h3 { letter-spacing: 0; }
 .sl-markdown-content { line-height: 1.75; }
 :lang(zh-CN) .sl-markdown-content { line-height: 1.85; }
@@ -87,13 +84,12 @@ h1#_top { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 
 .sl-markdown-content th { background: var(--sl-color-gray-6); font-weight: 600; }
 .sl-markdown-content th, .sl-markdown-content td { border-color: var(--sl-color-hairline-light); }
 .expressive-code .frame { border-radius: 0.6rem; }
-.sl-link-card { border-radius: 0.8rem; border-color: var(--sl-color-hairline-light); transition: border-color 0.2s, transform 0.25s; }
+.sl-link-card { border-radius: 0.8rem; border-color: var(--sl-color-hairline-light); transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
 .sl-link-card:hover { border-color: var(--sl-color-accent); transform: translateY(-1px); }
 .sl-link-card .title { font-weight: 600; }
 
-/* Steps: numbers on a lit chip */
+/* Steps */
 .sl-steps > li::before { background: var(--pearl); color: #111; border: 0; font-weight: 650; }
-
 .prompt-label { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); margin-bottom: -0.5rem; font-weight: 600; }
 
 /* Asides */
@@ -102,7 +98,7 @@ h1#_top { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 
 :root[data-theme='light'] .starlight-aside--tip, :root[data-theme='light'] .starlight-aside--note { --sl-color-asides-text-accent: var(--sl-color-accent); }
 :root[data-theme='light'] .starlight-aside--caution { background-color: #fff5ec; border-color: #e0782e; }
 
-/* Screenshots inside docs pages: a thin border and soft shadow so a light page shot does not melt into the page. */
+/* Screenshots inside docs pages */
 .sl-markdown-content p > img,
 .sl-markdown-content > img {
   border: 1px solid var(--sl-color-gray-5);
@@ -110,44 +106,45 @@ h1#_top { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 
   box-shadow: 0 1px 2px rgba(12, 27, 42, 0.05), 0 18px 40px -26px rgba(12, 27, 42, 0.35);
 }
 
-/* Contact page: two QR codes side by side, stacked on narrow screens */
+/* Contact page */
 .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 240px)); gap: 1.5rem; margin: 1.25rem 0; }
 .contact-grid figure { margin: 0; text-align: center; }
 .contact-grid img { width: 200px; height: 200px; border-radius: 12px; background: #fff; padding: 8px; border: 1px solid var(--sl-color-hairline); }
 .contact-grid figcaption { margin-top: 0.5rem; font-size: var(--sl-text-sm); }
 
-/* Comparison tables: keep the row labels on one line and give each option room */
+/* Comparison tables */
 .compare-table table { width: 100%; }
 .compare-table th, .compare-table td { min-width: 8.5rem; }
 .compare-table th:first-child, .compare-table td:first-child { min-width: 0; white-space: nowrap; font-weight: 600; }
 
-/* Device cards on the choose page: one card per tool, devices as chips that wrap on small screens */
-.sl-markdown-content .devices { display: grid; gap: 0.75rem; margin: 1.25rem 0 0.75rem; }
-.sl-markdown-content .device-row { margin: 0; padding: 1rem 1.1rem; border: 1px solid var(--sl-color-hairline); border-radius: 0.9rem; background: var(--sl-color-bg-nav); }
-.sl-markdown-content .device-tool { font-weight: 600; font-size: 1.05rem; text-decoration: none; color: var(--sl-color-white); }
+/* Device compatibility list on /choose/: clean hairline rows with plain typographic status (zero pill clutter) */
+.sl-markdown-content .devices { display: grid; margin: 1.25rem 0 0.75rem; border-top: 1px solid var(--sl-color-hairline-light); }
+.sl-markdown-content .device-row { margin: 0; padding: 1rem 0; border-bottom: 1px solid var(--sl-color-hairline-light); }
+.sl-markdown-content .device-tool { font-weight: 650; font-size: var(--sl-text-base); text-decoration: none; color: var(--sl-color-white); }
 .sl-markdown-content .device-tool:hover { color: var(--sl-color-text-accent); }
-.sl-markdown-content .device-note { margin: 0.2rem 0 0.7rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
-.sl-markdown-content .device-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
-.sl-markdown-content .device-chips li { margin: 0; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: var(--sl-text-xs); line-height: 1.6; border: 1px solid transparent; }
-.sl-markdown-content .device-chips li.ok { background: color-mix(in srgb, #16a34a 14%, transparent); color: color-mix(in srgb, #16a34a 80%, var(--sl-color-white)); }
-.sl-markdown-content .device-chips li.mid { background: color-mix(in srgb, #d97706 14%, transparent); color: color-mix(in srgb, #d97706 85%, var(--sl-color-white)); }
-.sl-markdown-content .device-chips li.no { border-color: var(--sl-color-hairline); color: var(--sl-color-gray-4); }
-.sl-markdown-content .device-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
-.sl-markdown-content .device-legend .ok { color: #16a34a; }
-.sl-markdown-content .device-legend .mid { color: #d97706; }
+.sl-markdown-content .device-note { margin: 0.25rem 0 0.65rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+.sl-markdown-content .device-chips { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.sl-markdown-content .device-chips li { margin: 0; display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--sl-text-sm); line-height: 1.5; }
+.sl-markdown-content .device-chips li.ok { color: color-mix(in srgb, #16a34a 75%, var(--sl-color-white)); }
+.sl-markdown-content .device-chips li.mid { color: color-mix(in srgb, #d97706 80%, var(--sl-color-white)); }
+.sl-markdown-content .device-chips li.no { color: var(--sl-color-gray-3); }
+.sl-markdown-content .device-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+.sl-markdown-content .device-legend .ok { color: color-mix(in srgb, #16a34a 75%, var(--sl-color-white)); }
+.sl-markdown-content .device-legend .mid { color: color-mix(in srgb, #d97706 80%, var(--sl-color-white)); }
 
-/* Phones: show wide tables as one card per row, each cell labelled with its column name */
+/* Phones: stack wide tables cleanly */
 @media (max-width: 50rem) {
   .sl-markdown-content table.stackable { display: block; border: 0; overflow: visible; }
   .sl-markdown-content table.stackable thead { display: none; }
   .sl-markdown-content table.stackable tbody { display: grid; gap: 0.75rem; }
-  .sl-markdown-content table.stackable tr { display: block; padding: 0.75rem 0.9rem; border: 1px solid var(--sl-color-hairline); border-radius: 0.8rem; background: var(--sl-color-bg-nav); }
+  .sl-markdown-content table.stackable tr { display: block; padding: 0.85rem 0; border-bottom: 1px solid var(--sl-color-hairline-light); }
   .sl-markdown-content table.stackable td { display: block; padding: 0.15rem 0; border: 0; min-width: 0 !important; white-space: normal !important; text-align: left !important; background: none; }
   .sl-markdown-content table.stackable td:first-child { font-weight: 600; color: var(--sl-color-white); padding-bottom: 0.35rem; }
-  .sl-markdown-content table.stackable td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); margin-top: 0.35rem; }
+  .sl-markdown-content table.stackable td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); margin-top: 0.45rem; }
   .sl-markdown-content table.stackable td:empty { display: none; }
-}
-@media (max-width: 50rem) {
   .sl-markdown-content table.stackable td > * { margin: 0; }
-  .sl-markdown-content table.stackable td[data-label]:not(:first-child)::before { margin-top: 0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-link-card { transition: none; }
 }

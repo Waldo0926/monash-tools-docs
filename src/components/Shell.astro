@@ -1,10 +1,13 @@
 ---
-// Page frame for the home page and the tools page: head, nav, footer, smooth scroll and reveals.
-// Docs pages are Starlight and do not use this.
+// Page frame for the home page and the tools page: head, nav, footer, theme sync and mobile menu.
+// Docs pages are Starlight and share the same localStorage `starlight-theme` preference.
 import '@fontsource-variable/inter';
-import '@fontsource/instrument-serif/400-italic.css';
 import '../styles/landing.css';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Menu from '@lucide/astro/icons/menu';
+import X from '@lucide/astro/icons/x';
+import Sun from '@lucide/astro/icons/sun';
+import Moon from '@lucide/astro/icons/moon';
 import { strings, type Lang } from '../i18n/landing';
 
 interface Props { lang: Lang; title?: string; description?: string; path?: string }
@@ -14,6 +17,8 @@ const title = Astro.props.title ?? t.title;
 const description = Astro.props.description ?? t.description;
 const link = (href: string) => (href.startsWith('http') || href.startsWith('/') ? href : `${t.prefix}/${href}`);
 const other = lang === 'zh' ? `/${path}` : `/zh-cn/${path}`;
+const menuLabel = lang === 'zh' ? '切换导航菜单' : 'Toggle navigation menu';
+const themeLabel = lang === 'zh' ? '切换明暗主题' : 'Toggle color theme';
 ---
 
 <!doctype html>
@@ -31,6 +36,22 @@ const other = lang === 'zh' ? `/${path}` : `/zh-cn/${path}`;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('starlight-theme');
+          const theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.dataset.theme = theme;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#fafafe' : '#060607');
+        } catch {}
+      })();
+    </script>
   </head>
   <body>
     <header class="nav" data-nav>
@@ -44,9 +65,34 @@ const other = lang === 'zh' ? `/${path}` : `/zh-cn/${path}`;
           <a class="hide-sm" href={link('tools/')}>{t.nav.tools}</a>
           <a class="hide-sm" href={link('choose/')}>{t.nav.docs}</a>
           <a class="hide-sm" href="https://github.com/Waldo0926">{t.nav.github}</a>
-          <a href={other} lang={lang === 'zh' ? 'en' : 'zh-CN'}>{t.otherLang.label}</a>
-          <a class="pill" href={link('study-kit/install/')}>{t.nav.start}<ArrowRight size={15} /></a>
+          <a class="hide-sm" href={other} lang={lang === 'zh' ? 'en' : 'zh-CN'}>{t.otherLang.label}</a>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label={themeLabel}>
+            <span class="i-sun" aria-hidden="true"><Sun size={16} /></span>
+            <span class="i-moon" aria-hidden="true"><Moon size={16} /></span>
+          </button>
+          <a class="pill hide-xs" href={link('study-kit/install/')}>{t.nav.start}<ArrowRight size={15} /></a>
+          <button
+            class="icon-btn nav-toggle"
+            type="button"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label={menuLabel}
+          >
+            <span class="i-open" aria-hidden="true"><Menu size={18} /></span>
+            <span class="i-close" aria-hidden="true"><X size={18} /></span>
+          </button>
         </nav>
+      </div>
+      <div class="nav-drawer" id="mobile-nav" data-menu hidden>
+        <div class="wrap nav-drawer-inner">
+          <a href={`${t.prefix}/#how`}>{t.nav.how}</a>
+          <a href={link('tools/')}>{t.nav.tools}</a>
+          <a href={link('choose/')}>{t.nav.docs}</a>
+          <a href="https://github.com/Waldo0926">{t.nav.github}</a>
+          <a href={other} lang={lang === 'zh' ? 'en' : 'zh-CN'}>{t.otherLang.label}</a>
+          <a class="nav-drawer-cta" href={link('study-kit/install/')}>{t.nav.start}<ArrowRight size={15} /></a>
+        </div>
       </div>
     </header>
 
@@ -75,43 +121,55 @@ const other = lang === 'zh' ? `/${path}` : `/zh-cn/${path}`;
 
     <script>
       import Lenis from 'lenis';
-      import { animate, inView } from 'motion';
 
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Smooth, slightly weighted scrolling. Skipped for reduced motion and on touch screens,
-      // where native scrolling already has momentum.
+      // Smooth scrolling on fine pointers only; skipped when reduced motion is preferred.
       if (!still && matchMedia('(pointer: fine)').matches) {
-        const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, anchors: { offset: -72 } });
+        const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95, anchors: { offset: -72 } });
         (window as any).__lenis = lenis;
         const raf = (time: number) => { lenis.raf(time); requestAnimationFrame(raf); };
         requestAnimationFrame(raf);
       }
 
-      // Nav turns solid once the page has scrolled.
+      // Nav turns solid once scrolled or when mobile menu is open.
       const nav = document.querySelector<HTMLElement>('[data-nav]');
-      const onScroll = () => nav?.classList.toggle('solid', window.scrollY > 8);
-      addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+      const menu = document.querySelector<HTMLElement>('[data-menu]');
+      const syncNavSurface = () => {
+        const open = menuBtn?.getAttribute('aria-expanded') === 'true';
+        nav?.classList.toggle('solid', window.scrollY > 8 || Boolean(open));
+      };
+      addEventListener('scroll', syncNavSurface, { passive: true });
+      syncNavSurface();
 
-      // Elements marked data-rise spring up into place the first time they enter the viewport.
-      // Children of a data-rise-group come in one after another.
-      const spring = { type: 'spring', stiffness: 170, damping: 19, mass: 0.9 } as const;
-      if (!still) {
-        document.querySelectorAll<HTMLElement>('[data-rise], [data-rise-group] > *').forEach((el) => {
-          el.style.opacity = '0';
-          el.style.transform = 'translateY(34px)';
-          el.style.filter = 'blur(6px)';
+      if (menuBtn && menu) {
+        const setOpen = (open: boolean) => {
+          menuBtn.setAttribute('aria-expanded', String(open));
+          menu.hidden = !open;
+          syncNavSurface();
+        };
+        menuBtn.addEventListener('click', () => setOpen(menu.hidden));
+        menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+        addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !menu.hidden) setOpen(false);
         });
-        inView('[data-rise]', (el) => {
-          animate(el, { opacity: 1, transform: 'translateY(0px)', filter: 'blur(0px)' }, { ...spring, opacity: { duration: 0.6, ease: 'easeOut' }, filter: { duration: 0.6, ease: 'easeOut' } });
-        }, { amount: 0.25 });
-        inView('[data-rise-group]', (group) => {
-          [...group.children].forEach((el, i) =>
-            animate(el, { opacity: 1, transform: 'translateY(0px)', filter: 'blur(0px)' }, { ...spring, delay: i * 0.07, opacity: { duration: 0.6, delay: i * 0.07 }, filter: { duration: 0.6, delay: i * 0.07 } }),
-          );
-        }, { amount: 0.15 });
       }
+
+      // Shared Starlight theme switcher (disable transitions for 1 frame to avoid flash).
+      const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const applyTheme = (next: 'light' | 'dark') => {
+        document.documentElement.classList.add('theme-switching');
+        document.documentElement.dataset.theme = next;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', next === 'light' ? '#fafafe' : '#060607');
+        try { localStorage.setItem('starlight-theme', next); } catch {}
+        requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('theme-switching')));
+      };
+      themeBtn?.addEventListener('click', () => {
+        const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        applyTheme(current === 'light' ? 'dark' : 'light');
+      });
 
       // Copy buttons
       for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {

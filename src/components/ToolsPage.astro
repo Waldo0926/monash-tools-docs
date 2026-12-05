@@ -26,22 +26,21 @@ const [kit, hub, ed, att, bot] = p.tools;
 
 <Shell lang={lang} title={p.title} description={p.description} path="tools/">
   <section class="tp-head wrap">
-    <h1 data-rise><span>{p.h1a}</span> <span class="accent">{p.h1b}</span></h1>
-    <p data-rise>{p.lead}</p>
+    <h1>{zh ? `${p.h1a}${p.h1b}` : `${p.h1a} ${p.h1b}`}</h1>
+    <p>{p.lead}</p>
   </section>
 
   <div class="wrap tp-layout">
   <nav class="tp-side" aria-label={p.title} data-tp-side>
     <ol>
-      {p.tools.map((tool, n) => <li><a href={`#${tool.id}`} data-tp-link={tool.id}><span>0{n + 1}</span>{tool.name}</a></li>)}
+      {p.tools.map((tool) => <li><a href={`#${tool.id}`} data-tp-link={tool.id}>{tool.name}</a></li>)}
     </ol>
   </nav>
   <div class="tp-main">
   {p.tools.map((tool, n) => (
     <section class="tp" id={tool.id} data-tp={tool.id}>
-        <div data-rise>
-          <p class="tp-kicker"><span>0{n + 1}</span>{tool.name}</p>
-          <h2>{tool.h2}</h2>
+        <div>
+          <h2>{zh ? `${tool.name}：${tool.h2}` : `${tool.name}: ${tool.h2}`}</h2>
           <p class="tp-desc">{tool.desc}</p>
           <dl class="facts">
             {tool.spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
@@ -60,7 +59,7 @@ const [kit, hub, ed, att, bot] = p.tools;
           </div>
         </div>
 
-        <figure class="demo" data-tabs data-rise>
+        <figure class="demo" data-tabs>
           <div class="demo-tabs" role="tablist">
             {tool.tabs.map((label, i) => (
               <button type="button" role="tab" data-tab aria-selected={i === 0 ? 'true' : 'false'}>{label}</button>
@@ -73,7 +72,7 @@ const [kit, hub, ed, att, bot] = p.tools;
 <Image src={courseExport} alt={zh ? 'Study Kit 1.11.2 实际整课导出，包含 PDF、Markdown、Ed Lessons 和遗漏索引；合成课程数据' : 'Actual Study Kit 1.11.2 whole-course export with PDF, Markdown, Ed Lessons and omission index; synthetic course data'} widths={[700, 1100, 1280]} sizes="(max-width: 900px) 100vw, 900px" />
               </div>
               <div class="demo-body" data-panel hidden>
-                <div class="chat" style="font-size:13.5px">
+                <div class="chat">
                   <div class="bubble me" style="background:#e8e6df">{zh ? 'monad 在哪份资料里讲过？' : 'Where were monads covered?'}</div>
                   <div class="a-tool"><i></i>search_content</div>
                   <div class="ui-row"><span class="ui-tag">PDF</span><div class="ui-main"><strong>Week 8 Lecture Slides</strong><span>{zh ? '第 14 页' : 'Page 14'}</span></div></div>
@@ -111,8 +110,8 @@ const [kit, hub, ed, att, bot] = p.tools;
               <div class="demo-body shot" data-panel>
                 <Image src={confirm} alt={zh ? '签到助手确认页：每节课一张卡片，只提交你勾选并确认上过的课' : 'The confirm page: one card per class, and only ticked classes you confirm are submitted'} widths={[700, 1100, 2070]} sizes="(max-width: 900px) 100vw, 900px" />
               </div>
-              <div class="demo-body" data-panel hidden style="display:grid;place-items:center">
-                <Image src={popup} alt={zh ? '扩展弹窗：本周找到 5 个里的 4 个签到码' : 'The extension popup showing 4 of 5 codes found this week'} width={422} style="border-radius:12px;max-width:100%;height:auto;box-shadow:0 8px 30px -10px rgba(0,0,0,.25)" />
+              <div class="demo-body demo-body--center" data-panel hidden>
+                <Image src={popup} alt={zh ? '扩展弹窗：本周找到 5 个里的 4 个签到码' : 'The extension popup showing 4 of 5 codes found this week'} width={422} class="demo-popup" />
               </div>
             </>
           )}

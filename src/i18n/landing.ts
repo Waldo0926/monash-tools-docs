@@ -29,7 +29,7 @@ export const strings = {
       h1a: 'Ask your AI about',
       h1b: 'your Moodle and Ed',
       lead:
-        'Study Kit syncs your own Moodle and Ed to your computer, so Claude, ChatGPT, Codex, Cursor and other AI apps can look things up for you. Ask what is due this week, what is new on Ed, which slide covers a topic, or what the marker wrote on your assignment. School mail and attendance can be added later if you want. Your login stays on your computer.',
+        'Sync your Moodle and Ed locally so Claude, ChatGPT, Codex, or Cursor can search slides, deadlines, and feedback. Your login stays on your computer.',
       tabs: ['Ask your AI', 'macOS', 'Windows'],
       cmds: [
         'Install Monash Study Kit for me. The steps are here: https://docs.secureview.tech/agents/study-kit.md',
@@ -37,9 +37,9 @@ export const strings = {
         INSTALL_WIN,
       ],
       notes: [
-        'Send this to Claude Code, Codex or any AI that can run commands. It installs everything and tells you when to paste your Ed token and pass MFA.',
-        'Or paste it into Terminal yourself. It installs the monash command and walks you through signing in.',
-        'Or paste it into PowerShell yourself. No Python needed.',
+        'Paste into Claude Code, Codex, or any AI with terminal access. It guides you through Ed token and MFA.',
+        'Paste into Terminal to install the monash command and sign in.',
+        'Paste into PowerShell to install. No Python needed.',
       ],
       primary: 'Install guide',
       secondary: 'All tools',
@@ -108,31 +108,31 @@ export const strings = {
   },
   zh: {
     htmlLang: 'zh-CN',
-    title: 'Monash学生工具',
+    title: 'Monash 学生工具',
     description: '给Monash同学的免费工具：查课程、规划学位、查看Moodle和Ed更新、找签到码',
     prefix: '/zh-cn',
     otherLang: { label: 'English', href: '/' },
     nav: { how: '怎么工作', tools: '工具', docs: '文档', github: 'GitHub', start: '开始使用' },
     copy: '复制',
     hero: {
-      h1a: '让AI帮你查',
-      h1b: 'Moodle和Ed',
+      h1a: '让 AI 帮你查',
+      h1b: 'Moodle 和 Ed',
       lead:
-        'Study Kit把你自己的Moodle和Ed同步到电脑上，Claude、ChatGPT、Codex、Cursor这些AI就能帮你查，可以问这周要交什么、Ed有什么新帖、哪页讲义讲了某个知识点、老师给你的作业写了什么评语，学校邮箱和考勤想用的话之后再接，登录信息只留在你电脑上',
-      tabs: ['让AI装', 'macOS', 'Windows'],
+        '把你自己的 Moodle 和 Ed 同步到本地，让 Claude、ChatGPT、Codex 或 Cursor 直接查课件、截止日期和评语，登录信息只留在你电脑上。',
+      tabs: ['让 AI 装', 'macOS', 'Windows'],
       cmds: [
         '帮我安装 Monash Study Kit，步骤在这里：https://docs.secureview.tech/agents/study-kit.md',
         INSTALL_MAC,
         INSTALL_WIN,
       ],
       notes: [
-        '发给Claude Code、Codex这类能跑命令的AI，它会帮你装好，到了要粘贴Ed令牌、过MFA的时候会叫你',
-        '也可以自己粘贴到“终端”运行，装好后会带你登录',
-        '也可以自己粘贴到PowerShell运行，不用先装Python',
+        '发给 Claude Code、Codex 等能执行命令的 AI，它会带你粘贴 Ed 令牌并完成 MFA。',
+        '粘贴到“终端”运行，装好后会带你登录。',
+        '粘贴到 PowerShell 运行，不用先装 Python。',
       ],
       primary: '安装说明',
       secondary: '全部工具',
-      meta: '对Moodle和Ed只读 · 邮件和签到须你确认 · MIT开源 · 在你电脑上运行',
+      meta: '对 Moodle 和 Ed 只读 · 邮件和签到须你确认 · MIT 开源 · 在你电脑上运行',
     },
     sheets: [
       { unit: 'FIT2102', name: '第8周课件', meta: 'PDF · 第14页' },
