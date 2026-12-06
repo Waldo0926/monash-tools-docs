@@ -32,6 +32,14 @@ export default defineConfig({
       customCss: ['@fontsource-variable/inter', './src/styles/custom.css'],
       head: [
         { tag: 'link', attrs: { rel: 'alternate', type: 'text/plain', href: '/llms.txt', title: 'llms.txt' } },
+        {
+          tag: 'script',
+          attrs: {
+            defer: true,
+            src: 'https://static.cloudflareinsights.com/beacon.min.js',
+            'data-cf-beacon': '{"token": "7bee415b476e4ae1b08dcc49515e96f0"}',
+          },
+        },
       ],
       sidebar: [
         group('Start here', '从这里开始', '', ['choose', 'ai-setup', 'contact']),
