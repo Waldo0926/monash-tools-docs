@@ -24,7 +24,7 @@ The `monash` command does not use any AI, so it works when you are out of AI usa
 
 You get the raw information without a summary. You can paste the output into any AI if you want one.
 
-Background sync and session refresh run while your AI app is open, because that is when the MCP server runs. They keep going even if your usage runs out. If the app is closed, run `monash sync` before you query, and `monash login` if Moodle has expired.
+Background sync and session refresh run while your AI app is open, because that is when the MCP server runs. They keep going even if your usage runs out. If the app is closed, run `monash sync` before you query, and `monash login` if Moodle has expired. To keep Moodle signed in while the app is closed, turn on [`monash keepalive install`](/study-kit/ask-claude/#keep-moodle-signed-in-when-the-ai-app-is-closed).
 
 Every command is listed on [Command reference](/study-kit/commands/).
 

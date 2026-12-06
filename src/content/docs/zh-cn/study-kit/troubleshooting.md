@@ -143,6 +143,14 @@ Windows 上正在运行的程序不能被覆盖，AI 软件开着时会一直开
 
 登录过期的话，让 AI 重新接一次，或者运行 `monash gmail login` / `monash attendance login`
 
+## Moodle 隔几个小时就掉线
+
+Moodle 4 小时没动静就会退出登录，而 Study Kit 只在 AI 软件开着时续期
+
+运行 `monash keepalive install`（1.20 起）让电脑在后台续期，见[AI 软件关着时也保持 Moodle 登录](/zh-cn/study-kit/ask-claude/#ai-软件关着时也保持-moodle-登录)
+
+`monash doctor` 里后台续期那行提示要登录的话，是 Okta 又要 MFA 了，运行一次 `monash login` 就好
+
 ## 还是不行
 
 MCP 后台日志是[数据文件夹](/zh-cn/study-kit/privacy/#数据存在哪)里的 `mcp.log`

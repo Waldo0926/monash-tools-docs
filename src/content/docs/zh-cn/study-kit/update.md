@@ -15,9 +15,14 @@ Windows 上它会告诉你先退出 Claude、再运行哪条命令，因为正�
 
 用 Codex、Cursor 等的话，更新前先把它们关掉
 
-有新版本时会提醒你：终端命令后面多一行提示，在 AI 里问待办时也会顺带说一句
+有新版本时会提醒你，还会附上这次更新了什么（1.21 起）：
 
-每天最多查一次 GitHub，不带任何个人信息
+- 待办面板顶部有一条横幅，可以一键复制 `monash update`
+- AI 每天会提一次
+- 终端里运行命令后多一行提示
+- 打开了[后台续期](/zh-cn/study-kit/ask-claude/#ai-软件关着时也保持-moodle-登录)的话，每个新版本还会弹一次系统通知（Mac 上显示是“脚本编辑器”发的）
+
+每天最多查一次 PyPI 和 GitHub 上的一个公开文件，不带任何个人信息
 
 不想要的话：`monash config update_check false`
 
@@ -69,6 +74,15 @@ Windows PDF 浏览器冷启动失败时，会清理失败进程并用新的临�
 Gmail/Drive 权限和资料隔离说明同步修正
 
 发布工作流已通过三平台测试、打包和从 PyPI 安装验证
+
+## 1.21.0 已发布
+
+[1.21.0 Release](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.21.0) 同时带上了 1.20.0 的改动（1.20.0 合并了但没单独发布）
+
+- **后台续期（1.20）**：`monash keepalive install` 让 AI 软件关着时 Moodle 也不掉线，见[AI 软件关着时也保持 Moodle 登录](/zh-cn/study-kit/ask-claude/#ai-软件关着时也保持-moodle-登录)；`monash setup` 会问要不要打开，`monash uninstall` 会一起删掉，`monash doctor` 显示上次运行的结果
+- **更新说明（1.21）**：新版本会附上更新了什么，在待办面板、AI、终端和系统通知里都能看到
+
+运行 `monash update`，然后[重启使用 Study Kit 的 AI 软件](/zh-cn/study-kit/troubleshooting/#完全退出再重开-ai-软件)，再运行 `monash keepalive install`（或者重新跑一次 `monash setup`）打开后台续期
 
 ## 1.19.1 已发布
 

@@ -123,6 +123,22 @@ After a shutdown or a long sleep the Moodle session expires. The AI tells you an
 
 While the login is expired, **deadlines still work** (they come from Moodle's calendar subscription link, which needs no login) and Ed is not affected.
 
+## Keep Moodle signed in when the AI app is closed
+
+Moodle logs you out after 4 hours with no activity. While your AI app is open, Study Kit renews the session every 20 minutes, but once you close the app nothing renews it. Study Kit 1.20 and later can do it in the background instead:
+
+```bash
+monash keepalive install
+```
+
+- **macOS**: adds a launchd job. macOS may show a "Background Items Added" notice naming monash; that's this job.
+- **Windows**: adds a task called `monash-study-kit keepalive` to Task Scheduler. It runs on battery too and doesn't flash a window.
+- Every 20 minutes it renews the session. If the session already expired, for example after a night with the laptop closed, it signs back in quietly with Study Kit's own browser window profile. When Okta wants your password or MFA it stops and `monash doctor` tells you to run `monash login`. It never opens a window.
+- It can't run while the computer is asleep or off. After you wake or start the computer it runs once straight away.
+- `monash setup` asks whether to turn it on. `monash keepalive status` shows the last run, `monash keepalive uninstall` turns it off.
+
+The Ed token doesn't expire, so Ed needs none of this. The idea of a launchd keepalive job comes from [bunizao/moodle-cli](https://github.com/bunizao/moodle-cli) (MIT).
+
 ## It cannot
 
 Submit assignments, attempt quizzes or post on Ed. Do those on the website yourself. Mail actions and attendance check-in only run after you confirm each one.

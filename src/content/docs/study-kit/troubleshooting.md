@@ -104,6 +104,10 @@ That is expected for the bundled app. Click **Advanced**, then **Continue**. If 
 
 Run `monash doctor`: it has a line for each once they are connected, with what to fix. If a login expired, ask your AI to connect it again, or run `monash gmail login` or `monash attendance login`.
 
+## Moodle keeps logging me out
+
+Moodle ends the session after 4 hours with no activity, and Study Kit only renews it while your AI app is open. Run `monash keepalive install` (1.20 or later) so your computer renews it in the background; see [Keep Moodle signed in](/study-kit/ask-claude/#keep-moodle-signed-in-when-the-ai-app-is-closed). If `monash doctor` says the background keepalive needs a login, Okta wants MFA again: run `monash login` once.
+
 ## Still stuck
 
 The MCP background log is `mcp.log` in the [data folder](/study-kit/privacy/#where-data-lives). Open an [issue](https://github.com/Waldo0926/monash-study-kit/issues) with the `monash doctor` output.

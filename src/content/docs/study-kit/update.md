@@ -11,7 +11,14 @@ monash update
 
 [Restart your AI app](/study-kit/troubleshooting/#fully-quit-and-reopen-your-ai-app) afterwards. On Windows it tells you to quit Claude first and which command to run, because a running program cannot be overwritten. If you use Codex, Cursor or another app, close it before updating.
 
-When a new version is out you will hear about it: an extra line after terminal commands, and a short mention when you ask your AI for your to-dos. It checks GitHub at most once a day and sends no personal information. Turn it off with `monash config update_check false`.
+When a new version is out you will hear about it, with a short note on what changed (1.21 and later):
+
+- a banner at the top of the to-do panel, with a button to copy `monash update`
+- your AI mentions it once a day
+- an extra line after terminal commands
+- a system notification once per version, if the [background keepalive](/study-kit/ask-claude/#keep-moodle-signed-in-when-the-ai-app-is-closed) is on (on a Mac it comes from Script Editor)
+
+It checks PyPI and one public file on GitHub at most once a day and sends no personal information. Turn it off with `monash config update_check false`.
 
 `monash update` keeps the optional parts you installed (school mail, attendance, recordings).
 
@@ -49,6 +56,15 @@ Run `monash export --help`, then follow [whole-course export](/study-kit/materia
 ## 1.11.2 is released
 
 [Release 1.11.2](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.11.2) is published on PyPI and GitHub. Run `monash update`, then [restart the AI app using Study Kit](/study-kit/troubleshooting/#fully-quit-and-reopen-your-ai-app). On Windows, a failed PDF browser cold start is reaped and retried once with a fresh temporary profile; partially written port files and transient connections are retried too. The release also corrects Gmail/Drive permission and materials-isolation documentation. The release workflow passed cross-platform tests, packaging and installation from PyPI on all three platforms.
+
+## 1.21.0 is released
+
+[Release 1.21.0](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.21.0) also carries 1.20.0, which was merged but not published on its own.
+
+- **Background keepalive (1.20)**: `monash keepalive install` keeps Moodle signed in while your AI app is closed. See [Keep Moodle signed in](/study-kit/ask-claude/#keep-moodle-signed-in-when-the-ai-app-is-closed). `monash setup` offers it, `monash uninstall` removes it and `monash doctor` shows its last run.
+- **Update notes (1.21)**: new versions come with a short note on what changed, shown in the to-do panel, by your AI, in the terminal and as a system notification.
+
+Run `monash update`, then [restart the AI app using Study Kit](/study-kit/troubleshooting/#fully-quit-and-reopen-your-ai-app). Then run `monash keepalive install`, or `monash setup` again, to turn on the keepalive.
 
 ## 1.19.1 is released
 

@@ -52,7 +52,7 @@ It only reads. Requests are spaced out, so it does not hammer university systems
 
 ## Update checks
 
-Once a day at most it asks GitHub whether a new version exists, with no personal information. Turn it off with `monash config update_check false`.
+Once a day at most it asks PyPI whether a new version exists and reads one public file on GitHub (`notice.json`) for the note about it, with no personal information. If the background keepalive is on, it runs this check too. Turn it off with `monash config update_check false`.
 
 ## Remove everything
 

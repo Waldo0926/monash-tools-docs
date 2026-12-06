@@ -88,7 +88,7 @@ MCP 默认只读；显式开启 `ontrack_write_enabled` 后增加经预览与确
 
 ## 检查更新
 
-每天最多问一次 GitHub 有没有新版本，不带任何个人信息
+每天最多问一次 PyPI 有没有新版本，再读 GitHub 上一个公开文件（`notice.json`）里的更新说明，不带任何个人信息；打开了后台续期的话，它也会做这一次检查
 
 不想要的话：`monash config update_check false`
 
