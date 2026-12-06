@@ -1,6 +1,6 @@
 ---
 title: 只给自己用的工具
-description: ed-digest 和 moodle-sync 是私有的，它们做什么，以及该用哪个公开工具代替
+description: ed-digest 和 monash-study-mcp 是私有的，它们做什么，以及该用哪个公开工具代替
 ---
 
 我有两个工具是私有的，因为它们跑在我自己的服务器上，用的是我自己的课程数据
@@ -13,7 +13,7 @@ description: ed-digest 和 moodle-sync 是私有的，它们做什么，以及�
 
 **代替它：** 在浏览器里看和搜用 [Ed Web](/zh-cn/ed-web/)，在 AI 软件里问 Ed 有什么新的用 [Study Kit](/zh-cn/study-kit/)
 
-## moodle-sync
+## monash-study-mcp
 
 Study Kit 的 Moodle 部分的服务器版
 

@@ -50,6 +50,26 @@ Run `monash export --help`, then follow [whole-course export](/study-kit/materia
 
 [Release 1.11.2](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.11.2) is published on PyPI and GitHub. Run `monash update`, then [restart the AI app using Study Kit](/study-kit/troubleshooting/#fully-quit-and-reopen-your-ai-app). On Windows, a failed PDF browser cold start is reaped and retried once with a fresh temporary profile; partially written port files and transient connections are retried too. The release also corrects Gmail/Drive permission and materials-isolation documentation. The release workflow passed cross-platform tests, packaging and installation from PyPI on all three platforms.
 
+## 1.19.1 is released
+
+[Release 1.19.1](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.19.1) fixes Windows config files saved with a UTF-8 BOM in `monash setup`, `monash connect` and `monash uninstall`. Invalid Claude Desktop JSON and `mcpServers: null` no longer abort setup, `monash connect hermes` matches `mcp_servers:` strictly instead of prefix-similar keys, to-do/semester commands warn when Ed has not finished a full sync, and the MCP server replies to unknown protocol versions with its own version. Run `monash update`, then [restart the AI app using Study Kit](/study-kit/troubleshooting/#fully-quit-and-reopen-your-ai-app).
+
+## 1.19.0 is released
+
+[Release 1.19.0](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.19.0) adds `monash connect hermes` to register Study Kit under `mcp_servers` in `~/.hermes/config.yaml` (or `$HERMES_HOME/config.yaml`), saving a backup first and supporting `--print` and `--remove`.
+
+## 1.18.0 and 1.18.1 are released
+
+[Release 1.18.0](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.18.0) adds optional pure-Python OnTrack / Doubtfire support (`monash ontrack`) for units, task progress/deadlines/grades, task sheet PDF-to-Markdown (`monash ontrack read`), resource downloads, tutor chat counts, local snapshot sync (`monash ontrack sync`), confirmation-gated write actions, and optional MCP tools (`ontrack_units`, `ontrack_tasks`, `ontrack_task_sheet`, `ontrack_chats`, and opt-in `ontrack_prepare_action`). [Release 1.18.1](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.18.1) defaults `ontrack_url` to `https://ontrack.infotech.monash.edu` so `monash ontrack login` works without passing `--url`.
+
+## 1.17.0 is released
+
+[Release 1.17.0](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.17.0) makes the to-do, lesson progress and quiz panels bilingual: they display English when your AI app is set to a non-Chinese language, and Chinese when it is set to Chinese, with button prompts following the same language.
+
+## 1.16.1 is released
+
+[Release 1.16.1](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.16.1) asks during `monash setup` whether your units use Ed before opening Ed's token page, and adds `monash setup --no-ed` for Moodle-only setups.
+
 ## 1.16.0 is released
 
 [Release 1.16.0](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.16.0) lets you choose what `monash sync` downloads: a size limit (300 MB by default), kinds of files to leave out, and per-sync `--videos`, `--max-mb` and `--skip-types`. `monash skipped` lists what was left out and `--get` downloads the files you pick; your AI app can do the same. See [Choose what gets downloaded](/study-kit/cli/#choose-what-gets-downloaded). It also fixes two bugs: syncing one unit while the AI app was syncing could delete partial downloads, and files named like `CON.pdf` failed on Windows. Run `monash update`, then [restart the AI app using Study Kit](/study-kit/troubleshooting/#fully-quit-and-reopen-your-ai-app).

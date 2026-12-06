@@ -26,6 +26,7 @@ Open an issue on the tool's repository:
 | Monash Hub | [Waldo0926/monash-hub](https://github.com/Waldo0926/monash-hub/issues) |
 | Ed Web | [Waldo0926/ed-web](https://github.com/Waldo0926/ed-web/issues) |
 | Attendance Helper | [Waldo0926/monash-attendance-reminder](https://github.com/Waldo0926/monash-attendance-reminder/issues) |
+| WeChat Q&A bot | [Waldo0926/wechat-bot](https://github.com/Waldo0926/wechat-bot/issues) |
 | This site | [Waldo0926/monash-tools-docs](https://github.com/Waldo0926/monash-tools-docs/issues) |
 
 Don't use GitHub? [Message me on WhatsApp or WeChat](/contact/).

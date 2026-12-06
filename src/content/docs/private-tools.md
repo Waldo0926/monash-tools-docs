@@ -1,6 +1,6 @@
 ---
 title: Tools I only run for myself
-description: ed-digest and moodle-sync are private. What they do, and which public tool to use instead.
+description: ed-digest and monash-study-mcp are private. What they do, and which public tool to use instead.
 ---
 
 Two of my tools are private because they run on my own server with my own course data. They are not available to install, but the useful parts are already in the public tools.
@@ -11,7 +11,7 @@ A daily digest of my Ed forums: it syncs posts on a schedule, stores them in a d
 
 **Use instead:** [Ed Web](/ed-web/) for reading and searching in the browser, or [Study Kit](/study-kit/) to ask your AI app what is new on Ed.
 
-## moodle-sync
+## monash-study-mcp
 
 The server version of Study Kit's Moodle side. It keeps my course files synced and lets me reach them from Claude on any device.
 
