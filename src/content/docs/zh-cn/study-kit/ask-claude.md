@@ -148,6 +148,28 @@ AI 会告诉你并问要不要登录，同意的话它会在你电脑上打开�
 
 登录过期期间，**截止日期照样能查**（用的是 Moodle 的日历订阅链接，不需要登录），Ed 不受影响
 
+## AI 软件关着时也保持 Moodle 登录
+
+Moodle 4 小时没动静就会退出登录
+
+AI 软件开着的时候，Study Kit 每 20 分钟续一次期，但软件一关就没人续了
+
+1.20 起可以交给电脑在后台续：
+
+```bash
+monash keepalive install
+```
+
+- **macOS**：加一个 launchd 任务，系统可能会提示“已添加后台项目”，名字是 monash，就是它
+- **Windows**：在任务计划程序里加一个叫 `monash-study-kit keepalive` 的任务，用电池时也会运行，不会弹黑窗口
+- 每 20 分钟续一次期；已经过期了（比如笔记本合了一晚上）就用 Study Kit 自己的登录窗口配置在后台悄悄登回去，Okta 要密码或 MFA 时会停下，`monash doctor` 会提示你运行 `monash login`，不会自己弹窗
+- 电脑睡眠或关机时没法运行，醒来或开机后马上补跑一次
+- `monash setup` 会问要不要打开，`monash keepalive status` 看上次运行的结果，`monash keepalive uninstall` 关掉
+
+Ed 的令牌不会过期，所以 Ed 不需要这些
+
+后台续期的做法参考了 [bunizao/moodle-cli](https://github.com/bunizao/moodle-cli)（MIT）的 launchd 续期任务
+
 ## 它做不到
 
 交作业、做测验、在 Ed 上发帖

@@ -54,6 +54,7 @@ Tell the student, in these words or close to them:
 > 2. open a separate browser window: log in to Monash with Okta and MFA, and the window closes by itself,
 > 3. ask which units to track,
 > 4. connect to Claude Desktop and Claude Code. On Windows, fully quit Claude Desktop from the tray first when it asks. If you do not use Claude, ignore the message that it cannot find Claude Desktop.
+> 5. on macOS and Windows, ask whether to keep Moodle signed in in the background. Answer yes so Moodle doesn't log you out when the AI app is closed.
 >
 > Do not paste your token here. Tell me when it says setup is done.
 
@@ -131,6 +132,7 @@ It defaults to Monash's OnTrack site (`https://ontrack.infotech.monash.edu`; pas
 | Login window does not open | Install Chrome or Edge, or `monash config browser "<path to chrome>"` |
 | monash missing in Claude | `monash setup claude` (on Windows, quit Claude from the tray first) |
 | monash missing in Codex, Cursor and others | `monash connect` to check, then `monash connect <client>` and restart the app |
+| Moodle logs out every few hours | `monash keepalive install` (1.20 or later, macOS and Windows); if `monash doctor` says it needs a login, the student runs `monash login` |
 | Anything else | `monash doctor`, then https://docs.secureview.tech/study-kit/troubleshooting/ |
 
 ## If the student says a file is missing
@@ -163,4 +165,4 @@ serving or `monash connect` for them. Use profile-scoped `status`, `sync` and
 preserves materials unless `--all` is requested, and keeps files on revocation
 failure. Ed token deletion remains manual.
 
-Latest published release: 1.19.1. Use `monash update` for an existing installation; its release workflow verified PyPI installs on Windows, macOS and Linux. `monash uninstall` revokes Google Drive and Gmail access for the default account and every named profile before deleting data, and deletes nothing if revoking fails.
+Latest published release: 1.21.0. Use `monash update` for an existing installation; its release workflow verified PyPI installs on Windows, macOS and Linux. `monash uninstall` revokes Google Drive and Gmail access for the default account and every named profile before deleting data, and deletes nothing if revoking fails.

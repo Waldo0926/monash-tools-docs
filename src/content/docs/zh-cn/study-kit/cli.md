@@ -32,6 +32,8 @@ description: monash 命令在终端里回答同样的问题，完全不耗 AI �
 
 就算额度用完也照常进行；软件关掉的话，查之前先 `monash sync`，Moodle 过期了先 `monash login`
 
+想让软件关着时 Moodle 也不掉线，打开[后台续期](/zh-cn/study-kit/ask-claude/#ai-软件关着时也保持-moodle-登录)：`monash keepalive install`
+
 全部命令见[命令速查](/zh-cn/study-kit/commands/)
 
 ## 选择下载哪些文件
