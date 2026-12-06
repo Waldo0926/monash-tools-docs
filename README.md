@@ -10,13 +10,13 @@
 
 Guides for the free tools I built for Monash students, in English and Chinese:
 
-- **Study Kit 1.16.0**: lets your AI app read your own Moodle and Ed. Deadlines, Ed updates, what changed in your units, your submitted work and marking feedback, full-text search and whole-unit exports, plus optional school mail and attendance. Your AI can install it for you from one pasted line.
+- **Study Kit 1.19.1**: lets your AI app read your own Moodle, Ed and optional OnTrack/Doubtfire. Deadlines, Ed updates, what changed in your units, your submitted work and marking feedback, full-text search and whole-unit exports, plus optional school mail and attendance. Your AI can install it for you from one pasted line.
 - **Monash Hub**: units, electives with no exam or no prerequisite, degrees, course maps, WAM/GPA, Malaysia fees and official guides.
 - **Ed Web**: read and search an Ed forum in the browser.
 - **Attendance Helper**: Chrome extension that finds attendance codes and submits only the classes you confirm. On the [Chrome Web Store](https://chromewebstore.google.com/detail/monash-attendance-helper/mnbkcmgkjmfngcifndchaidndhdfafcd).
 - **WeChat Q&A bot**: answers students and parents in Chinese from official pages, with sources, and hands real questions it can't answer to a person.
 
-There is also a page on the two tools I keep private (ed-digest and moodle-sync) and which public tool to use instead.
+There is also a page on the two tools I keep private (ed-digest and monash-study-mcp) and which public tool to use instead.
 
 ![Home page of docs.secureview.tech: the Study Kit install command and links to the guides](docs/home.png)
 
@@ -45,6 +45,6 @@ Not affiliated with Monash University, Ed or Anthropic. Icons by [Lucide](https:
 
 ## Keeping examples current
 
-The Study Kit guide and Tools page cover release **1.16.0**. Screenshots refreshed on **3 November 2026** include the current live Hub marks/search pages, the actual 1.11.2 local library, the docs homepage and a synthetic offline course export. Demo marks and materials contain no personal account data. The export screenshot intentionally retains a missing attachment and an unauthorized Google link; it is not proof that every course can be exported completely. The fixture and reproduction steps live in [Study Kit screenshots](https://github.com/Waldo0926/monash-study-kit/tree/main/docs/screenshots).
+The Study Kit guide and Tools page cover release **1.19.1**. Screenshots refreshed on **3 November 2026** include the current live Hub marks/search pages, the actual 1.11.2 local library, the docs homepage and a synthetic offline course export. Demo marks and materials contain no personal account data. The export screenshot intentionally retains a missing attachment and an unauthorized Google link; it is not proof that every course can be exported completely. The fixture and reproduction steps live in [Study Kit screenshots](https://github.com/Waldo0926/monash-study-kit/tree/main/docs/screenshots).
 
 When changing a tool, review both language guides, Tools-page text and tabs, screenshots, README descriptions and Blog project/article descriptions together. A version-label edit alone does not refresh an image.

@@ -35,6 +35,7 @@ Monash、Moodle、Ed 和 OnTrack/Doubtfire 归各自所有者
 | Monash Hub | [Waldo0926/monash-hub](https://github.com/Waldo0926/monash-hub/issues) |
 | Ed Web | [Waldo0926/ed-web](https://github.com/Waldo0926/ed-web/issues) |
 | 签到助手 | [Waldo0926/monash-attendance-reminder](https://github.com/Waldo0926/monash-attendance-reminder/issues) |
+| 公众号问答机器人 | [Waldo0926/wechat-bot](https://github.com/Waldo0926/wechat-bot/issues) |
 | 本站 | [Waldo0926/monash-tools-docs](https://github.com/Waldo0926/monash-tools-docs/issues) |
 
 不用 GitHub 的话，也可以[加 WhatsApp 或微信问我](/zh-cn/contact/)

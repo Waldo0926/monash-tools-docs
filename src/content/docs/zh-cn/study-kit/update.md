@@ -70,6 +70,30 @@ Gmail/Drive 权限和资料隔离说明同步修正
 
 发布工作流已通过三平台测试、打包和从 PyPI 安装验证
 
+## 1.19.1 已发布
+
+[1.19.1 Release](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.19.1) 修复 Windows 下配置文件带 UTF-8 BOM 时 `monash setup`、`monash connect` 和 `monash uninstall` 报 JSON 错误的问题
+
+Claude Desktop 配置损坏或 `mcpServers` 为 `null` 时不再中断，会保留原文件并打印手动配置片段；`monash connect hermes` 严格匹配 `mcp_servers:` 键名；Ed 尚未完成首次完整同步时待办和学期命令会明确提示；MCP 服务端收到未知协议版本时返回自身支持的版本
+
+运行 `monash update`，然后[重启使用 Study Kit 的 AI 软件](/zh-cn/study-kit/troubleshooting/#完全退出再重开-ai-软件)
+
+## 1.19.0 已发布
+
+[1.19.0 Release](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.19.0) 新增 `monash connect hermes`，可将 Study Kit 自动写入 `~/.hermes/config.yaml`（或 `$HERMES_HOME/config.yaml`）的 `mcp_servers` 下，修改前先做备份，同样支持 `--print` 和 `--remove`
+
+## 1.18.0 与 1.18.1 已发布
+
+[1.18.0 Release](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.18.0) 新增可选的纯 Python OnTrack / Doubtfire 支持（`monash ontrack`），涵盖课程列表、任务进度与截止日期、任务说明 PDF 转 Markdown（`monash ontrack read`）、资料下载、未读助教评论数、本地快照同步（`monash ontrack sync`）、需二次确认的写操作以及可选 MCP 工具；[1.18.1 Release](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.18.1) 将 `ontrack_url` 默认指向 `https://ontrack.infotech.monash.edu`，`monash ontrack login` 无需手动传 `--url`
+
+## 1.17.0 已发布
+
+[1.17.0 Release](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.17.0) 为待办、课程进度和测验面板加入中英双语切换：AI 客户端设为中文时显示中文，设为其他语言时显示英文，面板按钮发送的提示词语言同步跟随
+
+## 1.16.1 已发布
+
+[1.16.1 Release](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.16.1) 让 `monash setup` 先询问你的课程是否使用 Ed，并支持 `monash setup --no-ed` 只配置 Moodle
+
 ## 1.16.0 已发布
 
 [1.16.0 Release](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.16.0) 可以选择 `monash sync` 下载哪些文件：大小上限（默认 300 MB）、整类不下，`--videos`、`--max-mb`、`--skip-types` 只改这一次，详见[选择下载哪些文件](/zh-cn/study-kit/cli/#选择下载哪些文件)
