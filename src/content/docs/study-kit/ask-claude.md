@@ -40,9 +40,9 @@ Ask in your own words. The AI picks tools by meaning, not keywords, so "anything
 
 | You can ask | What it checks |
 | --- | --- |
-| "What's my grade in FIT2109 so far?" | Totals, each item's mark and feedback |
+| "What's my grade in ECW1101 so far?" | Totals, each item's mark and feedback |
 | "Read what I submitted for A1 and go through the marker's comments" | Your submitted files or online text and the full feedback for that assignment |
-| "Any recent announcements for FIT2102?" | Moodle announcements |
+| "Any recent announcements for AMU1010?" | Moodle announcements |
 | "Has anyone messaged me on Moodle?" | Moodle messages, read-only |
 
 ## School mail and attendance (optional)
@@ -55,7 +55,7 @@ Once [connected](/study-kit/mail-attendance/):
 | "Find the email about my exchange application and tell me what the attachment says" | Offline search, the whole thread and the attachment text |
 | "Draft a reply asking for an extension" | Shows the full draft first; it is created only after you confirm |
 | "Which classes this week haven't I checked in to?" | Your classes and check-in status from the attendance portal |
-| "What's the code for today's FIT2102 workshop?" | Candidate codes from Moodle, Ed and school mail, each with its source |
+| "What's the code for today's ENG1014 lab?" | Candidate codes from Moodle, Ed and school mail, each with its source |
 | "I just finished the workshop, check me in with ABCDE" | Shows the class and code first; it submits only after you confirm |
 
 ## Upkeep
@@ -71,7 +71,7 @@ Once [connected](/study-kit/mail-attendance/):
 
 ![Asked "What does Assignment 2 ask for, and how is it marked?", the AI lists what to submit, the mark split, the moved deadline and a tutor's clarification on Ed, each with its source (made-up course data)](../../../assets/study-kit/ask-assignment-en.png)
 
-![Asked "Which week covered regression, and which page of the slides?", the AI gives the slide pages, the Ed pre-class lesson and a time in the recording (made-up course data)](../../../assets/study-kit/ask-topic-en.png)
+![Asked "Which week covered regression, and which page of the slides?", the AI gives the slide pages, a tutorial question and a time in the recording (made-up course data)](../../../assets/study-kit/ask-topic-en.png)
 
 ![Asked "What have staff added on Ed?", the AI lists three new staff replies this week and who wrote each (made-up course data)](../../../assets/study-kit/ask-ed-en.png)
 
@@ -83,13 +83,13 @@ From Study Kit 1.4.0, three answers can also show up as a small panel in apps th
 
 - **To-dos**: "What do I need to do this week?" shows deadline cards and lessons you have not started.
 
-  ![The to-do panel: an assignment due in two days, a possibly missed exercise and an Ed lesson not started yet, with walk-through and quiz buttons (made-up course data, captured 21 November 2026)](../../../assets/study-kit/panel-todo-en.png)
+  ![The to-do panel: an assignment due soon, a possibly missed exercise and an Ed lesson not started yet, with walk-through and quiz buttons (made-up course data)](../../../assets/study-kit/panel-todo-en.png)
 
 - **Lesson progress**: "Show my FIT2102 lesson progress" shows each module with how many lessons are done.
 
   ![The lesson progress panel: one progress bar per week, with buttons on each unfinished lesson (made-up course data, captured 21 November 2026)](../../../assets/study-kit/panel-progress-en.png)
 
-- **Quiz practice**: "Help me practise the ETC1000 week 4 quiz" shows the questions with clickable options. When you finish, **Send to AI to mark** sends your choices back to the chat and the AI explains them from the lesson text.
+- **Quiz practice**: "Help me practise the FIT1043 week 4 quiz" shows the questions with clickable options. When you finish, **Send to AI to mark** sends your choices back to the chat and the AI explains them from the lesson text.
 
   ![The quiz panel: question 1 with four options and the picked one outlined in blue (made-up course data, captured 21 November 2026)](../../../assets/study-kit/panel-quiz-en.png)
 
@@ -127,6 +127,8 @@ While the login is expired, **deadlines still work** (they come from Moodle's ca
 
 Moodle logs you out after 4 hours with no activity. While your AI app is open, Study Kit renews the session every 20 minutes, but once you close the app nothing renews it. Study Kit 1.20 and later can do it in the background instead:
 
+![Two timelines: without the background keepalive Moodle signs you out 4 hours after you close the AI app; with it the computer renews the session every 20 minutes and you stay signed in (illustration)](../../../assets/study-kit/keepalive-en.png)
+
 ```bash
 monash keepalive install
 ```
@@ -136,6 +138,7 @@ monash keepalive install
 - Every 20 minutes it renews the session. If the session already expired, for example after a night with the laptop closed, it signs back in quietly with Study Kit's own browser window profile. When Okta wants your password or MFA it stops and `monash doctor` tells you to run `monash login`. It never opens a window.
 - It can't run while the computer is asleep or off. After you wake or start the computer it runs once straight away.
 - `monash setup` asks whether to turn it on. `monash keepalive status` shows the last run, `monash keepalive uninstall` turns it off.
+- **Linux**: it can't install itself yet. `monash keepalive install` prints a cron line instead; add it with `crontab -e`.
 
 The Ed token doesn't expire, so Ed needs none of this. The idea of a launchd keepalive job comes from [bunizao/moodle-cli](https://github.com/bunizao/moodle-cli) (MIT).
 

@@ -12,12 +12,12 @@ description: monash 命令在终端里回答同样的问题，完全不耗 AI �
 | 想知道 | 命令 |
 | --- | --- |
 | 这周要做什么 | `monash todo` |
-| 截止日期 | `monash due` 或 `monash due FIT2102` |
+| 截止日期 | `monash due` 或 `monash due ETW1001` |
 | 某个知识点在哪份课件哪一页 | `monash grep "git rebase"` |
 | Ed 上的新帖和新回复 | `monash ed new` |
 | 我的帖子有没有人回 | `monash ed following` |
 | 读某个帖子全文 | `monash ed show FIT2102#42` |
-| 成绩 | `monash moodle grades FIT2102` |
+| 成绩 | `monash moodle grades ECW1101` |
 | 可能漏交的作业 | `monash moodle assignments --missing` |
 | 没读的学校邮件（[接上](/zh-cn/study-kit/mail-attendance/)以后） | `monash gmail todo` |
 | 哪节课还没签到（接上以后） | `monash attendance overview` |

@@ -5,6 +5,8 @@ description: Optional since 1.18.0. Pure-Python OnTrack / Doubtfire support for 
 
 Optional and off until you sign in. Built in pure Python using the existing `pypdf` dependency, so it needs no Node.js or extra packages and runs only on your own computer.
 
+![Asked how the FIT2115 OnTrack tasks are going, the AI lists each task's status: 1.1P complete, 2.1P to resubmit with 1 unread tutor comment, 3.1P not started (made-up course data)](../../../assets/study-kit/ask-ontrack-en.png)
+
 - **Units and tasks.** List active or past units, view task statuses, grades and effective deadlines (including flexible dates, target-grade due dates and special consideration days).
 - **Task sheets as Markdown.** `monash ontrack read UNIT TASK` fetches the task sheet PDF and extracts its text with Study Kit's built-in `pypdf` reader, ready for your AI app or terminal.
 - **Downloads.** Save unit resource archives (`monash ontrack get UNIT`), individual task sheets or linked task resources.
@@ -36,12 +38,12 @@ monash ontrack login --paste
 
 ```bash
 monash ontrack courses                   # active units (add --include-inactive for past units)
-monash ontrack tasks FIT2004             # tasks with status, deadline, grade and unread count
-monash ontrack task FIT2004 1.1P         # one task's details and upload requirements
-monash ontrack read FIT2004 1.1P         # task sheet PDF as Markdown
-monash ontrack get FIT2004               # download unit resources ZIP
-monash ontrack get FIT2004 1.1P          # download task sheet PDF (--resources for task archive)
-monash ontrack chats FIT2004             # unread comment counts (read-only)
+monash ontrack tasks FIT2115             # tasks with status, deadline, grade and unread count
+monash ontrack task FIT2115 1.1P         # one task's details and upload requirements
+monash ontrack read FIT2115 1.1P         # task sheet PDF as Markdown
+monash ontrack get FIT2115               # download unit resources ZIP
+monash ontrack get FIT2115 1.1P          # download task sheet PDF (--resources for task archive)
+monash ontrack chats FIT2115             # unread comment counts (read-only)
 monash ontrack sync --sheets             # refresh local cache and cache task sheet PDFs
 ```
 

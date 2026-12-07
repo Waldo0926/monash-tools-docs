@@ -12,7 +12,7 @@ Things people ask it: a unit's prerequisites or assessments, which electives hav
 ## How to use it
 
 1. In WeChat, search for the official account **马莫百科** and follow it.
-2. Send your question as a normal message, for example "FIT2004 的先修课是什么" or "怎么申请 special consideration".
+2. Send your question as a normal message, for example "FIT2115 的先修课是什么" or "怎么申请 special consideration".
 3. Read the answer and open the link it gives to confirm.
 
 ## Ask in the group chat

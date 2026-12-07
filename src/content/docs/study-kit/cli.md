@@ -8,12 +8,12 @@ The `monash` command does not use any AI, so it works when you are out of AI usa
 | I want to know | Command |
 | --- | --- |
 | What to do this week | `monash todo` |
-| Deadlines | `monash due` or `monash due FIT2102` |
+| Deadlines | `monash due` or `monash due ETW1001` |
 | Which file or page covers a topic | `monash grep "git rebase"` |
 | New Ed posts and replies | `monash ed new` |
 | Replies to my own posts | `monash ed following` |
 | Read a full post | `monash ed show FIT2102#42` |
-| Grades | `monash moodle grades FIT2102` |
+| Grades | `monash moodle grades ECW1101` |
 | Assignments I may have missed | `monash moodle assignments --missing` |
 | Unread school mail (if [connected](/study-kit/mail-attendance/)) | `monash gmail todo` |
 | Classes I haven't checked in to (if connected) | `monash attendance overview` |

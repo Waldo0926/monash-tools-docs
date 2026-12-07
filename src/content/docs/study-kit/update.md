@@ -18,6 +18,10 @@ When a new version is out you will hear about it, with a short note on what chan
 - an extra line after terminal commands
 - a system notification once per version, if the [background keepalive](/study-kit/ask-claude/#keep-moodle-signed-in-when-the-ai-app-is-closed) is on (on a Mac it comes from Script Editor)
 
+![The update banner at the top of the to-do panel: new version 1.21.0, what changed, run monash update, with Copy and How do I update? buttons (made-up course data)](../../../assets/study-kit/panel-update-en.png)
+
+![After listing this week's work, the AI adds one line saying version 1.21.0 is out, what changed and how to update (made-up course data)](../../../assets/study-kit/ask-update-en.png)
+
 It checks PyPI and one public file on GitHub at most once a day and sends no personal information. Turn it off with `monash config update_check false`.
 
 `monash update` keeps the optional parts you installed (school mail, attendance, recordings).

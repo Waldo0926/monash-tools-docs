@@ -22,6 +22,10 @@ Windows 上它会告诉你先退出 Claude、再运行哪条命令，因为正�
 - 终端里运行命令后多一行提示
 - 打开了[后台续期](/zh-cn/study-kit/ask-claude/#ai-软件关着时也保持-moodle-登录)的话，每个新版本还会弹一次系统通知（Mac 上显示是“脚本编辑器”发的）
 
+![待办面板顶部的更新横幅：写着有新版本 1.21.0、这次更新了什么、在终端运行 monash update，旁边有复制和“怎么更新？”按钮（编的课程数据）](../../../../assets/study-kit/panel-update-zh.png)
+
+![AI 回答完这周要做什么，最后补了一句有新版本 1.21.0、更新了什么、怎么更新（编的课程数据）](../../../../assets/study-kit/ask-update-zh.png)
+
 每天最多查一次 PyPI 和 GitHub 上的一个公开文件，不带任何个人信息
 
 不想要的话：`monash config update_check false`
