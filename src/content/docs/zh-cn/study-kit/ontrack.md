@@ -5,7 +5,7 @@ description: 1.18.0 起可选，纯 Python 实现 OnTrack / Doubtfire 课程、�
 
 默认关闭，纯 Python 实现，直接复用已有的 `pypdf` 依赖，不需要 Node.js 或任何额外安装包，只在你自己的电脑上运行
 
-![问“我 FIT2004 的 OnTrack 任务做到哪了？”，AI 列出每个任务的状态：1.1P 已完成，2.1P 要改了再交并有 1 条未读评论，3.1P 还没开始（编的课程数据）](../../../../assets/study-kit/ask-ontrack-zh.png)
+![问“我 FIT2115 的 OnTrack 任务做到哪了？”，AI 列出每个任务的状态：1.1P 已完成，2.1P 要改了再交并有 1 条未读评论，3.1P 还没开始（编的课程数据）](../../../../assets/study-kit/ask-ontrack-zh.png)
 
 - **课程和任务**：列出当前或往期课程，查看每个任务的状态、等级和实际截止日期（包含弹性日期、按目标等级的截止时间和 special consideration 顺延）
 - **任务书转 Markdown**：`monash ontrack read 课程 任务` 拉取任务书 PDF 并用内置 `pypdf` 提取正文，方便直接看或交给 AI
@@ -38,12 +38,12 @@ monash ontrack login --paste
 
 ```bash
 monash ontrack courses                   # 当前课程（加 --include-inactive 看往期）
-monash ontrack tasks FIT2004             # 查看任务状态、截止、等级和未读数
-monash ontrack task FIT2004 1.1P         # 单个任务详情和文件提交要求
-monash ontrack read FIT2004 1.1P         # 把任务书 PDF 转成 Markdown
-monash ontrack get FIT2004               # 下载整门课资源 ZIP
-monash ontrack get FIT2004 1.1P          # 下载任务书 PDF（加 --resources 下附件包）
-monash ontrack chats FIT2004             # 只读查看各任务未读评论数
+monash ontrack tasks FIT2115             # 查看任务状态、截止、等级和未读数
+monash ontrack task FIT2115 1.1P         # 单个任务详情和文件提交要求
+monash ontrack read FIT2115 1.1P         # 把任务书 PDF 转成 Markdown
+monash ontrack get FIT2115               # 下载整门课资源 ZIP
+monash ontrack get FIT2115 1.1P          # 下载任务书 PDF（加 --resources 下附件包）
+monash ontrack chats FIT2115             # 只读查看各任务未读评论数
 monash ontrack sync --sheets             # 刷新本地缓存并缓存任务书 PDF
 ```
 
