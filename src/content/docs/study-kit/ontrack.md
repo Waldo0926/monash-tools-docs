@@ -5,6 +5,8 @@ description: Optional since 1.18.0. Pure-Python OnTrack / Doubtfire support for 
 
 Optional and off until you sign in. Built in pure Python using the existing `pypdf` dependency, so it needs no Node.js or extra packages and runs only on your own computer.
 
+![Asked how the FIT2004 OnTrack tasks are going, the AI lists each task's status: 1.1P complete, 2.1P to resubmit with 1 unread tutor comment, 3.1P not started (made-up course data)](../../../assets/study-kit/ask-ontrack-en.png)
+
 - **Units and tasks.** List active or past units, view task statuses, grades and effective deadlines (including flexible dates, target-grade due dates and special consideration days).
 - **Task sheets as Markdown.** `monash ontrack read UNIT TASK` fetches the task sheet PDF and extracts its text with Study Kit's built-in `pypdf` reader, ready for your AI app or terminal.
 - **Downloads.** Save unit resource archives (`monash ontrack get UNIT`), individual task sheets or linked task resources.

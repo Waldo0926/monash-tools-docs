@@ -156,6 +156,8 @@ AI 软件开着的时候，Study Kit 每 20 分钟续一次期，但软件一关
 
 1.20 起可以交给电脑在后台续：
 
+![两条时间线：没开后台续期时，关掉 AI 软件 4 小时后 Moodle 就退出了；打开后台续期后电脑每 20 分钟续一次，一直登录着（示意图）](../../../../assets/study-kit/keepalive-zh.png)
+
 ```bash
 monash keepalive install
 ```
@@ -165,6 +167,7 @@ monash keepalive install
 - 每 20 分钟续一次期；已经过期了（比如笔记本合了一晚上）就用 Study Kit 自己的登录窗口配置在后台悄悄登回去，Okta 要密码或 MFA 时会停下，`monash doctor` 会提示你运行 `monash login`，不会自己弹窗
 - 电脑睡眠或关机时没法运行，醒来或开机后马上补跑一次
 - `monash setup` 会问要不要打开，`monash keepalive status` 看上次运行的结果，`monash keepalive uninstall` 关掉
+- **Linux**：还不能自动装，运行 `monash keepalive install` 会打印一行 cron，用 `crontab -e` 加进去就行
 
 Ed 的令牌不会过期，所以 Ed 不需要这些
 

@@ -5,6 +5,8 @@ description: 1.18.0 起可选，纯 Python 实现 OnTrack / Doubtfire 课程、�
 
 默认关闭，纯 Python 实现，直接复用已有的 `pypdf` 依赖，不需要 Node.js 或任何额外安装包，只在你自己的电脑上运行
 
+![问“我 FIT2004 的 OnTrack 任务做到哪了？”，AI 列出每个任务的状态：1.1P 已完成，2.1P 要改了再交并有 1 条未读评论，3.1P 还没开始（编的课程数据）](../../../../assets/study-kit/ask-ontrack-zh.png)
+
 - **课程和任务**：列出当前或往期课程，查看每个任务的状态、等级和实际截止日期（包含弹性日期、按目标等级的截止时间和 special consideration 顺延）
 - **任务书转 Markdown**：`monash ontrack read 课程 任务` 拉取任务书 PDF 并用内置 `pypdf` 提取正文，方便直接看或交给 AI
 - **下载资源**：保存整门课资源包（`monash ontrack get 课程`）、单个任务书 PDF 或任务附件包
