@@ -74,7 +74,7 @@ This opens a page in your browser that lists every Moodle and Ed lesson file alr
 
 - It only shows what `monash sync` has already downloaded. It does not sync by itself.
 - It listens on `127.0.0.1` only, so other devices on your Wi-Fi cannot open it. The default port is 8766; use `--port` to pick another one.
-- It has no login, so do not forward it to the internet. Stop it with Ctrl-C.
+- From Study Kit 1.23.0, it prints and opens a one-time 5-minute link (`/auth?token=...`) that sets an `HttpOnly; SameSite=Strict` session cookie instead of leaving `127.0.0.1` open without authentication. Do not share that link or forward the port to the internet. Stop it with Ctrl-C.
 
 Needs Study Kit 1.4.0 or later.
 

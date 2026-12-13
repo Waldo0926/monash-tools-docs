@@ -146,3 +146,5 @@ The Ed token doesn't expire, so Ed needs none of this. The idea of a launchd kee
 ## It cannot
 
 Submit assignments, attempt quizzes or post on Ed. Do those on the website yourself. Mail actions and attendance check-in only run after you confirm each one.
+
+If you also want persistent personal notes or coding/study preferences across conversations, pair Study Kit alongside a separate personal-memory MCP server inside the same AI client so Study Kit stays read-only and course files stay separated from personal memory.

@@ -113,7 +113,7 @@ monash library --open
 - 只显示 `monash sync` 已经下载好的文件，它自己不会去同步
 - 只监听 `127.0.0.1`，同一个 Wi-Fi 下的其他设备打不开  
   默认端口是 8766，想换的话加 `--port`
-- 页面没有登录，不要把它转发到公网  
+- 从 Study Kit 1.23.0 起，启动后会打印并打开一个 5 分钟内一次有效的引导链接（`/auth?token=...`）来换取 `HttpOnly; SameSite=Strict` 会话 Cookie，不要把该链接发给别人或转发到公网  
   按 Ctrl-C 关掉
 
 要 Study Kit 1.4.0 以上
