@@ -20,18 +20,33 @@
 
 ![docs.secureview.tech 首页：Study Kit 安装命令和各工具指南入口](docs/home.png)
 
-网站同时提供 Study Kit 安装脚本、给 AI 看的安装说明（`/agents/*.md`）和 `llms.txt`
+网站同时提供 Study Kit 安装脚本（`/study-kit/install.sh`、`/study-kit/install.ps1`）、给 AI 看的安装说明（`/agents/*.md`）和 `llms.txt`。
 
-本地运行需要 Node 22.23.4 以上：`npm ci` 后 `npm run dev`，文档在 `src/content/docs/`，中文在 `zh-cn/` 下；首页是 `src/components/Landing.astro`，文字在 `src/i18n/landing.ts`
+## 本地运行
 
-推到 `main` 会自动构建，从 monash-attendance-reminder 打包签到助手的 zip 版（给用不了应用商店的人），发布到 `gh-pages` 分支；每天也会自动跑一次，线上站点放在我的 VPS 上（国内打开更稳），VPS 每 10 分钟拉一次 `gh-pages`，nginx 配置和拉取脚本在 `deploy/vps/`
+需要 Node 22.23.4 或更高版本（见 `.nvmrc`）。
 
-本项目和 Monash University、Ed、Anthropic 没有关系，图标来自 Lucide（ISC）
+```sh
+npm ci
+npm run dev
+```
+
+文档页面位于 `src/content/docs/`（中文在 `zh-cn/` 下），首页是 `src/components/Landing.astro`，双语文案在 `src/i18n/landing.ts`。
+
+## 部署
+
+每次推送到 `main` 会自动构建，从 [monash-attendance-reminder](https://github.com/Waldo0926/monash-attendance-reminder) 打包签到助手 zip 到 `/downloads/monash-attendance-helper.zip`（供无法访问商店的同学使用），并发布 `dist/` 到 `gh-pages` 分支；每天也会定时构建一次。
+
+线上站点放在我的 VPS 上以便国内稳定打开，VPS 每 10 分钟拉取一次 `gh-pages`（`deploy/vps/sync.sh`）并由 nginx 托管（`deploy/vps/docs.secureview.tech.conf`），两端都不保存任何凭据。
+
+## 非官方声明
+
+本项目与 Monash University、Ed 或 Anthropic 没有隶属关系，图标来自 [Lucide](https://lucide.dev)（ISC）。
 
 ## 同步维护示例
 
-Study Kit 指南和工具页覆盖 **1.23.1**，**2026-11-03** 更新了当前线上 Hub 成绩/搜索页、1.11.2 本地资料库、文档首页与合成资料的实际离线导出截图
+Study Kit 指南和工具页覆盖 **1.23.1**，**2026-11-03** 更新了当前线上 Hub 成绩/搜索页、1.11.2 本地资料库、文档首页与合成资料的实际离线导出截图。
 
-示例成绩和资料不含个人账号数据；导出截图故意保留缺失附件及未授权 Google 链接，不代表所有课程都能完整导出，合成数据脚本与重现步骤见 [Study Kit 截图说明](https://github.com/Waldo0926/monash-study-kit/tree/main/docs/screenshots)
+示例成绩和资料不含个人账号数据；导出截图故意保留缺失附件及未授权 Google 链接，不代表所有课程都能完整导出，合成数据脚本与重现步骤见 [Study Kit 截图说明](https://github.com/Waldo0926/monash-study-kit/tree/main/docs/screenshots)。
 
-工具功能变更时，一起检查双语指南、工具页文字和选项卡、截图、README 介绍及 Blog 项目/文章说明；只改版本号不会更新图片
+工具功能变更时，一起检查双语指南、工具页文字和选项卡、截图、README 介绍及 Blog 项目/文章说明；只改版本号不会更新图片。
