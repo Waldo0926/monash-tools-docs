@@ -15,6 +15,7 @@ description: Every monash command, output formats and exit codes.
 | `monash due [FIT2102]` | Deadlines |
 | `monash changes [--days 7] [--since TIME]` | What changed in your units: new or edited files, assignment instructions, deadline times and staff replies, with links. The first sync only records a starting point |
 | `monash grep "monad" [FIT2102]` | Full-text search with page numbers or timestamps |
+| `monash pack FIT2102 "fmap" [--budget 2000] [--assignment <cmid>]` | 1.22.0 and later: build a token-budgeted XML context pack combining assignment metadata, Ed staff/endorsed replies and matching material chunks (`get_unit_context_pack` in MCP) |
 | `monash export FIT2109 [--sync] [--refresh-google] [--format pdf\|both\|md] [--to folder] [--no-ask] [--dir] [--open] [--json]` | Whole-course package; [options and prerequisites](/study-kit/materials/) |
 | `monash google login [--client JSON]` / `status` / `logout` | Separate read-only Drive authorization, status and revocation for course files |
 | `monash --profile NAME setup` / `sync` / `export FIT2109` | Select an isolated materials-only account |

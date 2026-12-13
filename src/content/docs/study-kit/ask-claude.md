@@ -19,6 +19,7 @@ Ask in your own words. The AI picks tools by meaning, not keywords, so "anything
 | You can ask | What it checks |
 | --- | --- |
 | "Which week covered monads? Which slides, which page?" | Full-text search over course files, course-notes websites, Ed lesson pages and recording transcripts, with page numbers or timestamps |
+| "Pack FIT2102 assignment details, staff Ed replies and lecture snippets on fmap within a 2000-token budget" | Runs `get_unit_context_pack` with priority slots, a 10% safety margin and explicit `included`/`omitted` accounting (1.22.0 and later) |
 | "What does the A2 spec ask for?" | Finds the spec and reads the pages it needs |
 | "What's in week 5 of FIT2109?" | That week's files and links, from Moodle and Ed Lessons |
 | "Which files weren't downloaded?" then "get the dataset one" | Files left out because they were too big, of a kind you skip, or videos. Say which ones you want and it downloads them in the background (1.16.0 and later) |

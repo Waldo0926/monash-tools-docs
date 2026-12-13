@@ -10,6 +10,7 @@ The `monash` command does not use any AI, so it works when you are out of AI usa
 | What to do this week | `monash todo` |
 | Deadlines | `monash due` or `monash due ETW1001` |
 | Which file or page covers a topic | `monash grep "git rebase"` |
+| Pack one unit's assignment, Ed staff replies and material chunks under a token budget | `monash pack FIT2102 "fmap" --budget 2000` |
 | New Ed posts and replies | `monash ed new` |
 | Replies to my own posts | `monash ed following` |
 | Read a full post | `monash ed show FIT2102#42` |

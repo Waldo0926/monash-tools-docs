@@ -15,6 +15,7 @@ description: 所有 monash 命令、输出格式和退出码
 | `monash due [FIT2102]` | 截止日期 |
 | `monash changes [--days 7] [--since 时间]` | 课程有什么变化：新上传或改过的文件、作业说明、截止时间、老师的新回复，附链接<br>第一次同步只记下起点 |
 | `monash grep "monad" [FIT2102]` | 全文搜索，带页码或时间戳 |
+| `monash pack FIT2102 "fmap" [--budget 2000] [--assignment <cmid>]` | 1.22.0 起：按 Token 预算组装单门课上下文包，合并作业信息、Ed 教师/采纳答疑与课件片段（MCP 里对应 `get_unit_context_pack`） |
 | `monash export FIT2109 [--sync] [--refresh-google] [--format pdf\|both\|md] [--to 文件夹] [--no-ask] [--dir] [--open] [--json]` | 整课资料包；[参数和前置条件](/zh-cn/study-kit/materials/) |
 | `monash google login [--client JSON]` / `status` / `logout` | 课程 Google 文件独立 Drive 只读授权、状态、吊销 |
 | `monash --profile NAME setup` / `sync` / `export FIT2109` | 选择隔离的课程资料账号；命名账号强制 materials-only |
