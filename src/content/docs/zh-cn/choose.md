@@ -39,7 +39,7 @@ Ed Web 是浏览器里的一个页面，什么都不用装，每个帖子给一�
 
 平时用 Claude 的选 Study Kit，只想更快地看 Ed 的选 Ed Web
 
-两边都能把整门课的 Ed 课件打包成按周分好的 zip：Ed Web 在浏览器里现抓现打，Study Kit 用已经同步到你电脑上的文件，还会带上 Ed 正文里附的文件，在 AI 里说一声就行
+两边都能把整门课的 Ed 课件打包成按 Ed 页面顺序编号分周的 zip，同样包含 PDF、网页链接和 Ed 正文页里由 `edusercontent.com` 托管的附件：Ed Web 在浏览器里现抓现打，Study Kit 用已经同步到你电脑上的文件，在 AI 里说一声就行
 
 **Monash Hub 讲的是学校，不是你自己的课**：它回答“这门课怎么样”“我的学位要修什么”，来源是 Handbook 和官网
 

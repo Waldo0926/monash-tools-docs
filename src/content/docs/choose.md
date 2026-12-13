@@ -33,7 +33,7 @@ Most people want Study Kit (your own Moodle and Ed) or Monash Hub (public info a
 
 ## How they differ
 
-**Study Kit and Ed Web both read Ed.** Study Kit keeps a synced copy of Moodle and Ed on your computer and lets your AI app search it, so you can ask follow-up questions in plain language. Ed Web runs in one browser tab with nothing to install, and gives a quick rule-based summary of each post. If you already use an AI app, take Study Kit. If you just want a faster way to read Ed, take Ed Web. Both can zip a unit's Ed materials into week folders. Ed Web does it in the browser. Study Kit uses the copy already on your computer, also includes files attached inside Ed pages, and can do it when you ask your AI app.
+**Study Kit and Ed Web both read Ed.** Study Kit keeps a synced copy of Moodle and Ed on your computer and lets your AI app search it, so you can ask follow-up questions in plain language. Ed Web runs in one browser tab with nothing to install, and gives a quick rule-based summary of each post. If you already use an AI app, take Study Kit. If you just want a faster way to read Ed, take Ed Web. Both can zip a unit's Ed materials into numbered week folders in Ed's order, including PDFs, web links, and files attached inside Ed pages. Ed Web does it in the browser, while Study Kit uses the copy already on your computer and can do it when you ask your AI app.
 
 **Monash Hub is about the university, not your own units.** It answers "what is this unit like" and "what does my degree need" from the Handbook and official pages. Study Kit answers "what do I have to do this week" from your own Moodle and Ed.
 
