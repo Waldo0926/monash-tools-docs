@@ -14,6 +14,7 @@ description: monash 命令在终端里回答同样的问题，完全不耗 AI �
 | 这周要做什么 | `monash todo` |
 | 截止日期 | `monash due` 或 `monash due ETW1001` |
 | 某个知识点在哪份课件哪一页 | `monash grep "git rebase"` |
+| 按 Token 预算打包单门课的作业、Ed 教师答疑与课件片段 | `monash pack FIT2102 "fmap" --budget 2000` |
 | Ed 上的新帖和新回复 | `monash ed new` |
 | 我的帖子有没有人回 | `monash ed following` |
 | 读某个帖子全文 | `monash ed show FIT2102#42` |

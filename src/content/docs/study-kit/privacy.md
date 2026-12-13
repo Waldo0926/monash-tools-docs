@@ -38,6 +38,8 @@ Only if you [sign in](/study-kit/ontrack/). Access tokens and refresh cookies st
 
 Only what a tool returns when you ask something: a list of deadlines, the text of a post, the text of a course file. Tokens and cookies are never sent to the AI. Do not paste your Ed token into a chat either; enter it in the terminal only.
 
+From version 1.22.0, untrusted third-party bodies returned from Moodle forums and messages, Ed posts and replies, and Gmail threads are wrapped in `<untrusted_content>` XML data boundaries (with closing-tag escaping) so text written by other people is marked as reference data rather than instructions.
+
 With [remote mode](/study-kit/remote/), a paired app gets mail or attendance results only if you ticked them when pairing it.
 
 ## The course library page
