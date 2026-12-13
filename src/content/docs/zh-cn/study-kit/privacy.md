@@ -38,7 +38,7 @@ description: Study Kit 把数据存在哪、存了哪些凭据、AI 软件能看
 
 安装包里自带一个 Google 应用，这样你不用自己建 Google Cloud 项目也能登录
 
-它只是告诉 Google 是哪个应用在请求授权，邮件从 Google 直接到你电脑，不经过维护者
+它只是告诉 Google 是哪个应用在请求授权，邮件从 Google 直接到你电脑，不经过维护者；如需使用自己的 Google Cloud 桌面端 OAuth 客户端，也可通过 `monash gmail login --client /path/to/own-client.json` 覆盖默认配置
 
 随时可以在 [myaccount.google.com/permissions](https://myaccount.google.com/permissions) 收回授权
 

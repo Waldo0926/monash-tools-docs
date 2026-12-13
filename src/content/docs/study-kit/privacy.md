@@ -26,7 +26,7 @@ If you use the optional [remote mode](/study-kit/remote/), `secrets/remote-mcp.d
 
 Only if you [connect them](/study-kit/mail-attendance/). Then `secrets` also holds the Google sign-in token and the attendance portal's login state, and `data` holds a copy of your mail and attendance records. Passwords are never stored.
 
-The package includes a Google app so you can sign in without a Google Cloud project of your own. It only tells Google which app is asking. Your mail goes from Google straight to your computer and never passes through the maintainer. Revoke access any time at [myaccount.google.com/permissions](https://myaccount.google.com/permissions). The full [privacy policy](https://github.com/Waldo0926/monash-study-kit/blob/main/PRIVACY.md) covers the Google user data rules.
+The package includes a Google app so you can sign in without a Google Cloud project of your own. It only tells Google which app is asking; you can also point `monash gmail login --client /path/to/own-client.json` at your own OAuth desktop client if preferred. Your mail goes from Google straight to your computer and never passes through the maintainer. Revoke access any time at [myaccount.google.com/permissions](https://myaccount.google.com/permissions). The full [privacy policy](https://github.com/Waldo0926/monash-study-kit/blob/main/PRIVACY.md) covers the Google user data rules.
 
 Drafting, sending a draft, changing labels and checking in run only after you confirm each action. Nothing permanently deletes mail. To give Google read access only, connect with `monash gmail login --read-only`.
 
