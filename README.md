@@ -37,7 +37,7 @@ Pages live in `src/content/docs/` (Chinese under `zh-cn/`). The home page is `sr
 
 Every push to `main` builds the site, packages the zip build of the Attendance Helper (for people who can't use the store) from [monash-attendance-reminder](https://github.com/Waldo0926/monash-attendance-reminder) into `/downloads/monash-attendance-helper.zip`, and publishes `dist/` to the `gh-pages` branch. It also runs once a day so the download stays current.
 
-The live site is served from my VPS so it loads reliably from China. The VPS pulls the `gh-pages` branch every 10 minutes (`deploy/vps/sync.sh`) and nginx serves it (`deploy/vps/docs.secureview.tech.conf`). No credentials are stored on either side.
+The live site is served at docs.secureview.tech by **Cloudflare Pages** directly from the `gh-pages` branch, with no second build step and no credentials stored on Cloudflare. My VPS keeps only a scheduled `git pull` of the source repository so `wechat-bot` can index the public Chinese guides for its Q&A retrieval.
 
 ## Not affiliated
 
