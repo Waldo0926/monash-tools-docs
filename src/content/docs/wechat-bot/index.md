@@ -7,7 +7,7 @@ sidebar:
 
 The **马莫百科** WeChat official account has a question-answering bot. Follow the account, send a question in Chinese, and it replies with an answer and the official link so you can check the English original. It is written for students at the Malaysia campus and their parents.
 
-Things people ask it: a unit's prerequisites or assessments, which electives have no exam, fees and the service tax, the student pass, what to do after arriving, transferring to Australia, and the entry scores and IELTS a parent wants to know about. For electives it sends you to the [Monash Hub electives page](https://monashhub.secureview.tech/electives) with the filter already set.
+Things people ask it: a unit's prerequisites or assessments, which electives have no exam, fees and the service tax, the student pass, what to do after arriving, transferring to Australia, the entry scores and IELTS a parent wants to know about, and how to install, use, or troubleshoot the free study tools on this site (Study Kit, Attendance Helper, Ed Web, and Monash Hub). For electives it sends you to the [Monash Hub electives page](https://monashhub.secureview.tech/electives) with the filter already set.
 
 ## How to use it
 
@@ -32,6 +32,7 @@ In this order:
 1. Answers the account owner has written for common questions.
 2. [Monash Hub](/monash-hub/): Handbook facts for a unit code, curated official FAQs and official pages. Related student posts are shown separately and labelled as experience, not policy.
 3. 马莫百科's own articles, with a link to the post.
+4. Public Chinese guides on [docs.secureview.tech](/zh-cn/) covering Study Kit, Attendance Helper, Ed Web, and Monash Hub (for installation, usage, and troubleshooting questions).
 
 When none of these match, a free language model may pick **sentences from the same sources**. The bot checks each one word for word against the source before sending, so it can only quote, never make things up.
 

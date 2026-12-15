@@ -37,7 +37,7 @@ npm run dev
 
 每次推送到 `main` 会自动构建，从 [monash-attendance-reminder](https://github.com/Waldo0926/monash-attendance-reminder) 打包签到助手 zip 到 `/downloads/monash-attendance-helper.zip`（供无法访问商店的同学使用），并发布 `dist/` 到 `gh-pages` 分支；每天也会定时构建一次。
 
-线上站点放在我的 VPS 上以便国内稳定打开，VPS 每 10 分钟拉取一次 `gh-pages`（`deploy/vps/sync.sh`）并由 nginx 托管（`deploy/vps/docs.secureview.tech.conf`），两端都不保存任何凭据。
+线上站点 `docs.secureview.tech` 由 **Cloudflare Pages** 直接托管 `gh-pages` 分支的预编译产物，无需二次构建，也不保存凭据；VPS 仅保留定时拉取文档源码目录，供 `wechat-bot` 增量索引公开中文指南。
 
 ## 非官方声明
 
