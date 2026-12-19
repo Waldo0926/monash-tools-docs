@@ -10,7 +10,7 @@ const group = (label, zh, dir, items) => ({
 });
 
 export default defineConfig({
-  site: 'https://docs.secureview.tech',
+  site: 'https://docs.sxwen.com',
   integrations: [
     starlight({
       title: { en: 'Monash Student Tools', 'zh-CN': 'Monash 学生工具' },

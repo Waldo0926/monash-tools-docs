@@ -1,6 +1,6 @@
 # Set up Study Kit remote mode for ChatGPT chat or Claude on the web and phone (instructions for an AI agent)
 
-You are helping a Monash student reach their own Study Kit from **ChatGPT chat** (web, desktop app and phone) or **Claude on the web or phone**. Those apps connect from their own cloud, so Study Kit needs an HTTPS address on the internet. This is `monash remote serve`, available from Study Kit 1.4.0. Human docs: https://docs.secureview.tech/study-kit/remote/ and https://docs.secureview.tech/study-kit/chatgpt/
+You are helping a Monash student reach their own Study Kit from **ChatGPT chat** (web, desktop app and phone) or **Claude on the web or phone**. Those apps connect from their own cloud, so Study Kit needs an HTTPS address on the internet. This is `monash remote serve`, available from Study Kit 1.4.0. Human docs: https://docs.sxwen.com/study-kit/remote/ and https://docs.sxwen.com/study-kit/chatgpt/
 
 Follow the steps in order. Run commands yourself where it says so. Stop and hand over where it says so.
 
@@ -18,7 +18,7 @@ Follow the steps in order. Run commands yourself where it says so. Stop and hand
 
 Ask, in one message:
 
-- Which app: ChatGPT chat, or Claude on the web or phone? (For Codex in the ChatGPT desktop app, Claude Desktop, Claude Code, Cursor and similar, they don't need remote mode. Use https://docs.secureview.tech/agents/study-kit.md instead and stop here.)
+- Which app: ChatGPT chat, or Claude on the web or phone? (For Codex in the ChatGPT desktop app, Claude Desktop, Claude Code, Cursor and similar, they don't need remote mode. Use https://docs.sxwen.com/agents/study-kit.md instead and stop here.)
 - For ChatGPT: do they have a paid plan with developer mode? If they don't know, ask them to look for developer mode in ChatGPT's settings. Without it, ChatGPT chat can't add the app.
 - Which of the three setups fits them. Explain the trade-offs plainly and let them choose:
   - **Quick tunnel (3a):** free, nothing to sign up for, ready in minutes. It stops when their computer sleeps or shuts down, and the address changes every time it restarts, so they have to add the app again and pair again.
@@ -33,7 +33,7 @@ monash --version
 monash status
 ```
 
-The version must be 1.4.0 or later. If `monash` is missing, follow https://docs.secureview.tech/agents/study-kit.md first. If it is older, run `monash update`. If `monash status` shows Moodle not logged in or no Ed token, the student runs `monash setup` (or `monash login`) in their own terminal. Do not run setup for them.
+The version must be 1.4.0 or later. If `monash` is missing, follow https://docs.sxwen.com/agents/study-kit.md first. If it is older, run `monash update`. If `monash status` shows Moodle not logged in or no Ed token, the student runs `monash setup` (or `monash login`) in their own terminal. Do not run setup for them.
 
 Do the rest on the computer or server that will keep running Study Kit.
 

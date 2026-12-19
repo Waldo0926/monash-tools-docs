@@ -29,7 +29,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Check internal links and fragments
-        run: python3 scripts/check_links.py dist https://docs.secureview.tech
+        run: python3 scripts/check_links.py dist https://docs.sxwen.com
 
       - name: Package Attendance Helper
         run: |
@@ -45,7 +45,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
-          cname: docs.secureview.tech
+          cname: docs.sxwen.com
           force_orphan: true
           user_name: github-actions[bot]
           user_email: 41898282+github-actions[bot]@users.noreply.github.com

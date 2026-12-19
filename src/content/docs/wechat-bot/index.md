@@ -32,7 +32,7 @@ In this order:
 1. Answers the account owner has written for common questions.
 2. [Monash Hub](/monash-hub/): Handbook facts for a unit code, curated official FAQs and official pages. Related student posts are shown separately and labelled as experience, not policy.
 3. 马莫百科's own articles, with a link to the post.
-4. Public Chinese guides on [docs.secureview.tech](/zh-cn/) covering Study Kit, Attendance Helper, Ed Web, and Monash Hub (for installation, usage, and troubleshooting questions).
+4. Public Chinese guides on [docs.sxwen.com](/zh-cn/) covering Study Kit, Attendance Helper, Ed Web, and Monash Hub (for installation, usage, and troubleshooting questions).
 
 When none of these match, a free language model may pick **sentences from the same sources**. The bot checks each one word for word against the source before sending, so it can only quote, never make things up.
 

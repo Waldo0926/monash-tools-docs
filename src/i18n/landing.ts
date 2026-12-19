@@ -2,8 +2,8 @@
 
 export type Lang = 'en' | 'zh';
 
-const INSTALL_MAC = 'curl -LsSf https://docs.secureview.tech/study-kit/install.sh | sh';
-const INSTALL_WIN = 'powershell -ExecutionPolicy ByPass -c "irm https://docs.secureview.tech/study-kit/install.ps1 | iex"';
+const INSTALL_MAC = 'curl -LsSf https://docs.sxwen.com/study-kit/install.sh | sh';
+const INSTALL_WIN = 'powershell -ExecutionPolicy ByPass -c "irm https://docs.sxwen.com/study-kit/install.ps1 | iex"';
 
 // Sample course files shown as sheets in the hero and the scroll story. The highlighted one is index 0.
 const SHEETS_EN = [
@@ -32,7 +32,7 @@ export const strings = {
         'Sync your Moodle and Ed locally so Claude, ChatGPT, Codex, or Cursor can search slides, deadlines, and feedback. Your login stays on your computer.',
       tabs: ['Ask your AI', 'macOS', 'Windows'],
       cmds: [
-        'Install Monash Study Kit for me. The steps are here: https://docs.secureview.tech/agents/study-kit.md',
+        'Install Monash Study Kit for me. The steps are here: https://docs.sxwen.com/agents/study-kit.md',
         INSTALL_MAC,
         INSTALL_WIN,
       ],
@@ -121,7 +121,7 @@ export const strings = {
         '把你自己的 Moodle 和 Ed 同步到本地，让 Claude、ChatGPT、Codex 或 Cursor 直接查课件、截止日期和评语，登录信息只留在你电脑上。',
       tabs: ['让 AI 装', 'macOS', 'Windows'],
       cmds: [
-        '帮我安装 Monash Study Kit，步骤在这里：https://docs.secureview.tech/agents/study-kit.md',
+        '帮我安装 Monash Study Kit，步骤在这里：https://docs.sxwen.com/agents/study-kit.md',
         INSTALL_MAC,
         INSTALL_WIN,
       ],

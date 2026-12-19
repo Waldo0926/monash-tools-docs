@@ -1,6 +1,6 @@
 # Set up Monash Study Kit (instructions for an AI agent)
 
-You are helping a Monash student install Monash Study Kit on their own computer. Study Kit is a local MCP server and CLI (`monash`) that reads the student's Moodle and Ed, read-only. Since 1.5.0 it can also connect the student's school mail (Gmail) and attendance; both are optional and off until the student connects them. Source: https://github.com/Waldo0926/monash-study-kit (MIT). Human docs: https://docs.secureview.tech/study-kit/
+You are helping a Monash student install Monash Study Kit on their own computer. Study Kit is a local MCP server and CLI (`monash`) that reads the student's Moodle and Ed, read-only. Since 1.5.0 it can also connect the student's school mail (Gmail) and attendance; both are optional and off until the student connects them. Source: https://github.com/Waldo0926/monash-study-kit (MIT). Human docs: https://docs.sxwen.com/study-kit/
 
 Follow these steps in order. Run commands yourself where it says so. Stop and hand over to the student where it says so.
 
@@ -9,7 +9,7 @@ Follow these steps in order. Run commands yourself where it says so. Stop and ha
 - **Never ask for, accept or store the student's Ed token, Monash password or MFA code.** If the student pastes an Ed token into the chat, do not use it. Tell them to delete that token at https://edstem.org/au/settings/api-tokens and create a new one during setup in their own terminal.
 - Do not edit files under the Study Kit data folder (`~/Library/Application Support/monash-study-kit` on macOS, `%LOCALAPPDATA%\monash-study-kit` on Windows) and never print anything from its `secrets` folder.
 - Do not run `monash setup` yourself. It is interactive and needs the student.
-- Do not start `monash remote serve` or `monash library` for the student unless they ask. Remote mode (for ChatGPT chat, or Claude on the web and phone) has its own guide: https://docs.secureview.tech/agents/remote.md
+- Do not start `monash remote serve` or `monash library` for the student unless they ask. Remote mode (for ChatGPT chat, or Claude on the web and phone) has its own guide: https://docs.sxwen.com/agents/remote.md
 - **Never confirm a mail or attendance action on the student's behalf.** Drafting, sending a draft, changing labels and checking in each show a full preview first. Run one only after the student confirms that exact action in their own words. In a terminal, `monash gmail draft`, `send-draft` and `labels` only preview; add `--confirm` only after the student confirms. Never retry a write that failed without checking first. Nothing in Study Kit permanently deletes mail.
 - Talk to the student in the language they use with you.
 
@@ -24,13 +24,13 @@ Check for a Chromium browser, which the Moodle login window needs: Chrome, Edge 
 macOS or Linux:
 
 ```sh
-curl -LsSf https://docs.secureview.tech/study-kit/install.sh | sh -s -- --no-setup
+curl -LsSf https://docs.sxwen.com/study-kit/install.sh | sh -s -- --no-setup
 ```
 
 Windows (PowerShell):
 
 ```powershell
-$env:MONASH_NO_SETUP = "1"; powershell -ExecutionPolicy ByPass -c "irm https://docs.secureview.tech/study-kit/install.ps1 | iex"
+$env:MONASH_NO_SETUP = "1"; powershell -ExecutionPolicy ByPass -c "irm https://docs.sxwen.com/study-kit/install.ps1 | iex"
 ```
 
 The script installs uv if needed, then `monash-study-kit` from PyPI, falling back to the GitHub main branch. It prints the version at the end.
@@ -79,7 +79,7 @@ Tell the student:
 
 - In Claude Desktop, the **+** button in the chat box, then **Connectors**, should list **monash**. Restart Claude Desktop if it does not.
 - If they want it in Codex inside the ChatGPT desktop app, run `monash connect codex` for them (it shares `~/.codex/config.toml`, which is `%USERPROFILE%\.codex\config.toml` on Windows). Tell them to fully quit and reopen the app, start a new Codex chat and type /mcp to check monash is enabled.
-- If they want it in normal ChatGPT chat (web, desktop or phone), that needs remote mode with an HTTPS address and a paid plan with developer mode. Don't set that up silently; point them to https://docs.secureview.tech/study-kit/chatgpt/ and ask before going further. ChatGPT on the web needs remote mode, see https://docs.secureview.tech/study-kit/chatgpt/
+- If they want it in normal ChatGPT chat (web, desktop or phone), that needs remote mode with an HTTPS address and a paid plan with developer mode. Don't set that up silently; point them to https://docs.sxwen.com/study-kit/chatgpt/ and ask before going further. ChatGPT on the web needs remote mode, see https://docs.sxwen.com/study-kit/chatgpt/
 - If they use Codex, Cursor, VS Code, Windsurf, Gemini CLI or Hermes Agent instead, run `monash connect <client>` (see the next section) and tell them to restart that app.
 - They can now ask things like "What's due this week?", "Anything new on Ed?", "Which slide covers recursion?", "What changed in my units this week?" or "Read what I submitted for A1 and go through the marker's comments".
 - `monash login` signs in to Moodle again when the session expires; `monash update` updates.
@@ -106,7 +106,7 @@ monash attendance login
 
 For mail, Google shows "this app isn't verified": tell them to click Advanced, then continue. `monash gmail login --read-only` keeps mail read-only. Tell them to restart their AI app afterwards. `monash doctor` then covers both parts.
 
-After login, drafting, sending a draft, changing labels and checking in are on. Each needs the student's confirmation of a full preview, as in the rules above. A check-in is only prepared when the student says they actually attended. Attendance has only been checked against the Malaysia campus portal. Details: https://docs.secureview.tech/study-kit/mail-attendance/
+After login, drafting, sending a draft, changing labels and checking in are on. Each needs the student's confirmation of a full preview, as in the rules above. A check-in is only prepared when the student says they actually attended. Attendance has only been checked against the Malaysia campus portal. Details: https://docs.sxwen.com/study-kit/mail-attendance/
 
 ## Optional: OnTrack / Doubtfire
 
@@ -117,11 +117,11 @@ monash ontrack login
 monash ontrack sync
 ```
 
-It defaults to Monash's OnTrack site (`https://ontrack.infotech.monash.edu`; pass `--url` only if the student uses another site). Remind them to tick "Remember me" on the OnTrack sign-in page so refresh-cookie renewal works. Never ask for or accept OnTrack tokens or cookies in chat. By default MCP tools (`ontrack_units`, `ontrack_tasks`, `ontrack_task_sheet`, `ontrack_chats`) are read-only; write actions (`monash ontrack set`, `submit`, `chat-send`, single-task `chats`, or MCP `ontrack_prepare_action` when `ontrack_write_enabled` is turned on) require showing the preview and explicit confirmation from the student first. Details: https://docs.secureview.tech/study-kit/ontrack/
+It defaults to Monash's OnTrack site (`https://ontrack.infotech.monash.edu`; pass `--url` only if the student uses another site). Remind them to tick "Remember me" on the OnTrack sign-in page so refresh-cookie renewal works. Never ask for or accept OnTrack tokens or cookies in chat. By default MCP tools (`ontrack_units`, `ontrack_tasks`, `ontrack_task_sheet`, `ontrack_chats`) are read-only; write actions (`monash ontrack set`, `submit`, `chat-send`, single-task `chats`, or MCP `ontrack_prepare_action` when `ontrack_write_enabled` is turned on) require showing the preview and explicit confirmation from the student first. Details: https://docs.sxwen.com/study-kit/ontrack/
 
 ## If the student uses another MCP client
 
-`monash setup` only configures Claude Desktop and Claude Code. After setup is done, run `monash connect <client>` with `codex`, `cursor`, `vscode`, `windsurf`, `gemini` or `hermes` (Study Kit 1.2.0 or later, 1.19.0 for `hermes`; run `monash update` first if the command is missing). It adds only the monash entry and backs up the file. If it prints an entry instead (the config file has comments), add that entry by hand without overwriting other servers. Details: https://docs.secureview.tech/study-kit/other-clients/
+`monash setup` only configures Claude Desktop and Claude Code. After setup is done, run `monash connect <client>` with `codex`, `cursor`, `vscode`, `windsurf`, `gemini` or `hermes` (Study Kit 1.2.0 or later, 1.19.0 for `hermes`; run `monash update` first if the command is missing). It adds only the monash entry and backs up the file. If it prints an entry instead (the config file has comments), add that entry by hand without overwriting other servers. Details: https://docs.sxwen.com/study-kit/other-clients/
 
 ## Troubleshooting
 
@@ -133,7 +133,7 @@ It defaults to Monash's OnTrack site (`https://ontrack.infotech.monash.edu`; pas
 | monash missing in Claude | `monash setup claude` (on Windows, quit Claude from the tray first) |
 | monash missing in Codex, Cursor and others | `monash connect` to check, then `monash connect <client>` and restart the app |
 | Moodle logs out every few hours | `monash keepalive install` (1.20 or later, macOS and Windows); if `monash doctor` says it needs a login, the student runs `monash login` |
-| Anything else | `monash doctor`, then https://docs.secureview.tech/study-kit/troubleshooting/ |
+| Anything else | `monash doctor`, then https://docs.sxwen.com/study-kit/troubleshooting/ |
 
 ## If the student says a file is missing
 
@@ -142,7 +142,7 @@ From 1.16.0, `monash sync` saves files over `max_file_mb` (default 300 MB), vide
 ## Optional: whole-course materials and isolated accounts
 
 For a student who asks to export teaching materials, use the current guide:
-https://docs.secureview.tech/study-kit/materials/ (Chinese: /zh-cn/study-kit/materials/).
+https://docs.sxwen.com/study-kit/materials/ (Chinese: /zh-cn/study-kit/materials/).
 `monash export FIT2109 --sync --format both --to "./exports"` syncs the selected
 unit's Moodle and Ed Lessons, then writes a local package. `--refresh-google`
 implies sync; `--no-ask` skips the destination picker. Without sync flags, export

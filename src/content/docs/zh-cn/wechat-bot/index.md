@@ -45,7 +45,7 @@ sidebar:
 2. [Monash Hub](/zh-cn/monash-hub/)：课号对应的 Handbook 信息、整理好的官方常见问题和官方页面  
    相关的同学帖子单独列出，标明是经验不是政策
 3. 马莫百科自己的文章，附文章链接
-4. [docs.secureview.tech](/zh-cn/) 上的公开中文工具指南，用来回答 Study Kit、签到助手、Ed Web 和 Monash Hub 的安装、用法与常见问题
+4. [docs.sxwen.com](/zh-cn/) 上的公开中文工具指南，用来回答 Study Kit、签到助手、Ed Web 和 Monash Hub 的安装、用法与常见问题
 
 都对不上时，会让一个免费的大模型从**同样的资料里摘原句**
 

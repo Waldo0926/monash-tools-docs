@@ -1,6 +1,6 @@
 # Monash Student Tools docs
 
-[![Site](https://img.shields.io/badge/site-docs.secureview.tech-1e5eff)](https://docs.secureview.tech)
+[![Site](https://img.shields.io/badge/site-docs.sxwen.com-1e5eff)](https://docs.sxwen.com)
 [![Uptime](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FWaldo0926%2Fuptime%2FHEAD%2Fapi%2Ftool-docs%2Fuptime.json)](https://waldo0926.github.io/uptime/history/tool-docs)
 [![Deploy](https://github.com/Waldo0926/monash-tools-docs/actions/workflows/deploy.yml/badge.svg)](https://github.com/Waldo0926/monash-tools-docs/actions/workflows/deploy.yml)
 [![Astro](https://img.shields.io/badge/Astro-Starlight-0d1117?logo=astro)](https://starlight.astro.build)
@@ -18,7 +18,7 @@ Guides for the free tools I built for Monash students, in English and Chinese:
 
 There is also a page on the two tools I keep private (ed-digest and monash-study-mcp) and which public tool to use instead.
 
-![Home page of docs.secureview.tech: the Study Kit install command and links to the guides](docs/home.png)
+![Home page of docs.sxwen.com: the Study Kit install command and links to the guides](docs/home.png)
 
 The site also serves the Study Kit install scripts (`/study-kit/install.sh`, `/study-kit/install.ps1`), install guides written for AI agents (`/agents/*.md`) and `llms.txt`.
 
@@ -37,7 +37,7 @@ Pages live in `src/content/docs/` (Chinese under `zh-cn/`). The home page is `sr
 
 Every push to `main` builds the site, packages the zip build of the Attendance Helper (for people who can't use the store) from [monash-attendance-reminder](https://github.com/Waldo0926/monash-attendance-reminder) into `/downloads/monash-attendance-helper.zip`, and publishes `dist/` to the `gh-pages` branch. It also runs once a day so the download stays current.
 
-The live site is served at docs.secureview.tech by **Cloudflare Pages** directly from the `gh-pages` branch, with no second build step and no credentials stored on Cloudflare. My VPS keeps only a scheduled `git pull` of the source repository so `wechat-bot` can index the public Chinese guides for its Q&A retrieval.
+The live site is served at docs.sxwen.com by **Cloudflare Pages** directly from the `gh-pages` branch, with no second build step and no credentials stored on Cloudflare. My VPS keeps only a scheduled `git pull` of the source repository so `wechat-bot` can index the public Chinese guides for its Q&A retrieval.
 
 ## Not affiliated
 

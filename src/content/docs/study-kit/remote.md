@@ -16,7 +16,7 @@ Needs Study Kit 1.4.0 or later. Run `monash update` first.
 If you use an AI that can run commands on your computer (Claude Code, Codex and similar), send it this and it will walk you through the rest:
 
 ```text wrap
-Set up Study Kit remote mode for me. The steps are here: https://docs.secureview.tech/agents/remote.md
+Set up Study Kit remote mode for me. The steps are here: https://docs.sxwen.com/agents/remote.md
 ```
 
 It asks which app you want first, then sets up the tunnel or your server and checks it. You add the app in ChatGPT or Claude and type the pairing code yourself.

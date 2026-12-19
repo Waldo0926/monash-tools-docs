@@ -1,6 +1,6 @@
 # Monash 学生工具文档
 
-[![网站](https://img.shields.io/badge/网站-docs.secureview.tech-1e5eff)](https://docs.secureview.tech/zh-cn/)
+[![网站](https://img.shields.io/badge/网站-docs.sxwen.com-1e5eff)](https://docs.sxwen.com/zh-cn/)
 [![Uptime](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FWaldo0926%2Fuptime%2FHEAD%2Fapi%2Ftool-docs%2Fuptime.json)](https://waldo0926.github.io/uptime/history/tool-docs)
 [![Deploy](https://github.com/Waldo0926/monash-tools-docs/actions/workflows/deploy.yml/badge.svg)](https://github.com/Waldo0926/monash-tools-docs/actions/workflows/deploy.yml)
 [![Astro](https://img.shields.io/badge/Astro-Starlight-0d1117?logo=astro)](https://starlight.astro.build)
@@ -18,7 +18,7 @@
 
 另外有一页讲我只给自己跑的两个工具（ed-digest 和 monash-study-mcp），以及该用哪个公开工具代替
 
-![docs.secureview.tech 首页：Study Kit 安装命令和各工具指南入口](docs/home.png)
+![docs.sxwen.com 首页：Study Kit 安装命令和各工具指南入口](docs/home.png)
 
 网站同时提供 Study Kit 安装脚本（`/study-kit/install.sh`、`/study-kit/install.ps1`）、给 AI 看的安装说明（`/agents/*.md`）和 `llms.txt`。
 
@@ -37,7 +37,7 @@ npm run dev
 
 每次推送到 `main` 会自动构建，从 [monash-attendance-reminder](https://github.com/Waldo0926/monash-attendance-reminder) 打包签到助手 zip 到 `/downloads/monash-attendance-helper.zip`（供无法访问商店的同学使用），并发布 `dist/` 到 `gh-pages` 分支；每天也会定时构建一次。
 
-线上站点 `docs.secureview.tech` 由 **Cloudflare Pages** 直接托管 `gh-pages` 分支的预编译产物，无需二次构建，也不保存凭据；VPS 仅保留定时拉取文档源码目录，供 `wechat-bot` 增量索引公开中文指南。
+线上站点 `docs.sxwen.com` 由 **Cloudflare Pages** 直接托管 `gh-pages` 分支的预编译产物，无需二次构建，也不保存凭据；VPS 仅保留定时拉取文档源码目录，供 `wechat-bot` 增量索引公开中文指南。
 
 ## 非官方声明
 

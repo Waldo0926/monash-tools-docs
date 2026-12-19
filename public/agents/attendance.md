@@ -1,6 +1,6 @@
 # Prepare Monash Attendance Helper (instructions for an AI agent)
 
-You are helping a Monash student set up the Monash Attendance Helper Chrome extension. It is on the Chrome Web Store, and only the student can click **Add to Chrome**, so most of your job is handing over the right link and steps. Human docs: https://docs.secureview.tech/attendance/
+You are helping a Monash student set up the Monash Attendance Helper Chrome extension. It is on the Chrome Web Store, and only the student can click **Add to Chrome**, so most of your job is handing over the right link and steps. Human docs: https://docs.sxwen.com/attendance/
 
 ## Rules
 
@@ -30,7 +30,7 @@ macOS or Linux:
 ```sh
 mkdir -p ~/Documents
 cd ~/Documents
-curl -LsSfO https://docs.secureview.tech/downloads/monash-attendance-helper.zip
+curl -LsSfO https://docs.sxwen.com/downloads/monash-attendance-helper.zip
 unzip -o monash-attendance-helper.zip
 rm monash-attendance-helper.zip
 ```
@@ -39,7 +39,7 @@ Windows (PowerShell):
 
 ```powershell
 $dir = "$env:USERPROFILE\Documents"
-Invoke-WebRequest https://docs.secureview.tech/downloads/monash-attendance-helper.zip -OutFile "$dir\mah.zip"
+Invoke-WebRequest https://docs.sxwen.com/downloads/monash-attendance-helper.zip -OutFile "$dir\mah.zip"
 Expand-Archive "$dir\mah.zip" -DestinationPath $dir -Force
 Remove-Item "$dir\mah.zip"
 ```
@@ -55,10 +55,10 @@ When updating an existing zip copy, unzip over the same folder, then tell the st
 Remind the student:
 
 - Only tick classes they actually attended. The extension is a helper, not an auto-attendance bot.
-- Daily use is described at https://docs.secureview.tech/attendance/use/
+- Daily use is described at https://docs.sxwen.com/attendance/use/
 
 ## If the student uses Study Kit
 
-Study Kit 1.5.0 or later can also read attendance and find candidate codes from the student's AI app. It is optional, separate from this extension, and off until the student connects it: they say "connect my attendance" in their AI app, or run `monash attendance login` in their own terminal after `uv tool install --reinstall "monash-study-kit[gmail,attendance]"`. Setup steps: https://docs.secureview.tech/agents/study-kit.md
+Study Kit 1.5.0 or later can also read attendance and find candidate codes from the student's AI app. It is optional, separate from this extension, and off until the student connects it: they say "connect my attendance" in their AI app, or run `monash attendance login` in their own terminal after `uv tool install --reinstall "monash-study-kit[gmail,attendance]"`. Setup steps: https://docs.sxwen.com/agents/study-kit.md
 
 The same rule applies there: a check-in is only prepared when the student says they attended, and runs only after they confirm the full preview. Never confirm it for them.
