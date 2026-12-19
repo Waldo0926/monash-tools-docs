@@ -3,8 +3,8 @@
 
 import type { Lang } from './landing';
 
-const AI_EN = 'Install Monash Study Kit for me. The steps are here: https://docs.secureview.tech/agents/study-kit.md';
-const AI_ZH = '帮我安装 Monash Study Kit，步骤在这里：https://docs.secureview.tech/agents/study-kit.md';
+const AI_EN = 'Install Monash Study Kit for me. The steps are here: https://docs.sxwen.com/agents/study-kit.md';
+const AI_ZH = '帮我安装 Monash Study Kit，步骤在这里：https://docs.sxwen.com/agents/study-kit.md';
 
 type Tool = {
   id: string;

@@ -1,8 +1,8 @@
 #!/bin/sh
 # Monash Study Kit installer for macOS and Linux.
 #
-#   curl -LsSf https://docs.secureview.tech/study-kit/install.sh | sh
-#   curl -LsSf https://docs.secureview.tech/study-kit/install.sh | sh -s -- --no-setup
+#   curl -LsSf https://docs.sxwen.com/study-kit/install.sh | sh
+#   curl -LsSf https://docs.sxwen.com/study-kit/install.sh | sh -s -- --no-setup
 #
 # 1. installs uv (https://docs.astral.sh/uv/) if it is missing
 # 2. installs the monash command with uv, from PyPI or else from GitHub

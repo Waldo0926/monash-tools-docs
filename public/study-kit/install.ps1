@@ -1,6 +1,6 @@
 # Monash Study Kit installer for Windows.
 #
-#   powershell -ExecutionPolicy ByPass -c "irm https://docs.secureview.tech/study-kit/install.ps1 | iex"
+#   powershell -ExecutionPolicy ByPass -c "irm https://docs.sxwen.com/study-kit/install.ps1 | iex"
 #
 # 1. installs uv (https://docs.astral.sh/uv/) if it is missing
 # 2. installs the monash command with uv, from PyPI or else from GitHub

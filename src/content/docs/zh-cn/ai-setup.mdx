@@ -12,13 +12,13 @@ import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 <p class="prompt-label">Study Kit（在 AI 软件里查 Moodle、Ed，可选邮箱和考勤）</p>
 
 ```text wrap
-帮我安装 Monash Study Kit，步骤在这里：https://docs.secureview.tech/agents/study-kit.md
+帮我安装 Monash Study Kit，步骤在这里：https://docs.sxwen.com/agents/study-kit.md
 ```
 
 <p class="prompt-label">签到助手（Chrome 扩展）</p>
 
 ```text wrap
-帮我把 Monash Attendance Helper 准备好，我要在 Chrome 里加载，步骤在这里：https://docs.secureview.tech/agents/attendance.md
+帮我把 Monash Attendance Helper 准备好，我要在 Chrome 里加载，步骤在这里：https://docs.sxwen.com/agents/attendance.md
 ```
 
 这两个页面是写给 AI 看的操作说明：什么系统运行哪条命令、每一步怎么确认成功、哪些步骤要交还给你
@@ -61,12 +61,12 @@ Moodle 和 Ed 都要 Okta 和 MFA，只有你能通过
 <Tabs syncKey="os">
   <TabItem label="macOS" icon="apple">
     ```bash
-    curl -LsSf https://docs.secureview.tech/study-kit/install.sh | sh
+    curl -LsSf https://docs.sxwen.com/study-kit/install.sh | sh
     ```
   </TabItem>
   <TabItem label="Windows" icon="seti:windows">
     ```powershell
-    powershell -ExecutionPolicy ByPass -c "irm https://docs.secureview.tech/study-kit/install.ps1 | iex"
+    powershell -ExecutionPolicy ByPass -c "irm https://docs.sxwen.com/study-kit/install.ps1 | iex"
     ```
   </TabItem>
 </Tabs>
