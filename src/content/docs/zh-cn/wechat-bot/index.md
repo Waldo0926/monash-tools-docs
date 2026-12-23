@@ -15,7 +15,6 @@ sidebar:
 
 问选修课时，它会直接给你筛好条件的 [Monash Hub 找选修课页面](https://monashhub.secureview.tech/electives)
 
-
 查校历时可以写清年份和教学期，例如「27S2 什么时候退课截止」。问放假时可以指定期中假、公共假期或期末考试结束。
 
 ## 怎么用

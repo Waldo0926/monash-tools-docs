@@ -9,7 +9,6 @@ The **马莫百科** WeChat official account has a question-answering bot. Follo
 
 Things people ask it: a unit's prerequisites or assessments, which electives have no exam, fees and the service tax, the student pass, what to do after arriving, transferring to Australia, the entry scores and IELTS a parent wants to know about, and how to install, use, or troubleshoot the free study tools on this site (Study Kit, Attendance Helper, Ed Web, and Monash Hub). For electives it sends you to the [Monash Hub electives page](https://monashhub.secureview.tech/electives) with the filter already set.
 
-
 For calendar questions, include a year and teaching period if you know them, for example “27S2 什么时候退课截止”. For a break, specify whether you mean the mid-semester break, a public holiday, or the end of exams.
 
 ## How to use it
