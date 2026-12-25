@@ -1,0 +1,157 @@
+---
+import Copy from '@lucide/astro/icons/copy';
+import Check from '@lucide/astro/icons/check';
+
+interface Props { lang: 'en' | 'zh' }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const p = zh ? '/zh-cn' : '';
+
+const MAC = 'curl -LsSf https://docs.sxwen.com/study-kit/install.sh | sh';
+const WIN = 'powershell -ExecutionPolicy ByPass -c "irm https://docs.sxwen.com/study-kit/install.ps1 | iex"';
+const AI = zh
+  ? '帮我安装 Monash Study Kit，步骤在这里：https://docs.sxwen.com/agents/study-kit.md'
+  : 'Install Monash Study Kit for me. The steps are here: https://docs.sxwen.com/agents/study-kit.md';
+
+const options = zh
+  ? [
+      {
+        id: 'ai',
+        chip: '有能跑命令的 AI',
+        title: '把这句发给 AI',
+        desc: 'Claude Code、Codex、Cursor 和 Gemini CLI 都行。它会带你粘贴 Ed 令牌，再过一次 MFA。',
+        cmd: AI,
+        action: ['装好了，去第一次设置', `${p}/study-kit/setup/`],
+      },
+      {
+        id: 'mac',
+        chip: 'Mac',
+        title: '打开终端，粘贴这一行',
+        desc: '按 Command 加空格，输入 Terminal 就能找到。不用先装 Python。',
+        cmd: MAC,
+        action: ['装好了，去第一次设置', `${p}/study-kit/setup/`],
+      },
+      {
+        id: 'win',
+        chip: 'Windows',
+        title: '打开 PowerShell，粘贴这一行',
+        desc: '开始菜单里搜 PowerShell。脚本会自动装好 uv 和 monash 命令。',
+        cmd: WIN,
+        action: ['装好了，去第一次设置', `${p}/study-kit/setup/`],
+      },
+      {
+        id: 'lin',
+        chip: 'Linux',
+        title: '打开终端，粘贴这一行',
+        desc: '和 macOS 用同一个脚本。Claude Desktop 没有 Linux 版，可以用 Claude Code 或其他客户端。',
+        cmd: MAC,
+        action: ['看其他 AI 客户端', `${p}/study-kit/other-clients/`],
+      },
+      {
+        id: 'ph',
+        chip: '只有手机',
+        title: '手机不能直接装',
+        desc: '需要先在电脑或服务器上装好 Study Kit 并打开远程模式，再用 ChatGPT 或 Claude App 连接。',
+        cmd: '',
+        action: ['看远程模式', `${p}/study-kit/remote/`],
+      },
+    ]
+  : [
+      {
+        id: 'ai',
+        chip: 'AI with terminal',
+        title: 'Paste this into your AI app',
+        desc: 'Works in Claude Code, Codex, Cursor and Gemini CLI. It guides you through your Ed token and MFA.',
+        cmd: AI,
+        action: ['Next: first-time setup', `${p}/study-kit/setup/`],
+      },
+      {
+        id: 'mac',
+        chip: 'macOS',
+        title: 'Open Terminal and paste this line',
+        desc: 'Press Command and Space, type Terminal, and run it. No Python install needed.',
+        cmd: MAC,
+        action: ['Next: first-time setup', `${p}/study-kit/setup/`],
+      },
+      {
+        id: 'win',
+        chip: 'Windows',
+        title: 'Open PowerShell and paste this line',
+        desc: 'Search PowerShell in the Start menu. It installs uv and the monash command automatically.',
+        cmd: WIN,
+        action: ['Next: first-time setup', `${p}/study-kit/setup/`],
+      },
+      {
+        id: 'lin',
+        chip: 'Linux',
+        title: 'Open a terminal and paste this line',
+        desc: 'Same script as macOS. Claude Desktop has no Linux app, so use Claude Code or another client.',
+        cmd: MAC,
+        action: ['See other AI clients', `${p}/study-kit/other-clients/`],
+      },
+      {
+        id: 'ph',
+        chip: 'Phone only',
+        title: 'Phones cannot install Study Kit directly',
+        desc: 'Install Study Kit on a computer or server first, turn on remote mode, then connect from the ChatGPT or Claude app.',
+        cmd: '',
+        action: ['Remote mode guide', `${p}/study-kit/remote/`],
+      },
+    ];
+---
+
+<div class="doc-wizard not-content" data-install-chooser>
+  <div class="doc-q">
+    <p class="doc-wizard-title">{zh ? '你是哪种情况？' : 'Which setup matches you?'}</p>
+    <div class="doc-chips" role="group" aria-label={zh ? '选择安装方式' : 'Choose install situation'}>
+      {options.map((o, i) => (
+        <button class="doc-chip" type="button" data-inst-tab={o.id} aria-pressed={i === 0 ? 'true' : 'false'}>{o.chip}</button>
+      ))}
+    </div>
+  </div>
+
+  {options.map((o, i) => (
+    <div class="doc-result" data-inst-panel={o.id} hidden={i !== 0}>
+      <h3>{o.title}</h3>
+      <p>{o.desc}</p>
+      {o.cmd && (
+        <div class="doc-cmd">
+          <code>{o.cmd}</code>
+          <button class="doc-copy" type="button" data-doc-copy={o.cmd} aria-label={zh ? '复制命令' : 'Copy command'}>
+            <span class="i-copy"><Copy size={15} /></span>
+            <span class="i-done"><Check size={15} /></span>
+          </button>
+        </div>
+      )}
+      <div class="doc-actions">
+        <a class="doc-btn primary" href={o.action[1]}>{o.action[0]}</a>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  function initInstallChoosers() {
+    document.querySelectorAll<HTMLElement>('[data-install-chooser]').forEach((root) => {
+      if (root.dataset.wired) return;
+      root.dataset.wired = '1';
+      const tabs = root.querySelectorAll<HTMLButtonElement>('[data-inst-tab]');
+      const panels = root.querySelectorAll<HTMLElement>('[data-inst-panel]');
+      const show = (id: string) => {
+        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.instTab === id)));
+        panels.forEach((p) => {
+          const active = p.dataset.instPanel === id;
+          p.hidden = !active;
+          if (active) {
+            p.classList.remove('doc-result-anim');
+            void p.offsetWidth;
+            p.classList.add('doc-result-anim');
+          }
+        });
+      };
+      tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.instTab || '')));
+    });
+  }
+  initInstallChoosers();
+  document.addEventListener('astro:page-load', initInstallChoosers);
+</script>

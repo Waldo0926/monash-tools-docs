@@ -3,76 +3,19 @@ title: 可以问 AI 什么
 description: 截止日期、课件、Ed、成绩和维护的示例问法，用自己的话问就行，AI 按意思挑工具
 ---
 
+import AskChooser from '../../../../components/docs/AskChooser.astro';
+
 直接用自己的话问
 
 AI 是按意思挑工具的，不靠关键词，“这周有啥要交的”和“我是不是漏交了什么”都能用到待办
 
 下面只是例子
 
-## 这周
+<AskChooser lang="zh" />
 
-| 可以问 | 它会查 |
-| --- | --- |
-| “这周我有什么要做的？” | 截止日期、可能漏交的作业、Ed 没做完的 lesson、最新公告 |
-| “FIT2102 接下来两周有什么要交？” | Moodle 截止日期<br>Moodle 登录过期了也能查 |
-| “我有没有漏交什么作业？” | 作业提交状态 |
-| “这周我的课有什么变化？” | 新上传或改过的文件、作业说明、改了的截止时间、老师的新回复 |
-
-## 课件
-
-| 可以问 | 它会查 |
-| --- | --- |
-| “哪一周讲了 monad？在哪份讲义第几页？” | 全文搜索课件、课程笔记网页、Ed lesson 正文和录播字幕稿，带页码或时间戳 |
-| “按 2000 token 预算一次打包 FIT2102 关于 fmap 的作业要求、Ed 教师答疑和课件片段” | 调用 `get_unit_context_pack`，按优先级槽位与 10% 安全余量打包，并标明包含与跳过的条目（1.22.0 起） |
-| “帮我看看 A2 的 spec 要求什么” | 找到 spec，只读需要的几页 |
-| “FIT2109 第 5 周有哪些资料？” | 那一周的文件和链接，Moodle 和 Ed Lessons 的都有 |
-| “有哪些文件没下载？”再说“把 dataset 那个下下来” | 因为太大、属于排除的类型或者是录像而没下载的文件；说要哪几个，它会在后台补下（1.16.0 起） |
-| “Moodle 上第 7 周的 workshop 在哪？” | 按名字找 Moodle 的章节和活动，给出链接<br>要先登录 Moodle |
-| “把 FIT2109 的 Ed 课件打包给我” / “只要第 3 周的” | 把已同步的 Ed Lessons 按周打成 zip，存到你的“下载”文件夹，告诉你路径（1.7.0 起） |
-
-## Ed
-
-| 可以问 | 它会查 |
-| --- | --- |
-| “Ed 上有什么新消息？” | 上次看过之后的新帖和新回复 |
-| “我上次问的问题有人回了吗？” | 你发的或关注的帖子 |
-| “有没有人问过 A1 能不能用 lodash？” | 搜索帖子并读全文 |
-| “带我过一遍 FIT2109 第 3 周的 pre-class” | 整节 lesson 按顺序：正文、阅读、PDF 和测验题 |
-| “用第 3 周的测验题帮我复习” | Ed lesson 的测验题，一题一题来 |
-| “看看我 FIT2109 的 lesson 进度” | 按 module 列出做完和没做完的 lesson |
-
-## 成绩和消息
-
-| 可以问 | 它会查 |
-| --- | --- |
-| “我 ECW1101 现在成绩多少？” | 总分、每项得分和反馈 |
-| “把我 A1 交的东西读一遍，对照老师评语看看哪里扣分” | 你交的文件或在线文本，以及这份作业的完整反馈 |
-| “AMU1010 最近有什么公告？” | Moodle 公告 |
-| “Moodle 上有人给我发消息吗？” | Moodle 私信，只读 |
-
-## 学校邮箱和考勤（可选）
-
-[接上](/zh-cn/study-kit/mail-attendance/)以后：
-
-| 可以问 | 它会查 |
-| --- | --- |
-| “我学校邮箱里有什么要处理的？” | 最近还没读的收件箱邮件，推广和社交类已去掉 |
-| “找一下交换申请的那封邮件，附件里说了什么？” | 离线搜索、读整个对话和附件里的文字 |
-| “帮我起草一封申请延期的回复” | 先给你看完整草稿，你确认后才创建 |
-| “这周还有哪节课没签到？” | 考勤门户里的班次和签到状态 |
-| “今天 ENG1014 lab 的签到码是多少？” | 从 Moodle、Ed 和学校邮件里找的候选码，每个都标出处 |
-| “我刚上完 workshop，帮我签到，码是 ABCDE” | 先给你看是哪节课、哪个码，你确认后才提交 |
-
-## 维护
-
-| 可以问 | 会发生什么 |
-| --- | --- |
-| “帮我重新登录 Moodle” | 在你电脑上打开登录窗口 |
-| “同步一下最新的” | 马上同步一次 |
-| “monash 用不了了” | 跑一遍和 `monash doctor` 一样的检查 |
-| “帮我接上学校邮箱” / “帮我接上考勤” | 自动安装缺的组件，打开登录窗口 |
-
-## 回答长什么样
+<details class="doc-fold">
+<summary id="回答长什么样">回答长什么样</summary>
+<div class="doc-fold-body">
 
 ![问“Assignment 2 的要求和评分标准是什么？”，AI 列出要交什么、评分比例、改过的截止时间和 Ed 上助教的补充，每条后面标着出处（编的课程数据）](../../../../assets/study-kit/ask-assignment-zh.png)
 
@@ -82,7 +25,12 @@ AI 是按意思挑工具的，不靠关键词，“这周有啥要交的”和�
 
 作业问题的规则见[作业问题按什么规则回答](#作业问题按什么规则回答)，录播要先[转成字幕稿](/zh-cn/study-kit/recordings/)才搜得到
 
-## 面板
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="面板">面板</summary>
+<div class="doc-fold-body">
 
 从 1.4.0 开始，在支持 MCP Apps 的软件里，有三种回答还会附一个小面板：
 
@@ -109,7 +57,12 @@ Ed 不给学生看标准答案，所以 AI 是根据 lesson 内容判断的，�
 
 面板能不能显示、按钮能不能发消息或打开链接，由各个软件决定
 
-## 预设提示
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="预设提示">预设提示</summary>
+<div class="doc-fold-body">
 
 在 Claude 输入框的 **+** 菜单里，monash 有七个预设（其他软件会把 MCP 预设放在自己的位置，有的不显示）：功能大全、本周待办、Ed 新消息、找知识点、测验题复习、成绩和反馈、**作业要求**
 
@@ -119,7 +72,12 @@ Ed 不给学生看标准答案，所以 AI 是根据 lesson 内容判断的，�
 
 终端里运行 `monash help`，会列出每项功能、一句示例问法和对应命令
 
-## 作业问题按什么规则回答
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="作业问题按什么规则回答">作业问题按什么规则回答</summary>
+<div class="doc-fold-body">
 
 先看 Moodle 上的 brief 和 rubric
 
@@ -131,7 +89,26 @@ Ed 上只认老师、助教的回复和他们 endorse 的回答，同学的回�
 
 这条写在服务端说明里，用户不用做任何设置
 
-## 后台在做什么
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="成绩和消息">成绩和消息</summary>
+<div class="doc-fold-body">
+
+| 可以问 | 它会查 |
+| --- | --- |
+| “我 ECW1101 现在成绩多少？” | 总分、每项得分和反馈 |
+| “把我 A1 交的东西读一遍，对照老师评语看看哪里扣分” | 你交的文件或在线文本，以及这份作业的完整反馈 |
+| “AMU1010 最近有什么公告？” | Moodle 公告 |
+| “Moodle 上有人给我发消息吗？” | Moodle 私信，只读 |
+
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="后台在做什么">后台在做什么</summary>
+<div class="doc-fold-body">
 
 AI 软件开着的时候，Study Kit 会：
 
@@ -139,7 +116,12 @@ AI 软件开着的时候，Study Kit 会：
 - 每 20 分钟给 Moodle 续一次期，因为 Moodle 空闲 4 小时就会把你登出；
 - 接上学校邮箱的话，每 30 分钟同步一次邮件；接上考勤的话，按课表读签到状态（[详细](/zh-cn/study-kit/mail-attendance/#自己会跑的部分)）
 
-## Moodle 登录过期了
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="moodle-登录过期了">Moodle 登录过期了</summary>
+<div class="doc-fold-body">
 
 关机或长时间睡眠后，Moodle 会话会过期
 
@@ -149,7 +131,12 @@ AI 会告诉你并问要不要登录，同意的话它会在你电脑上打开�
 
 登录过期期间，**截止日期照样能查**（用的是 Moodle 的日历订阅链接，不需要登录），Ed 不受影响
 
-## AI 软件关着时也保持 Moodle 登录
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="ai-软件关着时也保持-moodle-登录">AI 软件关着时也保持 Moodle 登录</summary>
+<div class="doc-fold-body">
 
 Moodle 4 小时没动静就会退出登录
 
@@ -174,7 +161,12 @@ Ed 的令牌不会过期，所以 Ed 不需要这些
 
 后台续期的做法参考了 [bunizao/moodle-cli](https://github.com/bunizao/moodle-cli)（MIT）的 launchd 续期任务
 
-## 它做不到
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="it-cannot">它做不到</summary>
+<div class="doc-fold-body">
 
 交作业、做测验、在 Ed 上发帖
 
@@ -183,3 +175,6 @@ Ed 的令牌不会过期，所以 Ed 不需要这些
 邮箱操作和签到每一项都要你确认才执行
 
 如果你想跨对话保留个人学习偏好、错题笔记或决策记录，可以在同一个 AI 客户端里把 Study Kit 和独立的个人记忆 MCP 并列挂载，让只读课程资料与个人长期记忆各自隔离。
+
+</div>
+</details>

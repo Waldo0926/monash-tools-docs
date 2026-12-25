@@ -3,9 +3,15 @@ title: 我该用哪个工具？
 description: 按你的设备、想做的事、要不要安装、数据去哪儿，对比这几个工具
 ---
 
+import ToolChooser from '../../../components/docs/ToolChooser.astro';
+
+<ToolChooser lang="zh" />
+
 查学校公开信息用Monash Hub；查自己的Moodle和Ed用Study Kit
 
-## 按你的设备看
+<details class="doc-fold">
+<summary id="按你的设备看">按你的设备看</summary>
+<div class="doc-fold-body">
 
 <div class="devices">
 <div class="device-row"><a class="device-tool" href="/zh-cn/study-kit/">Study Kit</a><p class="device-note">装在电脑上，手机通过 ChatGPT 或 Claude App 来问</p><ul class="device-chips"><li class="ok"><span aria-hidden="true">✓</span>Windows</li><li class="ok"><span aria-hidden="true">✓</span>Mac</li><li class="ok"><span aria-hidden="true">✓</span>Linux</li><li class="mid"><span aria-hidden="true">◐</span>iPhone / iPad · 要开远程模式</li><li class="mid"><span aria-hidden="true">◐</span>安卓 · 要开远程模式</li></ul></div>
@@ -17,7 +23,12 @@ description: 按你的设备、想做的事、要不要安装、数据去哪儿�
 
 <p class="device-legend"><span class="ok">✓ 能用</span><span class="mid">◐ 要先在电脑或服务器上开<a href="/zh-cn/study-kit/remote/">远程模式</a></span><span class="no">✕ 不支持</span></p>
 
-## 按你想做的事看
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="按你想做的事看">按你想做的事看</summary>
+<div class="doc-fold-body">
 
 | 我想 | 用 | 安装 | 能在哪用 |
 | --- | --- | --- | --- |
@@ -31,7 +42,12 @@ description: 按你的设备、想做的事、要不要安装、数据去哪儿�
 | 在 AI 软件里问学校邮箱 | [Study Kit](/zh-cn/study-kit/mail-attendance/)（可选） | 在 AI 里说“帮我接上学校邮箱” | macOS、Windows、Linux |
 | 用中文提问，拿到官网链接 | [公众号问答](/zh-cn/wechat-bot/) | 不用装 | 微信 |
 
-## 它们有什么不同
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="它们有什么不同">它们有什么不同</summary>
+<div class="doc-fold-body">
 
 **Study Kit 和 Ed Web 都能看 Ed**：Study Kit 把 Moodle 和 Ed 同步一份到你电脑上，让你的 AI 软件去搜，可以用大白话追问
 
@@ -53,7 +69,12 @@ Study Kit 回答“我这周要做什么”，来源是你自己的 Moodle 和 E
 
 Study Kit 不会改 Moodle 和 Ed 上的任何东西；可选的邮箱和考勤操作会先给完整预览，你确认了这一项才执行
 
-## 你的数据去哪儿
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="你的数据去哪儿">你的数据去哪儿</summary>
+<div class="doc-fold-body">
 
 | 工具 | 用什么登录 | 存在哪 | 会访问谁 |
 | --- | --- | --- | --- |
@@ -66,3 +87,6 @@ Study Kit 不会改 Moodle 和 Ed 上的任何东西；可选的邮箱和考勤�
 > 隐私提示：Study Kit不会把你的登录凭据交给AI，但你提问时返回的课程、邮件或考勤内容会被所选AI服务处理  
   远程MCP由使用者自行托管，具体权限取决于配对时的授权  
   详情见[隐私与安全](/zh-cn/study-kit/privacy/)
+
+</div>
+</details>
