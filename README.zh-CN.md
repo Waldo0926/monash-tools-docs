@@ -29,6 +29,8 @@
 ```sh
 npm ci
 npm run dev
+npm run check   # type check
+npm run build
 ```
 
 文档页面位于 `src/content/docs/`（中文在 `zh-cn/` 下），首页是 `src/components/Landing.astro`，双语文案在 `src/i18n/landing.ts`。

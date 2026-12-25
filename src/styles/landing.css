@@ -51,6 +51,7 @@
   --pearl: linear-gradient(100deg, #ffd7c2 0%, #f2b8e4 28%, #c3b8ff 52%, #9fd8ff 76%, #b9f2d8 100%);
   --shadow-card: 0 24px 64px -20px rgba(0, 0, 0, 0.5);
   --shadow-shot: 0 14px 40px -18px rgba(0, 0, 0, 0.55);
+  --pill-bg: #2a2a31;
   --shadow-pill: 0 1px 3px rgba(0, 0, 0, 0.24);
   --shadow-drawer: 0 20px 48px -20px rgba(0, 0, 0, 0.5);
 
@@ -105,6 +106,7 @@
   --btn-bg: #0f1014;
   --btn-bg-hover: #23242c;
   --btn-ink: #ffffff;
+  --pill-bg: #ffffff;
   --shot-bg: #f1f0ec;
   --wx-bg: #ecece8;
   --wx-me-bg: #95ec69;
@@ -173,16 +175,22 @@ a, button {
 }
 @media (max-width: 640px) { .wrap { width: calc(100% - 32px); } }
 
-/* Subtle once-only entrance reveal */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out);
-}
-[data-reveal].is-in {
-  opacity: 1;
-  transform: translateY(0);
-}
+/* Chinese text breaks between words only, see src/lib/zh.mjs */
+.zw { word-break: keep-all; overflow-wrap: anywhere; }
+p { text-wrap: pretty; }
+
+/* Entrance reveal, played once. It animates `translate`, so hover and press can still use `transform`. */
+.js [data-reveal]:not(.is-in) { opacity: 0; translate: 0 22px; }
+.js [data-reveal].is-in { animation: rise 420ms var(--ease-out) var(--delay, 0ms) backwards; }
+@keyframes rise { from { opacity: 0; translate: 0 22px; } }
+.tool-card:nth-child(odd):not(.big),
+.help-card:nth-child(2) { --delay: 70ms; }
+.help-card:nth-child(3) { --delay: 140ms; }
+
+/* Short cross-fade between pages. Browsers without support simply navigate. */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 160ms; }
 
 /* Panel fade-in */
 @keyframes panel-fade {
@@ -271,6 +279,8 @@ a, button {
 :root[data-theme='light'] .icon-btn .i-moon { display: block; }
 
 .nav-toggle { display: none; }
+.icon-btn.nav-toggle { width: auto; padding: 0 12px; grid-auto-flow: column; gap: 7px; }
+.nav-toggle-text { font-size: var(--text-sm); font-weight: 550; line-height: 1; color: var(--ink); }
 .nav-toggle .i-close { display: none; }
 .nav-toggle[aria-expanded='true'] .i-open { display: none; }
 .nav-toggle[aria-expanded='true'] .i-close { display: block; }
@@ -281,6 +291,8 @@ a, button {
   background: var(--bg);
   box-shadow: var(--shadow-drawer);
 }
+.nav-drawer:not([hidden]) { animation: drawer-in var(--dur-tab) var(--ease-out); }
+@keyframes drawer-in { from { opacity: 0; transform: translateY(-8px); } }
 .nav-drawer-inner {
   display: grid;
   padding: var(--space-2) 0 20px;
@@ -491,6 +503,13 @@ a, button {
 
 .hero-stage { position: relative; z-index: 2; }
 .hero-copy { max-width: 720px; }
+/* On load the copy rises line by line while the page wall settles in behind it. */
+.hero-copy > * { animation: rise 420ms var(--ease-out) backwards; }
+.hero-copy > :nth-child(2) { animation-delay: 70ms; }
+.hero-copy > :nth-child(3) { animation-delay: 140ms; }
+.hero-copy > :nth-child(4) { animation-delay: 210ms; }
+.wall .pg { animation: page-drop 560ms var(--ease-out) calc(120ms + var(--i) * 14ms) backwards; }
+@keyframes page-drop { from { opacity: 0; transform: translateZ(140px); } }
 .hero h1 {
   margin: 0 0 22px;
   font-size: clamp(2.5rem, 5.2vw, 4.35rem);
@@ -557,7 +576,7 @@ a, button {
   left: 0;
   height: 40px;
   border-radius: var(--radius-sm);
-  background: var(--panel);
+  background: var(--pill-bg);
   box-shadow: var(--shadow-pill);
   opacity: 0;
   pointer-events: none;
@@ -610,7 +629,7 @@ a, button {
 .pg.hit i { background: var(--pg-hit-bar); }
 .pg.hit i:first-child { background: var(--pg-hit-bar-head); }
 .pg.hit::after { display: none; }
-.hero .pg.hit { animation: hit-pulse 3.2s ease-in-out infinite; }
+.hero .pg.hit { animation: page-drop 560ms var(--ease-out) 358ms backwards, hit-pulse 3.2s ease-in-out 1s infinite; }
 @keyframes hit-pulse {
   50% { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55), 0 0 54px 10px rgba(195, 184, 255, 0.46), 0 0 150px 26px rgba(159, 216, 255, 0.24); }
 }
@@ -884,6 +903,10 @@ a, button {
 }
 .story .pg.hit i,
 .story .pg.hit b { position: relative; z-index: 1; }
+/* Until it lights up, the page we are looking for has the same lines as its neighbours. */
+.story .pg.hit i { background: color-mix(in srgb, var(--pg-bar), var(--pg-hit-bar) calc(var(--glow) * 100%)); }
+.story .pg.hit.read i,
+.story .pg.hit i:first-child { background: color-mix(in srgb, var(--pg-bar-head), var(--pg-hit-bar-head) calc(var(--glow) * 100%)); }
 .story .pg.hit b { position: absolute; opacity: var(--glow); }
 .scan {
   position: absolute;
@@ -975,10 +998,13 @@ a, button {
     padding-bottom: 16px;
     align-items: flex-start;
   }
+  /* The stage takes whatever height the heading and the step text leave, so nothing is cut off on short phones. */
   .story-grid {
+    height: 100%;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(200px, 450px) auto auto;
     gap: 12px;
-    align-content: start;
+    align-content: center;
   }
   .story-text { display: contents; }
   .story h2 {
@@ -991,19 +1017,23 @@ a, button {
   .story h2 span { display: inline; }
   .stage {
     order: 1;
-    height: min(390px, calc(100svh - 275px));
-    min-height: 270px;
+    height: 100%;
+    min-height: 0;
     width: 100%;
     max-width: 440px;
     margin-inline: auto;
   }
-  .steps-wrap {
-    order: 2;
-    min-height: 112px;
+  .steps-wrap { order: 2; }
+  /* All four steps share one cell, so the height stays put and the text can fade over. */
+  .steps { padding: 12px 0 0; margin: 0; }
+  .steps li {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 8px;
+    transition: opacity 0.2s var(--ease-out), translate 0.3s var(--ease-out), visibility 0s 0.2s;
   }
-  .steps { padding: 12px 0 0; margin: 0 0 4px; min-height: 82px; }
-  .steps li { display: none; }
-  .steps li.on { display: block; opacity: 1; }
+  .steps li.on { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
   .step-btn { padding: 0; pointer-events: none; }
   .progress {
     top: 0;
@@ -1030,6 +1060,21 @@ a, button {
   .laptop-label { font-size: 0.75rem; bottom: 0; }
 }
 
+/* Short phones: give the stage more of the height and keep the answer clear of the question. */
+@media (max-width: 800px) and (max-height: 740px) {
+  .story-pin { padding-top: calc(var(--nav-h) + 6px); padding-bottom: 6px; }
+  .story-grid { gap: 8px; }
+  .story h2 { font-size: 1.25rem; }
+  .steps { padding-top: 8px; }
+  .steps p { font-size: 0.8125rem; line-height: 1.5; }
+  .story .text-link { min-height: 28px; }
+  .source { padding: 4px 6px; }
+  .query { top: 36px; min-height: 32px; }
+  .grid { top: 76px; }
+  .answer { bottom: 22px; padding: 10px 12px; }
+  .a-tool { display: none; }
+}
+
 /* Reduced motion static state */
 .story.static { height: auto; }
 .story.static .story-pin { position: relative; height: auto; padding: 80px 0; }
@@ -1038,6 +1083,12 @@ a, button {
 .story.static .query,
 .story.static .answer { opacity: 1; }
 .story.static .stage { height: 560px; }
+.story.static .story-grid { height: auto; }
+@media (max-width: 800px) {
+  .story.static .story-grid { grid-template-rows: none; }
+  .story.static .stage { height: 430px; }
+  .story.static .steps li { grid-area: auto; visibility: visible; translate: none; }
+}
 
 /* ---------- Example question tabs ---------- */
 .section-h {
@@ -1093,6 +1144,28 @@ a, button {
   opacity: 0;
   pointer-events: none;
   transition: transform 260ms var(--ease-snap), width 260ms var(--ease-snap), height 260ms var(--ease-snap), opacity var(--dur-tab) var(--ease-out);
+}
+/* While the examples play by themselves, a thin line in the current tab shows when the next one comes. */
+.ex-tabs.sl .tab-pill { overflow: hidden; }
+.ex-tabs .tab-pill b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.is-playing .ex-tabs .tab-pill b { animation: tab-time var(--step-ms) linear; }
+.is-stopped .ex-tabs .tab-pill b { display: none; }
+@keyframes tab-time { to { transform: scaleX(1); } }
+.ex-panel.is-tall::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 64px;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.96));
 }
 .ex-frame {
   border-radius: var(--radius-lg);
@@ -1216,10 +1289,20 @@ a, button {
 .tool-card-media.is-chat {
   display: grid;
   align-content: center;
-  gap: 10px;
-  padding: 24px;
+  gap: 8px;
+  height: auto;
+  min-height: 256px;
+  padding: 16px 22px;
   background: var(--wx-bg);
 }
+.tool-card-media.is-chat .bubble { max-width: 82%; }
+.js .tool-card:not(.is-in) .bubble { opacity: 0; }
+.js .tool-card.is-in .bubble { animation: bubble-in 420ms cubic-bezier(0.3, 1.4, 0.5, 1) backwards; }
+.js .tool-card.is-in .bubble:nth-child(1) { animation-delay: 300ms; }
+.js .tool-card.is-in .bubble:nth-child(2) { animation-delay: 900ms; }
+.js .tool-card.is-in .bubble:nth-child(3) { animation-delay: 1700ms; }
+.js .tool-card.is-in .bubble:nth-child(4) { animation-delay: 2300ms; }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(12px) scale(0.94); } }
 .tool-card-body {
   display: flex;
   flex-direction: column;
@@ -1296,6 +1379,7 @@ a, button {
 @media (max-width: 640px) {
   .tool-cards { grid-template-columns: minmax(0, 1fr); }
   .tool-card-media { height: 210px; }
+  .tool-card-media.is-chat { min-height: 0; padding: 20px 16px; }
   .tool-card-media img { left: 16px; top: 16px; width: calc(100% - 16px); }
   .tool-card-body { padding: 20px; }
 }
@@ -1380,6 +1464,7 @@ a, button {
   line-height: 1.06;
   letter-spacing: -0.04em;
   font-weight: 650;
+  text-wrap: balance;
 }
 :lang(zh-CN) .tp-head h1 { letter-spacing: -0.015em; line-height: 1.18; }
 .tp-head p { margin: 0; max-width: min(620px, 100%); color: var(--ink-2); font-size: var(--text-body); }
@@ -1533,13 +1618,21 @@ a, button {
   .sweep,
   .beams path,
   .caret,
-  .panel-in {
+  .panel-in,
+  .hero-copy > *,
+  .wall .pg,
+  .nav-drawer,
+  .bubble,
+  [data-reveal] {
     animation: none !important;
   }
-  [data-reveal] {
+  .js [data-reveal],
+  .js .bubble {
     opacity: 1 !important;
-    transform: none !important;
+    translate: none !important;
   }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

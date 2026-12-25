@@ -23,10 +23,12 @@ const cats = zh
         label: '课件',
         items: [
           ['哪一周讲了 monad？在哪份讲义第几页？', '全文搜索课件、课程笔记网页、Ed lesson 正文和录播字幕稿，带页码或时间戳'],
-          ['按 2000 token 预算一次打包 FIT2102 关于 fmap 的作业要求、Ed 教师答疑和课件片段', '调用 get_unit_context_pack，按优先级槽位与 10% 安全余量打包（1.22.0 起）'],
+          ['按 2000 token 预算一次打包 FIT2102 关于 fmap 的作业要求、Ed 教师答疑和课件片段', '调用 get_unit_context_pack，按优先级槽位与 10% 安全余量打包，并标明包含与跳过的条目（1.22.0 起）'],
           ['帮我看看 A2 的 spec 要求什么', '找到 spec，只读需要的几页'],
           ['FIT2109 第 5 周有哪些资料？', '那一周的文件和链接，Moodle 和 Ed Lessons 的都有'],
-          ['把 FIT2109 的 Ed 课件打包给我', '把已同步的 Ed Lessons 按周打成 zip，存到下载文件夹（1.7.0 起）'],
+          ['有哪些文件没下载？', '太大、类型被排除或者是录像的文件，再说一句“把 dataset 那个下下来”，它会在后台补下（1.16.0 起）'],
+          ['Moodle 上第 7 周的 workshop 在哪？', '按名字找 Moodle 的章节和活动，给出链接，要先登录 Moodle'],
+          ['把 FIT2109 的 Ed 课件打包给我', '把已同步的 Ed Lessons 按周打成 zip，存到下载文件夹并告诉你路径，也可以只要第 3 周的（1.7.0 起）'],
         ],
       },
       {
@@ -60,6 +62,7 @@ const cats = zh
           ['帮我起草一封申请延期的回复', '先给你看完整草稿，你确认后才创建'],
           ['这周还有哪节课没签到？', '考勤门户里的班次和签到状态'],
           ['今天 ENG1014 lab 的签到码是多少？', '从 Moodle、Ed 和学校邮件里找的候选码，每个都标出处'],
+          ['我刚上完 workshop，帮我签到，码是 ABCDE', '先给你看是哪节课、哪个码，你确认后才提交'],
         ],
       },
       {
@@ -70,6 +73,7 @@ const cats = zh
           ['同步一下最新的', '马上同步一次'],
           ['monash 用不了了', '跑一遍和 monash doctor 一样的检查'],
           ['帮我接上学校邮箱', '自动安装缺的组件，打开登录窗口'],
+          ['帮我接上考勤', '自动安装缺的组件，打开登录窗口'],
         ],
       },
     ]
@@ -89,10 +93,12 @@ const cats = zh
         label: 'Course files',
         items: [
           ['Which week covered monads? Which slides, which page?', 'Full-text search over course files, notes websites, Ed lessons and transcripts'],
-          ['Pack FIT2102 assignment details, staff Ed replies and lecture snippets on fmap within a 2000-token budget', 'Runs get_unit_context_pack with priority slots and a 10% safety margin (1.22.0+)'],
+          ['Pack FIT2102 assignment details, staff Ed replies and lecture snippets on fmap within a 2000-token budget', 'Runs get_unit_context_pack with priority slots, a 10% safety margin and a list of what was included or left out (1.22.0+)'],
           ['What does the A2 spec ask for?', 'Finds the spec and reads the pages it needs'],
           ['What\'s in week 5 of FIT2109?', 'That week\'s files and links, from Moodle and Ed Lessons'],
-          ['Zip up my FIT2109 Ed materials', 'Packs synced Ed Lessons by week into Downloads (1.7.0+)'],
+          ['Which files weren\'t downloaded?', 'Files that were too big, of a kind you skip, or videos. Then say "get the dataset one" and it downloads in the background (1.16.0+)'],
+          ['Where is the week 7 workshop on Moodle?', 'Finds Moodle sections and activities by name and gives the link. Needs a Moodle login'],
+          ['Zip up my FIT2109 Ed materials', 'Packs synced Ed Lessons by week into Downloads and tells you where. You can ask for just week 3 (1.7.0+)'],
         ],
       },
       {
@@ -126,6 +132,7 @@ const cats = zh
           ['Draft a reply asking for an extension', 'Shows the full draft first; created only after you confirm'],
           ['Which classes this week haven\'t I checked in to?', 'Your classes and check-in status from the attendance portal'],
           ['What\'s the code for today\'s ENG1014 lab?', 'Candidate codes from Moodle, Ed and school mail, each with its source'],
+          ['I just finished the workshop, check me in with ABCDE', 'Shows the class and code first; it submits only after you confirm'],
         ],
       },
       {
@@ -136,6 +143,7 @@ const cats = zh
           ['Sync the latest', 'Runs a sync now'],
           ['monash isn\'t working', 'Runs the same checks as monash doctor'],
           ['Connect my school email', 'Installs what is missing and opens the sign-in window'],
+          ['Connect my attendance', 'Installs what is missing and opens the sign-in window'],
         ],
       },
     ];
@@ -153,6 +161,11 @@ const cats = zh
 
   {cats.map((c, i) => (
     <div class="doc-result" data-ask-panel={c.id} hidden={i !== 0}>
+      {c.id === 'mail' && (
+        <p class="doc-ask-note">
+          {zh ? <>这类问题要先<a href="/zh-cn/study-kit/mail-attendance/">接上学校邮箱和考勤</a>才能用，不接也不影响其他功能</> : <>These work once you <a href="/study-kit/mail-attendance/">connect school mail and attendance</a>. Both are optional.</>}
+        </p>
+      )}
       <div class="doc-prompt-list">
         {c.items.map(([q, d]) => (
           <div class="doc-prompt-card">
