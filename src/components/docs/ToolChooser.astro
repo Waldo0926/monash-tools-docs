@@ -1,0 +1,139 @@
+---
+interface Props { lang: 'en' | 'zh' }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+
+const devices = zh
+  ? [['pc', '电脑'], ['ph', '手机或平板']]
+  : [['pc', 'Computer'], ['ph', 'Phone or tablet']];
+
+const wants = zh
+  ? [
+      ['own', '查我自己的作业、课件和成绩'],
+      ['pub', '查课程、学位、学费和日期'],
+      ['ed', '快速看一遍 Ed'],
+      ['att', '找签到码'],
+      ['wx', '在微信里直接问'],
+    ]
+  : [
+      ['own', 'My assignments, slides and grades'],
+      ['pub', 'Units, degrees, fees and key dates'],
+      ['ed', 'Skim an Ed forum'],
+      ['att', 'Find attendance codes'],
+      ['wx', 'Ask in Chinese on WeChat'],
+    ];
+
+const id = `tool-chooser-${lang}`;
+---
+
+<div class="doc-wizard not-content" data-tool-chooser id={id} data-lang={lang}>
+  <div class="doc-q">
+    <p class="doc-wizard-title">{zh ? '你用什么设备？' : 'What device are you on?'}</p>
+    <div class="doc-chips" role="group" aria-label={zh ? '选择设备' : 'Choose device'}>
+      {devices.map(([val, label]) => (
+        <button class="doc-chip" type="button" data-dev={val} aria-pressed="false">{label}</button>
+      ))}
+    </div>
+  </div>
+  <div class="doc-q">
+    <p class="doc-wizard-title">{zh ? '你想做什么？' : 'What do you want to do?'}</p>
+    <div class="doc-chips" role="group" aria-label={zh ? '选择需求' : 'Choose task'}>
+      {wants.map(([val, label]) => (
+        <button class="doc-chip" type="button" data-want={val} aria-pressed="false">{label}</button>
+      ))}
+    </div>
+  </div>
+  <div class="doc-result" data-result hidden></div>
+</div>
+
+<script>
+  function initToolChoosers() {
+    document.querySelectorAll<HTMLElement>('[data-tool-chooser]').forEach((root) => {
+      if (root.dataset.wired) return;
+      root.dataset.wired = '1';
+      const zh = root.dataset.lang === 'zh';
+      const p = zh ? '/zh-cn' : '';
+      let dev = '';
+      let want = '';
+      const out = root.querySelector<HTMLElement>('[data-result]')!;
+
+      const render = () => {
+        if (!dev || !want) { out.hidden = true; return; }
+        const phone = dev === 'ph';
+        let title = '';
+        let desc = '';
+        let links: [string, string, boolean][] = [];
+
+        if (want === 'own') {
+          title = zh ? '用 Study Kit' : 'Use Study Kit';
+          desc = phone
+            ? (zh ? '手机上要先在电脑或服务器开远程模式，再通过 ChatGPT 或 Claude App 来问。' : 'On a phone, run remote mode on a computer or server first, then ask via the ChatGPT or Claude app.')
+            : (zh ? '装在电脑上，让 AI 直接查你自己的 Moodle 和 Ed。' : 'Installs on your computer so your AI can search your own Moodle and Ed.');
+          links = phone
+            ? [[zh ? '看远程模式' : 'Remote mode guide', `${p}/study-kit/remote/`, true]]
+            : [
+                [zh ? '看安装说明' : 'Install guide', `${p}/study-kit/install/`, true],
+                [zh ? '先看能问什么' : 'What to ask', `${p}/study-kit/ask-claude/`, false],
+              ];
+        } else if (want === 'pub') {
+          title = zh ? '用 Monash Hub' : 'Use Monash Hub';
+          desc = phone
+            ? (zh ? '浏览器打开就能用，也可以加到手机主屏幕。' : 'Works in any browser, and you can add it to your home screen.')
+            : (zh ? '浏览器打开就能用，查公开课程、学位和日期不用登录。' : 'Works in any browser with no login needed for units, degrees and dates.');
+          links = [
+            [zh ? '打开 Monash Hub' : 'Open Monash Hub', 'https://monashhub.secureview.tech', true],
+            phone ? [zh ? '加到主屏幕' : 'Add to home screen', `${p}/monash-hub/app/`, false] : [zh ? '看说明' : 'Guide', `${p}/monash-hub/`, false],
+          ];
+        } else if (want === 'ed') {
+          title = phone ? (zh ? '用 Study Kit（远程模式）' : 'Use Study Kit (remote mode)') : (zh ? '用 Ed Web' : 'Use Ed Web');
+          desc = phone
+            ? (zh ? 'Ed Web 是给电脑屏幕做的，手机上可以用 Study Kit 的远程模式问 AI。' : 'Ed Web is made for desktop screens. On a phone, use Study Kit in remote mode.')
+            : (zh ? '在电脑浏览器里打开，粘贴 Ed 令牌就能快速过一遍帖子和课件。' : 'Open it in a desktop browser, paste your Ed token and skim posts or download lessons.');
+          links = phone
+            ? [[zh ? '看远程模式' : 'Remote mode guide', `${p}/study-kit/remote/`, true]]
+            : [
+                [zh ? '打开 Ed Web' : 'Open Ed Web', 'https://monashed.secureview.tech/app/', true],
+                [zh ? '看说明' : 'Guide', `${p}/ed-web/`, false],
+              ];
+        } else if (want === 'att') {
+          title = zh ? '用签到助手' : 'Use Attendance Helper';
+          desc = phone
+            ? (zh ? '手机上的 Chrome 装不了扩展，要用电脑上的 Chrome，或在 AI 里用 Study Kit 找签到码。' : 'Chrome on phones cannot install extensions. Use Chrome on a computer, or Study Kit in your AI app.')
+            : (zh ? '装在电脑上的 Chrome，只提交你勾选确认上过的课。' : 'A Chrome extension for computers that submits only the classes you tick as attended.');
+          links = [
+            [zh ? '看怎么安装' : 'Install guide', `${p}/attendance/install/`, true],
+            [zh ? '了解 Study Kit 考勤' : 'Study Kit attendance', `${p}/study-kit/mail-attendance/`, false],
+          ];
+        } else if (want === 'wx') {
+          title = zh ? '用公众号问答' : 'Use WeChat Q&A bot';
+          desc = zh ? '关注微信公众号马莫百科，直接发中文问题就行。' : 'Follow the 马莫百科 WeChat account and ask in Chinese.';
+          links = [[zh ? '看说明' : 'Guide', `${p}/wechat-bot/`, true]];
+        }
+
+        const btns = links.map(([label, href, primary]) => {
+          const ext = href.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
+          return `<a class="doc-btn${primary ? ' primary' : ''}" href="${href}"${ext}>${label}</a>`;
+        }).join('');
+        out.innerHTML = `<div class="doc-result-anim"><h3>${title}</h3><p>${desc}</p><div class="doc-actions">${btns}</div></div>`;
+        out.hidden = false;
+      };
+
+      root.querySelectorAll<HTMLButtonElement>('[data-dev]').forEach((b) => {
+        b.addEventListener('click', () => {
+          dev = b.dataset.dev || '';
+          root.querySelectorAll<HTMLButtonElement>('[data-dev]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          render();
+        });
+      });
+      root.querySelectorAll<HTMLButtonElement>('[data-want]').forEach((b) => {
+        b.addEventListener('click', () => {
+          want = b.dataset.want || '';
+          root.querySelectorAll<HTMLButtonElement>('[data-want]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          render();
+        });
+      });
+    });
+  }
+  initToolChoosers();
+  document.addEventListener('astro:page-load', initToolChoosers);
+</script>

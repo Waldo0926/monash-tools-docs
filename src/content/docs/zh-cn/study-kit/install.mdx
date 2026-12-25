@@ -4,8 +4,13 @@ description: 一条命令装好 uv 和 monash 命令并开始设置，不用装 
 ---
 
 import { Tabs, TabItem, Steps, Aside } from '@astrojs/starlight/components';
+import InstallChooser from '../../../../components/docs/InstallChooser.astro';
 
-## 一条命令
+<InstallChooser lang="zh" />
+
+<details class="doc-fold">
+<summary id="一条命令">一条命令</summary>
+<div class="doc-fold-body">
 
 <Tabs syncKey="os">
   <TabItem label="macOS" icon="apple">
@@ -43,7 +48,12 @@ import { Tabs, TabItem, Steps, Aside } from '@astrojs/starlight/components';
 只安装、不进入设置（比如让 AI 帮你装的时候）：macOS 上加 `--no-setup`，即 `curl -LsSf https://docs.sxwen.com/study-kit/install.sh | sh -s -- --no-setup`；Windows 上先运行 `$env:MONASH_NO_SETUP = "1"`
 </Aside>
 
-## 或者一步一步来
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="或者一步一步来">或者一步一步来</summary>
+<div class="doc-fold-body">
 
 想看清每一步的话，下面做的是同样的事
 
@@ -84,7 +94,12 @@ uv tool install https://github.com/Waldo0926/monash-study-kit/archive/refs/heads
 
 设置完以后在 AI 软件里说一声就能接上，见[学校邮箱和考勤](/zh-cn/study-kit/mail-attendance/)
 
-## 确认装好了
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="确认装好了">确认装好了</summary>
+<div class="doc-fold-body">
 
 ```bash
 monash --version
@@ -94,16 +109,29 @@ monash --version
 
 如果提示找不到 `monash`，新开一个终端窗口再试
 
-## Linux
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="linux">Linux</summary>
+<div class="doc-fold-body">
 
 同一个安装脚本也能用
 
 Claude Desktop 没有 Linux 版，请用 [Claude Code](https://claude.com/claude-code) 或[其他 AI 软件](/zh-cn/study-kit/other-clients/)
 
-## 课程资料导出
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="课程资料导出">课程资料导出</summary>
+<div class="doc-fold-body">
 
 当前指南覆盖 1.23
 
 安装后执行 `monash export --help`
 
 Google 资料需要可选 `[gmail]` OAuth 依赖与独立 `monash google login`；详见[整课导出](/zh-cn/study-kit/materials/)
+
+</div>
+</details>

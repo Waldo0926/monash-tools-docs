@@ -4,8 +4,13 @@ description: One command installs uv, the monash command and starts setup. No Py
 ---
 
 import { Tabs, TabItem, Steps, Aside } from '@astrojs/starlight/components';
+import InstallChooser from '../../../components/docs/InstallChooser.astro';
 
-## One command
+<InstallChooser lang="en" />
+
+<details class="doc-fold">
+<summary id="one-command">One command</summary>
+<div class="doc-fold-body">
 
 <Tabs syncKey="os">
   <TabItem label="macOS" icon="apple">
@@ -41,7 +46,12 @@ You can read the scripts before running them: [install.sh](/study-kit/install.sh
 To install without starting setup (for example when an AI runs it for you), add `--no-setup` on macOS: `curl -LsSf https://docs.sxwen.com/study-kit/install.sh | sh -s -- --no-setup`. On Windows, run `$env:MONASH_NO_SETUP = "1"` first.
 </Aside>
 
-## Or step by step
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="or-step-by-step">Or step by step</summary>
+<div class="doc-fold-body">
 
 If you prefer to see each step, these do the same thing.
 
@@ -80,7 +90,12 @@ uv tool install https://github.com/Waldo0926/monash-study-kit/archive/refs/heads
 
 School mail and attendance are optional and not installed by default. After setup, ask your AI app to connect them; see [School mail and attendance](/study-kit/mail-attendance/).
 
-## Check it worked
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="check-it-worked">Check it worked</summary>
+<div class="doc-fold-body">
 
 ```bash
 monash --version
@@ -88,10 +103,23 @@ monash --version
 
 It prints `monash-study-kit` and a version number. If the terminal says `monash` is not found, open a new terminal window and try again.
 
-## Linux
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="linux">Linux</summary>
+<div class="doc-fold-body">
 
 The same install script works. Claude Desktop is not available on Linux, so use [Claude Code](https://claude.com/claude-code) or [another AI app](/study-kit/other-clients/).
 
-## Course-material export
+</div>
+</details>
+
+<details class="doc-fold">
+<summary id="course-material-export">Course-material export</summary>
+<div class="doc-fold-body">
 
 This guide covers 1.23. After installing, run `monash export --help`. Google files need the optional `[gmail]` OAuth dependency and a separate `monash google login`; see [whole-course export](/study-kit/materials/).
+
+</div>
+</details>

@@ -25,7 +25,7 @@ const themeLabel = lang === 'zh' ? '切换明暗主题' : 'Toggle color theme';
 <html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#060607" />
@@ -124,9 +124,9 @@ const themeLabel = lang === 'zh' ? '切换明暗主题' : 'Toggle color theme';
 
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Smooth scrolling on fine pointers only; skipped when reduced motion is preferred.
+      // Smooth scrolling on fine pointers only; skipped on touch devices and when reduced motion is preferred.
       if (!still && matchMedia('(pointer: fine)').matches) {
-        const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95, anchors: { offset: -72 } });
+        const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95, anchors: { offset: -76 } });
         (window as any).__lenis = lenis;
         const raf = (time: number) => { lenis.raf(time); requestAnimationFrame(raf); };
         requestAnimationFrame(raf);
@@ -174,23 +174,90 @@ const themeLabel = lang === 'zh' ? '切换明暗主题' : 'Toggle color theme';
       // Copy buttons
       for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
         btn.addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(btn.dataset.copy || '');
+          const text = btn.dataset.copy || '';
+          const ok = () => {
             btn.classList.add('done');
             setTimeout(() => btn.classList.remove('done'), 1600);
-          } catch {}
+          };
+          try {
+            await navigator.clipboard.writeText(text);
+            ok();
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { if (document.execCommand('copy')) ok(); } catch {}
+            ta.remove();
+          }
         });
       }
 
-      // Tabs: install commands on the home page, demo panels on the tools page.
+      // Tabs with sliding indicator + 200ms panel fade-in.
+      const syncPill = (tablist: HTMLElement | null) => {
+        if (!tablist) return;
+        const pill = tablist.querySelector<HTMLElement>('.tab-pill');
+        const active = tablist.querySelector<HTMLButtonElement>('[aria-selected="true"]');
+        if (!pill || !active) return;
+        const axis = tablist.dataset.axis === 'y' && matchMedia('(min-width: 861px)').matches ? 'y' : 'x';
+        if (axis === 'y') {
+          pill.style.width = `${active.offsetWidth}px`;
+          pill.style.height = `${active.offsetHeight}px`;
+          pill.style.transform = `translate3d(0, ${active.offsetTop}px, 0)`;
+        } else {
+          pill.style.height = tablist.classList.contains('demo-tabs') ? '' : `${active.offsetHeight}px`;
+          pill.style.width = `${active.offsetWidth}px`;
+          pill.style.transform = `translate3d(${active.offsetLeft}px, 0, 0)`;
+        }
+        pill.style.opacity = '1';
+      };
+
+      const tablists: HTMLElement[] = [];
       for (const box of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
         const tabs = box.querySelectorAll<HTMLButtonElement>('[data-tab]');
         const panels = box.querySelectorAll<HTMLElement>('[data-panel]');
+        const tablist = box.querySelector<HTMLElement>('[role="tablist"]');
+        if (tablist) {
+          tablists.push(tablist);
+          requestAnimationFrame(() => syncPill(tablist));
+        }
         const show = (i: number) => {
           tabs.forEach((b, j) => b.setAttribute('aria-selected', String(i === j)));
-          panels.forEach((p, j) => (p.hidden = i !== j));
+          panels.forEach((p, j) => {
+            const active = i === j;
+            p.hidden = !active;
+            if (active && !still) {
+              p.classList.remove('panel-in');
+              void p.offsetWidth;
+              p.classList.add('panel-in');
+            }
+          });
+          syncPill(tablist);
+          if (tablist && matchMedia('(max-width: 860px)').matches) {
+            tabs[i]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: still ? 'auto' : 'smooth' });
+          }
         };
         tabs.forEach((b, i) => b.addEventListener('click', () => show(i)));
+      }
+      const syncAllPills = () => tablists.forEach(syncPill);
+      addEventListener('resize', syncAllPills, { passive: true });
+      document.fonts?.ready.then(syncAllPills);
+
+      // Subtle once-only entrance reveal for cards on scroll.
+      const reveals = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (still) {
+        reveals.forEach((el) => el.classList.add('is-in'));
+      } else if (reveals.length) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+        reveals.forEach((el) => io.observe(el));
       }
     </script>
   </body>

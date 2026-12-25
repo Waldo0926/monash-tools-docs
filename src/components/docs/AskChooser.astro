@@ -1,0 +1,198 @@
+---
+import Copy from '@lucide/astro/icons/copy';
+import Check from '@lucide/astro/icons/check';
+
+interface Props { lang: 'en' | 'zh' }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+
+const cats = zh
+  ? [
+      {
+        id: 'week',
+        label: '这周',
+        items: [
+          ['这周我有什么要做的？', '截止日期、可能漏交的作业、Ed 没做完的 lesson、最新公告'],
+          ['FIT2102 接下来两周有什么要交？', 'Moodle 截止日期，登录过期了也能查'],
+          ['我有没有漏交什么作业？', '作业提交状态'],
+          ['这周我的课有什么变化？', '新上传或改过的文件、作业说明、改了的截止时间、老师的新回复'],
+        ],
+      },
+      {
+        id: 'files',
+        label: '课件',
+        items: [
+          ['哪一周讲了 monad？在哪份讲义第几页？', '全文搜索课件、课程笔记网页、Ed lesson 正文和录播字幕稿，带页码或时间戳'],
+          ['按 2000 token 预算一次打包 FIT2102 关于 fmap 的作业要求、Ed 教师答疑和课件片段', '调用 get_unit_context_pack，按优先级槽位与 10% 安全余量打包（1.22.0 起）'],
+          ['帮我看看 A2 的 spec 要求什么', '找到 spec，只读需要的几页'],
+          ['FIT2109 第 5 周有哪些资料？', '那一周的文件和链接，Moodle 和 Ed Lessons 的都有'],
+          ['把 FIT2109 的 Ed 课件打包给我', '把已同步的 Ed Lessons 按周打成 zip，存到下载文件夹（1.7.0 起）'],
+        ],
+      },
+      {
+        id: 'ed',
+        label: 'Ed',
+        items: [
+          ['Ed 上有什么新消息？', '上次看过之后的新帖和新回复'],
+          ['我上次问的问题有人回了吗？', '你发的或关注的帖子'],
+          ['有没有人问过 A1 能不能用 lodash？', '搜索帖子并读全文'],
+          ['带我过一遍 FIT2109 第 3 周的 pre-class', '整节 lesson 按顺序：正文、阅读、PDF 和测验题'],
+          ['用第 3 周的测验题帮我复习', 'Ed lesson 的测验题，一题一题来'],
+          ['看看我 FIT2109 的 lesson 进度', '按 module 列出做完和没做完的 lesson'],
+        ],
+      },
+      {
+        id: 'grades',
+        label: '成绩和消息',
+        items: [
+          ['我 ECW1101 现在成绩多少？', '总分、每项得分和反馈'],
+          ['把我 A1 交的东西读一遍，对照老师评语看看哪里扣分', '你交的文件或在线文本，以及这份作业的完整反馈'],
+          ['AMU1010 最近有什么公告？', 'Moodle 公告'],
+          ['Moodle 上有人给我发消息吗？', 'Moodle 私信，只读'],
+        ],
+      },
+      {
+        id: 'mail',
+        label: '邮箱和考勤',
+        items: [
+          ['我学校邮箱里有什么要处理的？', '最近还没读的收件箱邮件，推广和社交类已去掉'],
+          ['找一下交换申请的那封邮件，附件里说了什么？', '离线搜索、读整个对话和附件里的文字'],
+          ['帮我起草一封申请延期的回复', '先给你看完整草稿，你确认后才创建'],
+          ['这周还有哪节课没签到？', '考勤门户里的班次和签到状态'],
+          ['今天 ENG1014 lab 的签到码是多少？', '从 Moodle、Ed 和学校邮件里找的候选码，每个都标出处'],
+        ],
+      },
+      {
+        id: 'upkeep',
+        label: '维护',
+        items: [
+          ['帮我重新登录 Moodle', '在你电脑上打开登录窗口'],
+          ['同步一下最新的', '马上同步一次'],
+          ['monash 用不了了', '跑一遍和 monash doctor 一样的检查'],
+          ['帮我接上学校邮箱', '自动安装缺的组件，打开登录窗口'],
+        ],
+      },
+    ]
+  : [
+      {
+        id: 'week',
+        label: 'This week',
+        items: [
+          ['What do I need to do this week?', 'Deadlines, work you may have missed, unfinished Ed lessons, latest announcements'],
+          ['What\'s due for FIT2102 in the next two weeks?', 'Moodle deadlines. Works even when your Moodle login has expired'],
+          ['Did I forget to submit anything?', 'Assignment submission status'],
+          ['What changed in my units this week?', 'New or edited files, assignment instructions, moved deadlines and staff replies'],
+        ],
+      },
+      {
+        id: 'files',
+        label: 'Course files',
+        items: [
+          ['Which week covered monads? Which slides, which page?', 'Full-text search over course files, notes websites, Ed lessons and transcripts'],
+          ['Pack FIT2102 assignment details, staff Ed replies and lecture snippets on fmap within a 2000-token budget', 'Runs get_unit_context_pack with priority slots and a 10% safety margin (1.22.0+)'],
+          ['What does the A2 spec ask for?', 'Finds the spec and reads the pages it needs'],
+          ['What\'s in week 5 of FIT2109?', 'That week\'s files and links, from Moodle and Ed Lessons'],
+          ['Zip up my FIT2109 Ed materials', 'Packs synced Ed Lessons by week into Downloads (1.7.0+)'],
+        ],
+      },
+      {
+        id: 'ed',
+        label: 'Ed',
+        items: [
+          ['Anything new on Ed?', 'New posts and replies since you last looked'],
+          ['Has anyone replied to my question?', 'Posts you wrote or follow'],
+          ['Has anyone asked whether A1 can use lodash?', 'Searches threads and reads them in full'],
+          ['Walk me through the FIT2109 week 3 pre-class', 'A whole lesson in order: text, readings, PDFs and quiz questions'],
+          ['Quiz me on week 3', 'Ed lesson quiz questions, one at a time'],
+          ['Show my FIT2102 lesson progress', 'Done and unfinished lessons, grouped by module'],
+        ],
+      },
+      {
+        id: 'grades',
+        label: 'Grades and messages',
+        items: [
+          ['What\'s my grade in ECW1101 so far?', 'Totals, each item\'s mark and feedback'],
+          ['Read what I submitted for A1 and go through the marker\'s comments', 'Your submitted files or text and the full feedback'],
+          ['Any recent announcements for AMU1010?', 'Moodle announcements'],
+          ['Has anyone messaged me on Moodle?', 'Moodle messages, read-only'],
+        ],
+      },
+      {
+        id: 'mail',
+        label: 'Mail and attendance',
+        items: [
+          ['Anything in my school email I need to deal with?', 'Recent unread inbox mail, without promotions and social updates'],
+          ['Find the email about my exchange application and tell me what the attachment says', 'Offline search, the whole thread and attachment text'],
+          ['Draft a reply asking for an extension', 'Shows the full draft first; created only after you confirm'],
+          ['Which classes this week haven\'t I checked in to?', 'Your classes and check-in status from the attendance portal'],
+          ['What\'s the code for today\'s ENG1014 lab?', 'Candidate codes from Moodle, Ed and school mail, each with its source'],
+        ],
+      },
+      {
+        id: 'upkeep',
+        label: 'Upkeep',
+        items: [
+          ['Log me in to Moodle again', 'Opens the login window on your computer'],
+          ['Sync the latest', 'Runs a sync now'],
+          ['monash isn\'t working', 'Runs the same checks as monash doctor'],
+          ['Connect my school email', 'Installs what is missing and opens the sign-in window'],
+        ],
+      },
+    ];
+---
+
+<div class="doc-wizard not-content" data-ask-chooser>
+  <div class="doc-q">
+    <p class="doc-wizard-title">{zh ? '你想问哪一类？' : 'What kind of question?'}</p>
+    <div class="doc-chips" role="group" aria-label={zh ? '选择问题分类' : 'Choose question category'}>
+      {cats.map((c, i) => (
+        <button class="doc-chip" type="button" data-ask-tab={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label}</button>
+      ))}
+    </div>
+  </div>
+
+  {cats.map((c, i) => (
+    <div class="doc-result" data-ask-panel={c.id} hidden={i !== 0}>
+      <div class="doc-prompt-list">
+        {c.items.map(([q, d]) => (
+          <div class="doc-prompt-card">
+            <div>
+              <strong>{q}</strong>
+              <span>{d}</span>
+            </div>
+            <button class="doc-copy" type="button" data-doc-copy={q} aria-label={zh ? '复制这句' : 'Copy prompt'}>
+              <span class="i-copy"><Copy size={15} /></span>
+              <span class="i-done"><Check size={15} /></span>
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  function initAskChoosers() {
+    document.querySelectorAll<HTMLElement>('[data-ask-chooser]').forEach((root) => {
+      if (root.dataset.wired) return;
+      root.dataset.wired = '1';
+      const tabs = root.querySelectorAll<HTMLButtonElement>('[data-ask-tab]');
+      const panels = root.querySelectorAll<HTMLElement>('[data-ask-panel]');
+      const show = (id: string) => {
+        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.askTab === id)));
+        panels.forEach((p) => {
+          const active = p.dataset.askPanel === id;
+          p.hidden = !active;
+          if (active) {
+            p.classList.remove('doc-result-anim');
+            void p.offsetWidth;
+            p.classList.add('doc-result-anim');
+          }
+        });
+      };
+      tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.askTab || '')));
+    });
+  }
+  initAskChoosers();
+  document.addEventListener('astro:page-load', initAskChoosers);
+</script>
