@@ -29,6 +29,8 @@ Needs Node 22.23.4 or newer (see `.nvmrc`).
 ```sh
 npm ci
 npm run dev
+npm run check   # type check
+npm run build
 ```
 
 Pages live in `src/content/docs/` (Chinese under `zh-cn/`). The home page is `src/components/Landing.astro` with text in `src/i18n/landing.ts`.

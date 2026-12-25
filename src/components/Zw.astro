@@ -1,0 +1,8 @@
+---
+// Text that never breaks inside a Chinese word. English passes through unchanged.
+import { zhPieces } from '../lib/zh.mjs';
+
+interface Props { text: string }
+const pieces = zhPieces(Astro.props.text);
+---
+<span class="zw">{pieces.map((piece, i) => <>{i > 0 && <wbr />}{piece}</>)}</span>

@@ -99,6 +99,8 @@ export const strings = {
         { id: 'attendance', name: 'Attendance Helper', line: 'Finds attendance codes in Gmail, Ed and Moodle. Submits only the classes you tick as attended.', install: 'Chrome Web Store', runs: 'Chrome on a computer', href: 'attendance/' },
         { id: 'wechat-bot', name: 'WeChat Q&A', line: 'Ask 马莫百科 in Chinese. Answers come from official pages with links, and unknowns go to a person.', install: 'None', runs: 'WeChat', href: 'wechat-bot/' },
       ],
+      // Same replies as the WeChat demo on the tools page, which come from the bot's code.
+      chat: [['me', 'What time does the dorm lock at night?'], ['bot', "I can't answer this one yet. I've passed it to Waldo, and you will see the answer the next time you message me."], ['me', 'Thanks!'], ['bot', 'Happy to help. Ask anytime.']],
       rules: ['Study Kit only reads Moodle and Ed, and asks before any mail or check-in', 'Attendance Helper submits only the classes you tick', 'Your login stays with you', 'Free, no tracking'],
     },
     agent: {
@@ -118,7 +120,7 @@ export const strings = {
         { h: 'Tools', links: [['Study Kit', 'study-kit/'], ['Monash Hub', 'monash-hub/'], ['Ed Web', 'ed-web/'], ['Attendance Helper', 'attendance/'], ['WeChat Q&A', 'wechat-bot/']] },
         { h: 'Project', links: [['About', 'about/'], ['Contact', 'contact/'], ['GitHub', 'https://github.com/Waldo0926'], ['Blog', 'https://sxwen.com'], ['llms.txt', '/llms.txt']] },
       ],
-      small: 'No cookies, no analytics. Icons by Lucide (ISC).',
+      small: 'No cookies. Guide pages count visits with Cloudflare Web Analytics. Icons by Lucide (ISC).',
     },
   },
   zh: {
@@ -209,6 +211,8 @@ export const strings = {
         { id: 'attendance', name: '签到助手', line: '从Gmail、Ed、Moodle里找签到码，只提交你勾选确认上过的课', install: 'Chrome应用商店', runs: '电脑上的Chrome', href: 'attendance/' },
         { id: 'wechat-bot', name: '公众号问答', line: '在马莫百科公众号用中文提问，答案来自官网并附链接，不知道的转给人工', install: '不用装', runs: '微信', href: 'wechat-bot/' },
       ],
+      // 和工具页的公众号示例是同一套回复，原文取自机器人代码
+      chat: [['me', '宿舍晚上几点门禁？'], ['bot', '这个问题我还答不上来，已经转给 Waldo，他补充答案后，你再给我发任意一条消息就能看到。'], ['me', '好的谢谢'], ['bot', '不客气，还有问题随时问我。']],
       rules: ['Study Kit对Moodle和Ed只读，邮件和签到都先问你', '签到助手只提交你勾选的课', '登录凭据留在你的设备上，AI会收到查询结果', '免费，无追踪'],
     },
     agent: {
@@ -228,7 +232,7 @@ export const strings = {
         { h: '工具', links: [['Study Kit', 'study-kit/'], ['Monash Hub', 'monash-hub/'], ['Ed Web', 'ed-web/'], ['签到助手', 'attendance/'], ['公众号问答', 'wechat-bot/']] },
         { h: '项目', links: [['关于', 'about/'], ['联系我', 'contact/'], ['GitHub', 'https://github.com/Waldo0926'], ['博客', 'https://sxwen.com'], ['llms.txt', '/llms.txt']] },
       ],
-      small: '本站不设cookie，也没有统计代码，图标来自Lucide（ISC）',
+      small: '本站不设cookie，文档页用Cloudflare Web Analytics统计访问量，图标来自Lucide（ISC）',
     },
   },
 };

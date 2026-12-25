@@ -12,6 +12,7 @@ import hubSearchZh from '../assets/hub/search-zh.png';
 import hubSearchEn from '../assets/hub/search-en.png';
 import edThreads from '../assets/edweb/ed-threads.png';
 import edLessons from '../assets/edweb/ed-lessons.png';
+import Zw from './Zw.astro';
 import { strings, type Lang } from '../i18n/landing';
 import { toolsPage } from '../i18n/tools';
 
@@ -25,8 +26,8 @@ const link = (href: string) => (href.startsWith('http') || href.startsWith('/') 
 
 <Shell lang={lang} title={p.title} description={p.description} path="tools/">
   <section class="tp-head wrap">
-    <h1>{zh ? `${p.h1a}${p.h1b}` : `${p.h1a} ${p.h1b}`}</h1>
-    <p>{p.lead}</p>
+    <h1><Zw text={zh ? `${p.h1a}${p.h1b}` : `${p.h1a} ${p.h1b}`} /></h1>
+    <p><Zw text={p.lead} /></p>
     <nav class="tp-jump" aria-label={p.title}>
       {p.tools.map((tool) => <a href={`#${tool.id}`}>{tool.name}</a>)}
     </nav>
@@ -41,9 +42,9 @@ const link = (href: string) => (href.startsWith('http') || href.startsWith('/') 
     <div class="tp-main">
       {p.tools.map((tool, n) => (
         <section class="tp" id={tool.id} data-tp={tool.id}>
-          <div>
-            <h2>{zh ? `${tool.name}：${tool.h2}` : `${tool.name}: ${tool.h2}`}</h2>
-            <p class="tp-desc">{tool.desc}</p>
+          <div data-reveal>
+            <h2><Zw text={zh ? `${tool.name}：${tool.h2}` : `${tool.name}: ${tool.h2}`} /></h2>
+            <p class="tp-desc"><Zw text={tool.desc} /></p>
             <dl class="facts">
               {tool.spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
@@ -61,7 +62,7 @@ const link = (href: string) => (href.startsWith('http') || href.startsWith('/') 
             </div>
           </div>
 
-          <figure class="demo" data-tabs>
+          <figure class="demo" data-tabs data-reveal>
             <div class="demo-tabs sl" role="tablist">
               <i class="tab-pill" aria-hidden="true"></i>
               {tool.tabs.map((label, i) => (
@@ -135,7 +136,7 @@ const link = (href: string) => (href.startsWith('http') || href.startsWith('/') 
                 </div>
               </>
             )}
-            <figcaption class="demo-note">{tool.note}</figcaption>
+            <figcaption class="demo-note"><Zw text={tool.note} /></figcaption>
           </figure>
         </section>
       ))}

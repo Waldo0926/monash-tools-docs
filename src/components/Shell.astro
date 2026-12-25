@@ -38,6 +38,8 @@ const themeLabel = lang === 'zh' ? '切换明暗主题' : 'Toggle color theme';
     <meta property="og:type" content="website" />
     <script is:inline>
       (() => {
+        // Entrance states only apply when scripts run, so nothing stays hidden without JavaScript.
+        document.documentElement.classList.add('js');
         try {
           const saved = localStorage.getItem('starlight-theme');
           const theme =
@@ -81,6 +83,7 @@ const themeLabel = lang === 'zh' ? '切换明暗主题' : 'Toggle color theme';
           >
             <span class="i-open" aria-hidden="true"><Menu size={18} /></span>
             <span class="i-close" aria-hidden="true"><X size={18} /></span>
+            <span class="nav-toggle-text" aria-hidden="true">{lang === 'zh' ? '菜单' : 'Menu'}</span>
           </button>
         </nav>
       </div>
@@ -149,7 +152,7 @@ const themeLabel = lang === 'zh' ? '切换明暗主题' : 'Toggle color theme';
           menu.hidden = !open;
           syncNavSurface();
         };
-        menuBtn.addEventListener('click', () => setOpen(menu.hidden));
+        menuBtn.addEventListener('click', () => setOpen(Boolean(menu.hidden)));
         menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
         addEventListener('keydown', (e) => {
           if (e.key === 'Escape' && !menu.hidden) setOpen(false);
@@ -214,6 +217,52 @@ const themeLabel = lang === 'zh' ? '切换明暗主题' : 'Toggle color theme';
         pill.style.opacity = '1';
       };
 
+      // Walk through the example tabs once while they are on screen, then stop on the first one.
+      // Hovering or focusing pauses it, choosing a tab ends it.
+      const STEP_MS = 4200;
+      const autoplay = (box: HTMLElement, count: number, go: (i: number) => void) => {
+        let i = 0;
+        let left = STEP_MS;
+        let since = 0;
+        let timer = 0;
+        let visible = false;
+        let held = false;
+        let done = false;
+        const pause = () => {
+          if (timer) { clearTimeout(timer); timer = 0; left = Math.max(0, left - (performance.now() - since)); }
+          box.classList.remove('is-playing');
+        };
+        const play = () => {
+          if (timer || done || !visible || held || document.hidden) return;
+          since = performance.now();
+          box.classList.add('is-playing');
+          timer = window.setTimeout(() => {
+            timer = 0;
+            left = STEP_MS;
+            i = (i + 1) % count;
+            go(i);
+            if (i === 0) stop();
+            else play();
+          }, left);
+        };
+        const stop = () => {
+          done = true;
+          pause();
+          io.disconnect();
+          box.classList.add('is-stopped');
+        };
+        const hold = (on: boolean) => { held = on; if (on) pause(); else play(); };
+        const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) play(); else pause(); }, { threshold: 0.5 });
+        io.observe(box);
+        box.style.setProperty('--step-ms', `${STEP_MS}ms`);
+        box.addEventListener('tabs:user', stop);
+        box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(true); });
+        box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold(false); });
+        box.addEventListener('focusin', () => hold(true));
+        box.addEventListener('focusout', () => hold(false));
+        document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else play(); });
+      };
+
       const tablists: HTMLElement[] = [];
       for (const box of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
         const tabs = box.querySelectorAll<HTMLButtonElement>('[data-tab]');
@@ -223,7 +272,7 @@ const themeLabel = lang === 'zh' ? '切换明暗主题' : 'Toggle color theme';
           tablists.push(tablist);
           requestAnimationFrame(() => syncPill(tablist));
         }
-        const show = (i: number) => {
+        const show = (i: number, byUser = true) => {
           tabs.forEach((b, j) => b.setAttribute('aria-selected', String(i === j)));
           panels.forEach((p, j) => {
             const active = i === j;
@@ -235,11 +284,18 @@ const themeLabel = lang === 'zh' ? '切换明暗主题' : 'Toggle color theme';
             }
           });
           syncPill(tablist);
-          if (tablist && matchMedia('(max-width: 860px)').matches) {
-            tabs[i]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: still ? 'auto' : 'smooth' });
+          // Scroll only the tab row. scrollIntoView would also move the page while someone is reading.
+          if (tablist && tablist.scrollWidth > tablist.clientWidth) {
+            const tab = tabs[i];
+            tablist.scrollTo({
+              left: tab.offsetLeft - (tablist.clientWidth - tab.offsetWidth) / 2,
+              behavior: still ? 'auto' : 'smooth',
+            });
           }
+          if (byUser) box.dispatchEvent(new CustomEvent('tabs:user'));
         };
         tabs.forEach((b, i) => b.addEventListener('click', () => show(i)));
+        if (box.hasAttribute('data-autoplay') && !still) autoplay(box, tabs.length, (i) => show(i, false));
       }
       const syncAllPills = () => tablists.forEach(syncPill);
       addEventListener('resize', syncAllPills, { passive: true });

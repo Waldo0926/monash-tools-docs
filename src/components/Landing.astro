@@ -20,6 +20,7 @@ import hubMarksEn from '../assets/hub/marks-en.png';
 import hubMarksZh from '../assets/hub/marks-zh.png';
 import edThreads from '../assets/edweb/ed-threads.png';
 import popup from '../assets/attendance/popup.png';
+import Zw from './Zw.astro';
 import { strings, type Lang } from '../i18n/landing';
 
 interface Props { lang: Lang }
@@ -75,7 +76,7 @@ const toolImages = {
     <div class="wrap hero-stage">
       <div class="hero-copy">
         <h1>{t.hero.h1a} {t.hero.h1b}</h1>
-        <p class="lead">{t.hero.lead}</p>
+        <p class="lead"><Zw text={t.hero.lead} /></p>
 
         <div class="install" data-tabs data-os>
           <div class="seg sl" role="tablist">
@@ -93,7 +94,7 @@ const toolImages = {
                   <span class="i-copy"><Copy size={15} /></span><span class="i-done"><Check size={15} /></span>
                 </button>
               </div>
-              <p class="cmd-note">{t.hero.notes[i]}</p>
+              <p class="cmd-note"><Zw text={t.hero.notes[i]} /></p>
             </div>
           ))}
         </div>
@@ -125,7 +126,7 @@ const toolImages = {
       <div class="wrap story-grid">
         <div class="story-text">
           <h2>
-            <span>{t.story.h2a}</span>
+            <span>{t.story.h2a}</span>{zh ? '' : ' '}
             <span class="soft">{t.story.h2b}</span>
           </h2>
           <div class="steps-wrap">
@@ -134,7 +135,7 @@ const toolImages = {
                 <li data-step-text={i} class:list={{ on: i === 0 }}>
                   <button class="step-btn" type="button" data-step-jump={i}>
                     <span class="n">0{i + 1}</span>
-                    <span><h3>{s.h}</h3><p>{s.p}</p></span>
+                    <span><h3>{s.h}</h3><p><Zw text={s.p} /></p></span>
                   </button>
                 </li>
               ))}
@@ -182,7 +183,7 @@ const toolImages = {
               <span class="a-thumb"><i></i><i></i><i></i></span>
               <div><strong>{t.story.answer.source}</strong><span>{t.story.answer.read}</span></div>
             </div>
-            <p class="a-reply">{t.story.answer.reply}</p>
+            <p class="a-reply"><Zw text={t.story.answer.reply} /></p>
           </div>
         </div>
       </div>
@@ -191,10 +192,10 @@ const toolImages = {
 
   <!-- Example questions -->
   <section class="examples wrap" id="examples">
-    <h2 class="section-h">{t.examples.h2}</h2>
-    <div class="ex-grid" data-tabs>
+    <h2 class="section-h" data-reveal>{t.examples.h2}</h2>
+    <div class="ex-grid" data-tabs data-autoplay data-reveal>
       <div class="ex-tabs sl" role="tablist" data-axis="y">
-        <i class="tab-pill" aria-hidden="true"></i>
+        <i class="tab-pill" aria-hidden="true"><b></b></i>
         {t.examples.items.map((item, i) => (
           <button type="button" role="tab" data-tab aria-selected={i === 0 ? 'true' : 'false'}>{item.label}</button>
         ))}
@@ -219,7 +220,7 @@ const toolImages = {
 
   <!-- Tools -->
   <section class="tools wrap" id="tools">
-    <h2 class="section-h">{t.tools.h2}</h2>
+    <h2 class="section-h" data-reveal>{t.tools.h2}</h2>
     <div class="tool-cards">
       {t.tools.rows.map((r, i) => {
         const isChat = r.id === 'wechat-bot';
@@ -239,14 +240,13 @@ const toolImages = {
               )}
               {isChat && (
                 <>
-                  <div class="bubble me">{zh ? '好的谢谢' : 'Thanks!'}</div>
-                  <div class="bubble bot">{zh ? '不客气，还有问题随时问我。' : 'Happy to help. Ask anytime.'}</div>
+                  {t.tools.chat.map(([who, text]) => <div class:list={['bubble', who]}><Zw text={text} /></div>)}
                 </>
               )}
             </div>
             <div class="tool-card-body">
               <h3>{r.name}</h3>
-              <p>{r.line}</p>
+              <p><Zw text={r.line} /></p>
               <div class="tool-card-meta">
                 <span>{t.tools.installLabel}<strong>{r.install}</strong></span>
                 <span>{t.tools.runsLabel}<strong>{r.runs}</strong></span>
@@ -264,13 +264,13 @@ const toolImages = {
 
   <!-- Help -->
   <section class="agent wrap">
-    <h2 class="section-h center">{zh ? `${t.agent.h2a}${t.agent.h2b}` : `${t.agent.h2a} ${t.agent.h2b}`}</h2>
-    <p class="agent-p">{t.agent.p}</p>
+    <h2 class="section-h center" data-reveal>{zh ? `${t.agent.h2a}${t.agent.h2b}` : `${t.agent.h2a} ${t.agent.h2b}`}</h2>
+    <p class="agent-p" data-reveal><Zw text={t.agent.p} /></p>
     <div class="help-grid">
       {t.agent.cards.map(([title, body, href]) => (
         <a class="help-card" href={link(href)} data-reveal>
           <strong>{title}</strong>
-          <span>{body}</span>
+          <span><Zw text={body} /></span>
           <ArrowRight size={16} />
         </a>
       ))}

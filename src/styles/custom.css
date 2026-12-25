@@ -103,6 +103,10 @@ h1#_top { font-family: var(--sl-font); font-weight: 650; font-size: clamp(2rem, 
 :lang(zh-CN) h1#_top { letter-spacing: -0.015em; line-height: 1.18; }
 .sl-markdown-content h2, .sl-markdown-content h3 { font-weight: 650; letter-spacing: -0.02em; }
 .sl-markdown-content h2 { margin-top: 2.5rem; padding-top: 0.2rem; }
+h1#_top, .sl-markdown-content :is(h2, h3), .sl-heading-wrapper { text-wrap: balance; }
+.sl-markdown-content :is(p, li) { text-wrap: pretty; }
+/* Chinese headings break at punctuation or spaces, not in the middle of a word. */
+:lang(zh-CN) :is(h1#_top, .sl-markdown-content h2, .sl-markdown-content h3) { word-break: keep-all; overflow-wrap: anywhere; }
 :lang(zh-CN) .sl-markdown-content h2, :lang(zh-CN) .sl-markdown-content h3 { letter-spacing: 0; }
 .sl-markdown-content { line-height: 1.75; }
 :lang(zh-CN) .sl-markdown-content { line-height: 1.85; }
@@ -113,6 +117,8 @@ h1#_top { font-family: var(--sl-font); font-weight: 650; font-size: clamp(2rem, 
 .sl-markdown-content table { border-radius: 0.6rem; overflow: hidden; border: 1px solid var(--sl-color-hairline-light); display: table; width: 100%; }
 .sl-markdown-content th { background: var(--sl-color-gray-6); font-weight: 600; }
 .sl-markdown-content th, .sl-markdown-content td { border-color: var(--sl-color-hairline-light); }
+/* Long commands and links in a cell wrap instead of pushing the table past the page. */
+.sl-markdown-content td :is(code, a) { overflow-wrap: anywhere; }
 .expressive-code .frame { border-radius: 0.6rem; }
 .sl-link-card { border-radius: 0.8rem; border-color: var(--sl-color-hairline-light); transition: border-color var(--doc-dur-tab) var(--doc-ease), transform var(--doc-dur-press) var(--doc-ease); }
 .sl-link-card:active { transform: scale(0.985); }
@@ -362,8 +368,34 @@ h1#_top { font-family: var(--sl-font); font-weight: 650; font-size: clamp(2rem, 
 .sl-markdown-content details.doc-fold > .doc-fold-body > :last-child { margin-bottom: 0; }
 .sl-markdown-content details.doc-fold > .doc-fold-body table { margin-top: 0.5rem; }
 
-/* Phones: stack wide tables cleanly */
+.sl-markdown-content p + details.doc-fold { margin-top: 1.25rem !important; }
+/* Sections open with a short slide where the browser can animate to auto height. */
+@supports (interpolate-size: allow-keywords) {
+  .sl-markdown-content details.doc-fold { interpolate-size: allow-keywords; }
+  .sl-markdown-content details.doc-fold::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: height 260ms var(--doc-ease), opacity var(--doc-dur-tab) var(--doc-ease), content-visibility 260ms allow-discrete;
+  }
+  .sl-markdown-content details.doc-fold[open]::details-content { height: auto; opacity: 1; }
+}
+.sl-markdown-content .doc-ask-note { margin: 0 0 0.75rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+.sl-markdown-content .doc-ask-note a { color: var(--sl-color-text-accent); }
+
+/* Same short cross-fade as the home page */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 160ms; }
+
+/* Phones: name the menu button, stack wide tables cleanly */
 @media (max-width: 50rem) {
+  .sl-menu-button { width: auto !important; border-radius: 999px !important; padding-inline: 0.8rem !important; align-items: center; gap: 0.4rem; font-size: var(--sl-text-sm); font-weight: 600; white-space: nowrap; }
+  /* The button is wider with its label, so keep the search icon clear of it. */
+  header.header { padding-inline-end: calc(var(--sl-nav-pad-x) + 5.6rem); }
+  .sl-menu-button::after { content: 'Menu'; }
+  :lang(zh-CN) .sl-menu-button::after { content: '菜单'; }
+  .sl-markdown-content h2, .sl-markdown-content .sl-heading-wrapper.level-h2 { font-size: 1.3rem; }
   .sl-markdown-content table.stackable { display: block; border: 0; overflow: visible; }
   .sl-markdown-content table.stackable thead { display: none; }
   .sl-markdown-content table.stackable tbody { display: grid; gap: 0.75rem; }
@@ -371,6 +403,7 @@ h1#_top { font-family: var(--sl-font); font-weight: 650; font-size: clamp(2rem, 
   .sl-markdown-content table.stackable td { display: block; padding: 0.15rem 0; border: 0; min-width: 0 !important; white-space: normal !important; text-align: left !important; background: none; }
   .sl-markdown-content table.stackable td:first-child { font-weight: 600; color: var(--sl-color-white); padding-bottom: 0.35rem; }
   .sl-markdown-content table.stackable td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); margin-top: 0.45rem; }
+  .sl-markdown-content table.stackable td + td { margin-top: 0; }
   .sl-markdown-content table.stackable td:empty { display: none; }
   .sl-markdown-content table.stackable td > * { margin: 0; }
   .sl-markdown-content .doc-wizard { padding: 1rem; }
@@ -382,6 +415,9 @@ h1#_top { font-family: var(--sl-font); font-weight: 650; font-size: clamp(2rem, 
   .sl-markdown-content .doc-chip,
   .sl-markdown-content .doc-btn,
   .sl-markdown-content .doc-copy,
-  .sl-markdown-content details.doc-fold > summary::after { transition: none; }
+  .sl-markdown-content details.doc-fold > summary::after,
+  .sl-markdown-content details.doc-fold::details-content { transition: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
   .sl-markdown-content .doc-result-anim { animation: none; }
 }
