@@ -34,6 +34,10 @@ Drafting, sending a draft, changing labels and checking in run only after you co
 
 Only if you [sign in](/study-kit/ontrack/). Access tokens and refresh cookies stay in `secrets/ontrack-session.json` (owner-only), and synced snapshots and cached task sheets stay locally under `data/ontrack/`. Requests never follow HTTP redirects with credentials. By default MCP tools are read-only; enabling `ontrack_write_enabled` adds preview-and-confirm actions (`chat_read`, `chat_send`, `task_state`) and never submits files through MCP.
 
+## Allocate+ and WES
+
+Only if you [read them](/study-kit/allocate-wes/). Your classes and marks are saved in `data/campus/`, readable only by your own user account. No password or login cookie is saved for either system, and remote mode apps cannot read them. When you ask your AI app about your marks, that answer goes to its provider like any other question.
+
 ## What the AI sees
 
 Only what a tool returns when you ask something: a list of deadlines, the text of a post, the text of a course file. Tokens and cookies are never sent to the AI. Do not paste your Ed token into a chat either; enter it in the terminal only.

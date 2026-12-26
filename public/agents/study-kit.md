@@ -119,6 +119,17 @@ monash ontrack sync
 
 It defaults to Monash's OnTrack site (`https://ontrack.infotech.monash.edu`; pass `--url` only if the student uses another site). Remind them to tick "Remember me" on the OnTrack sign-in page so refresh-cookie renewal works. Never ask for or accept OnTrack tokens or cookies in chat. By default MCP tools (`ontrack_units`, `ontrack_tasks`, `ontrack_task_sheet`, `ontrack_chats`) are read-only; write actions (`monash ontrack set`, `submit`, `chat-send`, single-task `chats`, or MCP `ontrack_prepare_action` when `ontrack_write_enabled` is turned on) require showing the preview and explicit confirmation from the student first. Details: https://docs.sxwen.com/study-kit/ontrack/
 
+## Optional: Allocate+ and WES
+
+Since 1.24.0, Study Kit can read weekly classes from Allocate+ and marks, WAM and GPA from WES. Ask the student to run these in their own terminal, because a login window may open:
+
+```sh
+monash allocate sync
+monash wes sync
+```
+
+Never ask for or accept the student's password. Both are read-only and answers come from the saved copy, so check the update time and suggest another `sync` when it is old. After the first sync the AI app needs a restart before `get_class_timetable` and `get_academic_record` appear. Marks are sensitive: read them only when the student asks. Details: https://docs.sxwen.com/study-kit/allocate-wes/
+
 ## If the student uses another MCP client
 
 `monash setup` only configures Claude Desktop and Claude Code. After setup is done, run `monash connect <client>` with `codex`, `cursor`, `vscode`, `windsurf`, `gemini` or `hermes` (Study Kit 1.2.0 or later, 1.19.0 for `hermes`; run `monash update` first if the command is missing). It adds only the monash entry and backs up the file. If it prints an entry instead (the config file has comments), add that entry by hand without overwriting other servers. Details: https://docs.sxwen.com/study-kit/other-clients/
@@ -165,4 +176,4 @@ serving or `monash connect` for them. Use profile-scoped `status`, `sync` and
 preserves materials unless `--all` is requested, and keeps files on revocation
 failure. Ed token deletion remains manual.
 
-Latest published release: 1.23.1. Use `monash update` for an existing installation; its release workflow verified PyPI installs on Windows, macOS and Linux. `monash uninstall` revokes Google Drive and Gmail access for the default account and every named profile before deleting data, and deletes nothing if revoking fails.
+Latest published release: 1.24.0. Use `monash update` for an existing installation; its release workflow verified PyPI installs on Windows, macOS and Linux. `monash uninstall` revokes Google Drive and Gmail access for the default account and every named profile before deleting data, and deletes nothing if revoking fails.

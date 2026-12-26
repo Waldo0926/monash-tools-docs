@@ -47,6 +47,8 @@ description: Every monash command, output formats and exit codes.
 | `monash ontrack login [--url URL]` / `status` / `renew` / `logout` / `doctor` | Optional OnTrack / Doubtfire: sign in (defaults to `https://ontrack.infotech.monash.edu`, browser profile or `--paste`) / status / renew / clear session / diagnose ([details](/study-kit/ontrack/)) |
 | `monash ontrack sync [--sheets]` / `courses` / `tasks` / `task` / `read` / `get` / `chats` | Sync local cache (included in `todo` and `semester`) / units / tasks / task sheet PDF as Markdown / downloads / unread tutor comment counts |
 | `monash ontrack set` / `submit` / `chat-send` | Preview an OnTrack write action; add `--confirm` (or `--yes`) to run it, or `--dry-run` to inspect first |
+| `monash allocate sync` / `show [UNIT] [--days N]` / `forget` | Optional Allocate+ (1.24 or later): read units and classes once / show the saved copy / delete it |
+| `monash wes sync` / `show` / `forget` | Optional WES (1.24 or later): read marks, WAM and GPA once / show the saved copy / delete it |
 | `monash keepalive install` / `status` / `uninstall` | Keep Moodle signed in in the background while the AI app is closed (macOS, Windows; 1.20 or later) |
 | `monash update` | Update to the latest version, keeping the optional parts you installed |
 | `monash uninstall` | Remove it from Claude and other AI apps, and optionally delete all data |

@@ -79,6 +79,12 @@ Gmail/Drive 权限和资料隔离说明同步修正
 
 发布工作流已通过三平台测试、打包和从 PyPI 安装验证
 
+## 1.24.0 已发布
+
+[1.24.0 Release](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.24.0) 新增可选的 Allocate+ 和 WES，都只读：`monash allocate` 看选课和每周的课，`monash wes` 看成绩、WAM 和 GPA，见[Allocate+ 和 WES](/zh-cn/study-kit/allocate-wes/)
+
+运行 `monash update`，然后[重启使用 Study Kit 的 AI 软件](/zh-cn/study-kit/troubleshooting/#完全退出再重开-ai-软件)
+
 ## 1.21.0 已发布
 
 [1.21.0 Release](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.21.0) 同时带上了 1.20.0 的改动（1.20.0 合并了但没单独发布）
