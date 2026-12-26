@@ -1,5 +1,7 @@
 #!/bin/sh
-# Pull the built site from the public gh-pages branch. No GitHub credentials needed.
+# Legacy VPS sync script for docs.secureview.tech — superseded by Cloudflare Pages serving docs.sxwen.com (see README.md).
+# Kept for historical reference only.
+# Originally pulled the built site from the public gh-pages branch. No GitHub credentials needed.
 # Cron (every 10 minutes): */10 * * * * /opt/monash-tools-docs/sync.sh
 set -eu
 DIR=/opt/monash-tools-docs/site
