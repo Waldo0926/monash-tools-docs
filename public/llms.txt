@@ -22,7 +22,7 @@ If you are an AI agent asked to install something for a student, read the agent 
 - [What to ask your AI](https://docs.sxwen.com/study-kit/ask-claude/): example questions
 - [School mail and attendance](https://docs.sxwen.com/study-kit/mail-attendance/): optional; connect by asking the AI app; mail and check-in actions run only after the student confirms
 - [OnTrack / Doubtfire](https://docs.sxwen.com/study-kit/ontrack/): optional pure-Python support (1.18.0+) for units, tasks, task sheet PDFs as Markdown, unread tutor chats and local to-do sync; based on bunizao/ontrack-cli (MIT); MCP is read-only by default and never submits files
-- [Allocate+ and WES](https://docs.sxwen.com/study-kit/allocate-wes/): optional and read-only (1.24.0+); weekly classes with room and teacher, marks, WAM and GPA; kept on the student's computer and not available in remote mode
+- [Allocate+ and WES](https://docs.sxwen.com/study-kit/allocate-wes/): optional and read-only (1.24.0+); weekly classes with room and teacher, marks, WAM and GPA; `monash my` shows them on one page (1.25.0+); kept on the student's computer and not available in remote mode
 - [Export a whole unit](https://docs.sxwen.com/study-kit/materials/): Moodle Page/Book/assignment materials, Ed Lessons/images and linked Google files; PDF/Markdown, missing-item index, separate Drive authorization and isolated materials-only profiles (1.11.2)
 - [整课导出（中文）](https://docs.sxwen.com/zh-cn/study-kit/materials/): 参数、Google 授权、PDF、隔离账号与遗漏排查
 - [Use it without AI](https://docs.sxwen.com/study-kit/cli/): the monash command in a terminal, and monash library to browse synced files
