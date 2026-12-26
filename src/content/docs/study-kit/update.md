@@ -61,6 +61,10 @@ Run `monash export --help`, then follow [whole-course export](/study-kit/materia
 
 [Release 1.11.2](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.11.2) is published on PyPI and GitHub. Run `monash update`, then [restart the AI app using Study Kit](/study-kit/troubleshooting/#fully-quit-and-reopen-your-ai-app). On Windows, a failed PDF browser cold start is reaped and retried once with a fresh temporary profile; partially written port files and transient connections are retried too. The release also corrects Gmail/Drive permission and materials-isolation documentation. The release workflow passed cross-platform tests, packaging and installation from PyPI on all three platforms.
 
+## 1.24.0 is released
+
+[Release 1.24.0](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.24.0) adds optional read-only support for Allocate+ and WES: `monash allocate` for units and weekly classes, `monash wes` for marks, WAM and GPA. See [Allocate+ and WES](/study-kit/allocate-wes/). Run `monash update`, then [restart the AI app using Study Kit](/study-kit/troubleshooting/#fully-quit-and-reopen-your-ai-app).
+
 ## 1.21.0 is released
 
 [Release 1.21.0](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.21.0) also carries 1.20.0, which was merged but not published on its own.
