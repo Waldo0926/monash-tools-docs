@@ -61,6 +61,10 @@ Run `monash export --help`, then follow [whole-course export](/study-kit/materia
 
 [Release 1.11.2](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.11.2) is published on PyPI and GitHub. Run `monash update`, then [restart the AI app using Study Kit](/study-kit/troubleshooting/#fully-quit-and-reopen-your-ai-app). On Windows, a failed PDF browser cold start is reaped and retried once with a fresh temporary profile; partially written port files and transient connections are retried too. The release also corrects Gmail/Drive permission and materials-isolation documentation. The release workflow passed cross-platform tests, packaging and installation from PyPI on all three platforms.
 
+## 1.26.0 is released
+
+[Release 1.26.0](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.26.0) makes [the study page](/study-kit/allocate-wes/#see-everything-on-one-page) say which school system still needs a sign-in and which unit could not be read. It also adds a light, dark or automatic look and links to the room timetables. Run `monash update`, then [restart the AI app using Study Kit](/study-kit/troubleshooting/#fully-quit-and-reopen-your-ai-app).
+
 ## 1.25.0 is released
 
 [Release 1.25.0](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.25.0) puts classes, assignments, exams, results and CGPA on [one page](/study-kit/allocate-wes/#see-everything-on-one-page), as a panel in the AI app or with `monash my` in the browser. It also fixes classes missing around New Year, because 2026 and 2027 are on two different Allocate+ sites. Run `monash update`, then `monash allocate sync` if you use Allocate+, and [restart the AI app using Study Kit](/study-kit/troubleshooting/#fully-quit-and-reopen-your-ai-app).

@@ -37,6 +37,16 @@ monash my
 
 ![My study page: next class, next due, exams, WAM, GPA and CGPA on top, then the classes of the week, assignments and results (made-up data)](../../../assets/study-kit/panel-my-en.png)
 
+From 1.26.0 the page also helps you finish connecting:
+
+- It says how many of the three systems are connected and which one is next. Each missing one has a card with the command to run and a **Copy** button.
+- If a Moodle unit could not be read, it names the unit and whether the assignments or the marks are missing. A unit whose teacher hides the marks is not counted.
+- Classes read more than 7 days ago and results read more than 30 days ago ask you to sign in again. The old copy still shows.
+- Pick **Light**, **Dark** or automatic at the top. Automatic follows the time of day in the browser and your AI app in the chat.
+- **Malaysia rooms** and **Australia rooms** open the university's room timetables.
+
+![My study page with one of three systems connected: cards for Moodle and WES with the command to run and a Copy button (made-up data)](../../../assets/study-kit/panel-my-signin-en.png)
+
 - Classes and results come from the saved copy. Assignments and marks on Moodle are read when you open the page.
 - CGPA is the Malaysian scale, worked out from your unit grades. WES only shows the GPA, so use CGPA as an estimate.
 - The exam card shows quizzes and tests on Moodle, not the official exam timetable.

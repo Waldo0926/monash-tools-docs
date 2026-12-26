@@ -79,6 +79,12 @@ Gmail/Drive 权限和资料隔离说明同步修正
 
 发布工作流已通过三平台测试、打包和从 PyPI 安装验证
 
+## 1.26.0 已发布
+
+[1.26.0 Release](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.26.0) 让[我的 Monash](/zh-cn/study-kit/allocate-wes/#放在一页里看) 写明还差哪个系统没登录、哪门课没读到，外观可以选浅色、深色或自动，还加了课室课表的入口
+
+运行 `monash update`，然后[重启使用 Study Kit 的 AI 软件](/zh-cn/study-kit/troubleshooting/#完全退出再重开-ai-软件)
+
 ## 1.25.0 已发布
 
 [1.25.0 Release](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.25.0) 把课表、作业、考试、成绩和 CGPA 放在[一页里](/zh-cn/study-kit/allocate-wes/#放在一页里看)，AI 软件里是面板，也可以运行 `monash my` 在浏览器里打开
