@@ -128,6 +128,8 @@ monash allocate sync
 monash wes sync
 ```
 
+From 1.25.0, `get_my_monash` shows classes, assignments, exams and results together, and `monash my` opens the same page in the browser. From October to March the Allocate+ sync reads both years, so the student may have to sign in twice.
+
 Never ask for or accept the student's password. Both are read-only and answers come from the saved copy, so check the update time and suggest another `sync` when it is old. After the first sync the AI app needs a restart before `get_class_timetable` and `get_academic_record` appear. Marks are sensitive: read them only when the student asks. Details: https://docs.sxwen.com/study-kit/allocate-wes/
 
 ## If the student uses another MCP client
@@ -176,4 +178,4 @@ serving or `monash connect` for them. Use profile-scoped `status`, `sync` and
 preserves materials unless `--all` is requested, and keeps files on revocation
 failure. Ed token deletion remains manual.
 
-Latest published release: 1.24.0. Use `monash update` for an existing installation; its release workflow verified PyPI installs on Windows, macOS and Linux. `monash uninstall` revokes Google Drive and Gmail access for the default account and every named profile before deleting data, and deletes nothing if revoking fails.
+Latest published release: 1.26.0. Use `monash update` for an existing installation; its release workflow verified PyPI installs on Windows, macOS and Linux. `monash uninstall` revokes Google Drive and Gmail access for the default account and every named profile before deleting data, and deletes nothing if revoking fails.

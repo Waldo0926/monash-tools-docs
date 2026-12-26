@@ -49,6 +49,7 @@ description: 所有 monash 命令、输出格式和退出码
 | `monash ontrack set` / `submit` / `chat-send` | 预览 OnTrack 写操作；确认后加 `--confirm`（或 `--yes`）执行，也可用 `--dry-run` 只看计划 |
 | `monash allocate sync` / `show [课程] [--days N]` / `forget` | 可选的 Allocate+（1.24 起）：读一次选课和课表 / 看本机存的 / 删掉 |
 | `monash wes sync` / `show` / `forget` | 可选的 WES（1.24 起）：读一次成绩、WAM 和 GPA / 看本机存的 / 删掉 |
+| `monash my [--no-open] [--json]` | 可选（1.25 起）：在浏览器里打开“我的 Monash”，课表、作业、考试和成绩放在一页 |
 | `monash keepalive install` / `status` / `uninstall` | AI 软件关着时也在后台保持 Moodle 登录（macOS、Windows，1.20 起） |
 | `monash update` | 更新到最新版，保留你装过的可选部分 |
 | `monash uninstall` | 从 Claude 和其他 AI 软件移除，可选删除所有数据 |
