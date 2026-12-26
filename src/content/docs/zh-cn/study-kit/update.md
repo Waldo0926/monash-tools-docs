@@ -79,6 +79,14 @@ Gmail/Drive 权限和资料隔离说明同步修正
 
 发布工作流已通过三平台测试、打包和从 PyPI 安装验证
 
+## 1.25.0 已发布
+
+[1.25.0 Release](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.25.0) 把课表、作业、考试、成绩和 CGPA 放在[一页里](/zh-cn/study-kit/allocate-wes/#放在一页里看)，AI 软件里是面板，也可以运行 `monash my` 在浏览器里打开
+
+同时修复了跨年时少课的问题，2026 和 2027 年的课在两个不同的 Allocate+ 网站上，现在两边都读
+
+运行 `monash update`，用 Allocate+ 的再运行 `monash allocate sync`，然后[重启使用 Study Kit 的 AI 软件](/zh-cn/study-kit/troubleshooting/#完全退出再重开-ai-软件)
+
 ## 1.24.0 已发布
 
 [1.24.0 Release](https://github.com/Waldo0926/monash-study-kit/releases/tag/v1.24.0) 新增可选的 Allocate+ 和 WES，都只读：`monash allocate` 看选课和每周的课，`monash wes` 看成绩、WAM 和 GPA，见[Allocate+ 和 WES](/zh-cn/study-kit/allocate-wes/)

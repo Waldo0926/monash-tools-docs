@@ -49,6 +49,7 @@ description: Every monash command, output formats and exit codes.
 | `monash ontrack set` / `submit` / `chat-send` | Preview an OnTrack write action; add `--confirm` (or `--yes`) to run it, or `--dry-run` to inspect first |
 | `monash allocate sync` / `show [UNIT] [--days N]` / `forget` | Optional Allocate+ (1.24 or later): read units and classes once / show the saved copy / delete it |
 | `monash wes sync` / `show` / `forget` | Optional WES (1.24 or later): read marks, WAM and GPA once / show the saved copy / delete it |
+| `monash my [--no-open] [--json]` | Optional (1.25 or later): open your study page in the browser, with classes, assignments, exams and results together |
 | `monash keepalive install` / `status` / `uninstall` | Keep Moodle signed in in the background while the AI app is closed (macOS, Windows; 1.20 or later) |
 | `monash update` | Update to the latest version, keeping the optional parts you installed |
 | `monash uninstall` | Remove it from Claude and other AI apps, and optionally delete all data |
