@@ -3,6 +3,14 @@ title: 隐私和安全
 description: Study Kit 把数据存在哪、存了哪些凭据、AI 软件能看到什么，以及怎么彻底删除
 ---
 
+## 数据怎么流转
+
+```mermaid
+flowchart LR
+  S["Moodle、Ed、OnTrack<br/>Gmail、Allocate+、WES"] -->|"只读同步<br/>凭据仅本机可读"| L["你的电脑<br/>files · data · secrets"]
+  L -->|"仅返回提问结果<br/>绝不发送令牌和 Cookie"| A["你的 AI 软件<br/>Claude、ChatGPT 等"]
+```
+
 ## 数据存在哪
 
 | 系统 | 文件夹 |

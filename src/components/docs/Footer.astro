@@ -82,9 +82,74 @@ const onContact = id.endsWith('contact');
     });
   }
 
+  // Lazy-load Mermaid only on pages containing ```mermaid blocks and re-render on theme switch.
+  let mermaidLoader: Promise<typeof import('mermaid')> | null = null;
+  let mermaidThemeWired = false;
+  let mermaidRenderSeq = 0;
+
+  async function renderMermaidDiagrams() {
+    const blocks = [...document.querySelectorAll<HTMLElement>('.mermaid-diagram')];
+    if (!blocks.length) return;
+
+    const isLight = document.documentElement.dataset.theme === 'light';
+    if (!mermaidLoader) mermaidLoader = import('mermaid');
+    const { default: mermaid } = await mermaidLoader;
+
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: isLight ? 'base' : 'dark',
+      fontFamily: "var(--sl-font)",
+      themeVariables: isLight
+        ? {
+            background: '#ffffff',
+            primaryColor: '#efedff',
+            primaryTextColor: '#0f1014',
+            primaryBorderColor: '#5847d6',
+            lineColor: '#52535e',
+            secondaryColor: '#f1f1f7',
+            tertiaryColor: '#fafafe',
+          }
+        : {
+            background: '#111114',
+            primaryColor: '#1d1a33',
+            primaryTextColor: '#f3f2ef',
+            primaryBorderColor: '#c3b8ff',
+            lineColor: '#9d9ca8',
+            secondaryColor: '#18181c',
+            tertiaryColor: '#111114',
+          },
+    });
+
+    const seq = ++mermaidRenderSeq;
+    for (let idx = 0; idx < blocks.length; idx += 1) {
+      const box = blocks[idx];
+      const pre = box.querySelector<HTMLElement>('pre.mermaid');
+      const source = box.dataset.mermaidSource ?? pre?.textContent?.trim() ?? '';
+      if (!source) continue;
+      if (!box.dataset.mermaidSource) box.dataset.mermaidSource = source;
+      try {
+        const { svg } = await mermaid.render(`mmd-${seq}-${idx}`, source);
+        if (seq !== mermaidRenderSeq) return;
+        box.innerHTML = svg;
+        box.dataset.rendered = '1';
+      } catch (err) {
+        console.error('Mermaid render error:', err);
+      }
+    }
+
+    if (!mermaidThemeWired) {
+      mermaidThemeWired = true;
+      new MutationObserver(() => {
+        void renderMermaidDiagrams();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+  }
+
   labelTables();
   wireDocCopy();
   revealHashTarget();
+  void renderMermaidDiagrams();
   window.addEventListener('hashchange', () => revealHashTarget());
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
@@ -96,6 +161,7 @@ const onContact = id.endsWith('contact');
     labelTables();
     wireDocCopy();
     revealHashTarget();
+    void renderMermaidDiagrams();
   });
 </script>
 
