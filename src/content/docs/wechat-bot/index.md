@@ -23,9 +23,9 @@ In the 马莫百科 group chats, @MonashGuide with your question and it answers 
 
 ## Ask on Monash Hub
 
-On any [Monash Hub](https://monashhub.secureview.tech) page except search, click **Ask** in the corner. Your question also goes to the bot, and its reply appears under **来自马莫百科**. The web panel allows up to 60 questions per network per hour.
+On any [Monash Hub](https://monashhub.secureview.tech) page, click **Ask** in the header or the bottom corner. Your question also goes to the bot, and its reply appears under **来自马莫百科**. The web panel allows up to 60 questions per network per hour.
 
-When neither source has an answer, the panel shows the official account's QR code. Send your question to the account so its owner can answer later.
+When neither source has an answer, you can send the question straight to the author from the Ask panel (or scan the official account's QR code to ask on WeChat).
 
 ## Where answers come from
 
@@ -40,7 +40,7 @@ When none of these match, a free language model may pick **sentences from the sa
 
 ## When it does not know
 
-If it is a real question about study or life at Monash, it tells you the question has been passed to the account owner. Small talk, adverts, "anyone there?" and requests to do your homework only get a short reply about what the bot is for, and are not passed on. The owner's answer reaches you **the next time you message the account**, because a personal WeChat account cannot send you a message first. The answer is also remembered, so the next person gets it straight away.
+If it is a real question about study or life at Monash, it tells you the question has been passed to the account owner. To reach the owner directly at any time, start your message with `转人工` followed by your question (for example `转人工 宿舍怎么申请`). Small talk, adverts, "anyone there?" and requests to do your homework only get a short reply about what the bot is for, and are not passed on. The owner's answer reaches you **the next time you message the account**, because a personal WeChat account cannot send you a message first. The answer is also remembered, so the next person gets it straight away.
 
 ## Good to know
 
