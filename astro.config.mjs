@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import remarkMermaid from './src/plugins/remark-mermaid.mjs';
 
 // One sidebar group per tool. Labels are translated; slugs are shared by both languages.
 const group = (label, zh, dir, items) => ({
@@ -11,6 +12,9 @@ const group = (label, zh, dir, items) => ({
 
 export default defineConfig({
   site: 'https://docs.sxwen.com',
+  markdown: {
+    remarkPlugins: [remarkMermaid],
+  },
   integrations: [
     starlight({
       title: { en: 'Monash Student Tools', 'zh-CN': 'Monash 学生工具' },

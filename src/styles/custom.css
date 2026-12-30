@@ -388,6 +388,30 @@ h1#_top, .sl-markdown-content :is(h2, h3), .sl-heading-wrapper { text-wrap: bala
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: 160ms; }
 
+/* Mermaid diagrams */
+.sl-markdown-content .mermaid-diagram {
+  margin: 1.25rem 0;
+  padding: 1.15rem;
+  border: 1px solid var(--sl-color-hairline-light);
+  border-radius: var(--doc-radius-lg);
+  background: var(--doc-panel);
+  overflow-x: auto;
+  text-align: center;
+}
+.sl-markdown-content .mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+}
+.sl-markdown-content .mermaid-diagram pre.mermaid {
+  margin: 0;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+}
+
 /* Phones: name the menu button, stack wide tables cleanly */
 @media (max-width: 50rem) {
   .sl-menu-button { width: auto !important; border-radius: 999px !important; padding-inline: 0.8rem !important; align-items: center; gap: 0.4rem; font-size: var(--sl-text-sm); font-weight: 600; white-space: nowrap; }

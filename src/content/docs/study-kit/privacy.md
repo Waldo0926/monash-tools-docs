@@ -3,6 +3,14 @@ title: Privacy and security
 description: Where Study Kit keeps your data, which credentials it stores, what your AI app can see, and how to remove everything.
 ---
 
+## How data flows
+
+```mermaid
+flowchart LR
+  S["Moodle, Ed, OnTrack<br/>Gmail, Allocate+, WES"] -->|"Read-only sync<br/>(owner-only tokens)"| L["Your computer<br/>files · data · secrets"]
+  L -->|"Tool answers only<br/>(never tokens or cookies)"| A["Your AI app<br/>Claude, ChatGPT, etc."]
+```
+
 ## Where data lives
 
 | System | Folder |
