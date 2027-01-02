@@ -10,6 +10,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
         self.ids, self.links = set(), []
+        self.canonicals, self.og_images = [], []
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
@@ -20,6 +21,10 @@ class Page(HTMLParser):
             self.links.append(a["href"])
         if tag in ("img", "script") and a.get("src"):
             self.links.append(a["src"])
+        if tag == "link" and a.get("rel") == "canonical" and a.get("href"):
+            self.canonicals.append(a["href"])
+        if tag == "meta" and a.get("property") == "og:image" and a.get("content"):
+            self.og_images.append(a["content"])
 
 
 def check(root, origin):
@@ -28,6 +33,16 @@ def check(root, origin):
     for path, page in pages.items():
         rel = path.relative_to(root).as_posix()
         base = origin + "/" + (rel[:-10] if rel.endswith("index.html") else rel)
+        if len(page.canonicals) != 1:
+            errors.append(f"{rel}: expected 1 canonical, found {len(page.canonicals)}")
+        if len(page.og_images) != 1:
+            errors.append(f"{rel}: expected 1 og:image, found {len(page.og_images)}")
+        else:
+            img_url = urlsplit(page.og_images[0])
+            if img_url.netloc == urlsplit(origin).netloc:
+                img_target = root / unquote(img_url.path).lstrip("/")
+                if not img_target.is_file():
+                    errors.append(f"{rel}: missing og:image asset {page.og_images[0]}")
         for href in page.links:
             url = urlsplit(urljoin(base, href))
             if url.netloc != urlsplit(origin).netloc or url.scheme not in ("http", "https"):
@@ -42,10 +57,16 @@ def check(root, origin):
                 errors.append(f"{rel}: missing {href}")
             elif url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
                 errors.append(f"{rel}: missing fragment {href}")
+    robots = root / "robots.txt"
+    expected_sitemap = f"Sitemap: {origin}/sitemap-index.xml"
+    if not robots.is_file():
+        errors.append("robots.txt: missing from dist")
+    elif expected_sitemap not in robots.read_text(encoding="utf-8"):
+        errors.append(f"robots.txt: missing '{expected_sitemap}'")
     if errors:
         print("\n".join(sorted(set(errors))))
         return 1
-    print(f"Checked internal links and fragments in {len(pages)} HTML pages")
+    print(f"Checked internal links, fragments, canonicals, og:image, and robots.txt in {len(pages)} HTML pages")
     return 0
 
 
